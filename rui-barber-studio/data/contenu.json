@@ -1,0 +1,227 @@
+{
+  "site": {
+    "nom": "Rui’s Barber Studio",
+    "nom_court": "Rui’s",
+    "nom_suite": "Barber Studio",
+    "barbier": "Rui",
+    "pays": "LU",
+    "depuis": "juillet 2023",
+    "instagram": {
+      "pseudo": "ruis_barber_studio",
+      "affichage": "@ruis_barber_studio",
+      "message": "https://ig.me/m/ruis_barber_studio",
+      "profil": "https://www.instagram.com/ruis_barber_studio/"
+    },
+    "prestation": {
+      "nom": "Coupe complète",
+      "prix": 15,
+      "devise": "EUR",
+      "affichage": "15 €",
+      "comprend": "À COMPLÉTER",
+      "duree": "À COMPLÉTER"
+    },
+    "paiement": "À COMPLÉTER",
+    "url": "À COMPLÉTER",
+    "mentions_legales": "À COMPLÉTER : exploitant, adresse, numéro d’autorisation d’établissement, numéro de TVA s’il existe",
+    "credit": {
+      "texte": "Site : Studio Marcus",
+      "url": "https://studio-marcus.netlify.app",
+      "affichage": "studio-marcus.netlify.app"
+    }
+  },
+  "meta": {
+    "titre": "Rui’s Barber Studio — barbier au Luxembourg",
+    "description": "Coupe complète à 15 €. Proposez un créneau sur Instagram, Rui vous confirme.",
+    "theme": "#050D1E"
+  },
+  "textes": {
+    "lieu": "Luxembourg",
+    "moien": "Moien !",
+    "accroche": "Une coupe nette, sans vous presser.",
+    "chapo": "Sur rendez-vous, via Instagram.",
+    "cta": "Prendre rendez-vous",
+    "voir_coupes": "Voir les coupes",
+    "prix_etiquette": "Coupe complète",
+    "coupes_index": "01 — Les coupes",
+    "coupes_titre": "Les coupes",
+    "coupes_phrase": "Quelques coupes faites par moi.",
+    "rdv_index": "02 — Rendez-vous",
+    "rdv_titre": "Proposez un créneau, je vous confirme.",
+    "etapes": [
+      "Vous proposez un créneau.",
+      "Je vous confirme sur Instagram.",
+      "Vous passez au fauteuil."
+    ],
+    "rdv_note": "Je réponds sur Instagram avec l’heure exacte et l’adresse, ou je vous propose un autre moment.",
+    "ticket_titre": "Rendez-vous · Rui’s Barber Studio",
+    "ticket_prestation": "Coupe complète · 15 €",
+    "ticket_jour": "Jour",
+    "ticket_moment": "Moment",
+    "ticket_prenom": "Prénom",
+    "ticket_facultatif": "(facultatif)",
+    "ticket_apercu": "Aperçu du message",
+    "moments": [
+      "Le matin",
+      "À midi",
+      "L’après-midi",
+      "En fin de journée",
+      "Je suis flexible"
+    ],
+    "peu_importe": "Peu importe",
+    "a_convenir": "à convenir",
+    "bouton_copier_ouvrir": "Copier et ouvrir Instagram",
+    "bouton_copier_seul": "Copier le message seulement",
+    "bouton_sans_js": "Écrire à Rui sur Instagram",
+    "phrase_sans_js": "Écrivez-moi le jour et le moment qui vous arrangent.",
+    "statut_ok": "Message copié. Dans Instagram, appuyez longuement dans le champ, puis Coller.",
+    "statut_echec": "La copie automatique n’a pas marché : le message est sélectionné, copiez-le.",
+    "message": {
+      "salut": "Bonjour Rui ! Je voudrais un rendez-vous pour une coupe complète.",
+      "fin": "Merci !"
+    },
+    "contact_index": "03 — Contact",
+    "contact_titre": "Contact",
+    "contact_sous_titre": "Rui’s Barber Studio · Luxembourg",
+    "contact_seul_moyen": "Instagram est le seul moyen de me joindre.",
+    "contact_ecrire": "M’écrire",
+    "contact_profil": "Voir mon profil",
+    "contact_lieu": "L’adresse exacte vous est envoyée à la confirmation.",
+    "pied_cookies": "Ce site ne dépose aucun cookie.",
+    "pied_mentions": "Mentions légales",
+    "voir_toutes": "Voir toutes les coupes",
+    "retour_accueil": "Accueil",
+    "agrandir": "Agrandir",
+    "fermer": "Fermer",
+    "rdv_court": "Rendez-vous",
+    "bandeau": [
+      "Dégradé à blanc",
+      "Taper",
+      "Coupe au bol",
+      "Chignon",
+      "Boucles",
+      "Coupe complète 15 €"
+    ],
+    "accents": {
+      "accroche": "nette",
+      "coupes_titre": "coupes",
+      "rdv_titre": "créneau"
+    },
+    "rail": "Barber Studio · Luxembourg"
+  },
+  "portrait": "À COMPLÉTER",
+  "photos": [
+    {
+      "fichier": "hero",
+      "source": "p13.jpg",
+      "role": "hero",
+      "recadrage": [
+        244,
+        560,
+        884,
+        1360
+      ],
+      "alt": "Dessus bouclé, dégradé bas à blanc sur la nuque et derrière l’oreille, vu de dos de trois quarts",
+      "legende": "À COMPLÉTER",
+      "nom": "Boucles, dégradé bas"
+    },
+    {
+      "fichier": "vedette",
+      "source": "p17.jpg",
+      "role": "vedette",
+      "recadrage": [
+        253,
+        557,
+        893,
+        1357
+      ],
+      "alt": "Coupe au bol lisse, contour net et nuque dégradée, vue de profil arrière",
+      "legende": "À COMPLÉTER",
+      "nom": "Coupe au bol"
+    },
+    {
+      "fichier": "coupe-1",
+      "source": "p15.jpg",
+      "role": "vignette",
+      "recadrage": [
+        249,
+        459,
+        889,
+        1259
+      ],
+      "alt": "Dessus épais et lisse, dégradé bas à la nuque et autour de l’oreille, vu de dos de trois quarts",
+      "legende": "À COMPLÉTER",
+      "nom": "Taper bas"
+    },
+    {
+      "fichier": "coupe-4",
+      "source": "p18.jpg",
+      "role": "vignette",
+      "recadrage": [
+        276,
+        652,
+        916,
+        1452
+      ],
+      "alt": "Dessus court, dégradé bas à blanc sur les côtés et la nuque, barbe taillée, vu de profil arrière",
+      "legende": "À COMPLÉTER",
+      "nom": "Dégradé à blanc"
+    },
+    {
+      "fichier": "coupe-2",
+      "source": "p14.jpg",
+      "role": "vignette",
+      "recadrage": [
+        110,
+        512,
+        750,
+        1312
+      ],
+      "alt": "Cheveux longs attachés en chignon, côtés et nuque dégradés, vus de profil arrière",
+      "legende": "À COMPLÉTER",
+      "nom": "Chignon, côtés dégradés"
+    },
+    {
+      "fichier": "coupe-5",
+      "source": "p20.jpg",
+      "role": "vignette",
+      "recadrage": [
+        201,
+        530,
+        761,
+        1230
+      ],
+      "alt": "Dessus court, dégradé haut à blanc sur les côtés et la nuque, vu de dos de trois quarts",
+      "legende": "À COMPLÉTER",
+      "nom": "Dégradé haut"
+    },
+    {
+      "fichier": "coupe-3",
+      "source": "p16.jpg",
+      "role": "vignette",
+      "recadrage": [
+        255,
+        500,
+        895,
+        1300
+      ],
+      "alt": "Dessus bouclé et épais, dégradé bas à la nuque et derrière l’oreille, vu de profil arrière",
+      "legende": "À COMPLÉTER",
+      "nom": "Boucles, nuque dégradée"
+    },
+    {
+      "fichier": "coupe-6",
+      "source": "p19.jpg",
+      "role": "vignette",
+      "recadrage": [
+        300,
+        535,
+        940,
+        1335
+      ],
+      "alt": "Cheveux afro réguliers et contour net à la nuque, vus de dos de trois quarts",
+      "legende": "À COMPLÉTER",
+      "nom": "Afro, contour net"
+    }
+  ],
+  "ecartees": []
+}
