@@ -133,6 +133,8 @@ SM.mq.thill={
     var s=this.s,r=this.root,m=$('[data-j-msg]',r);
     if(s.jour==null||!s.heure){m.textContent=SM.fr(s.jour==null&&!s.heure?"Il reste à choisir : le jour et l'heure.":s.jour==null?'Il reste à choisir : le jour.':"Il reste à choisir : l'heure.");return}
     s.ok=true;this.maj();
+    var q=SM.dateLongue(this.dates[s.jour])+' à '+SM.heureFr(s.heure);
+    SM.recu('thill',{t:'Nouveau rendez-vous',l:[['Jour et heure',q],['La bague dessinée',$('[data-d-metal]',r).textContent+', '+$('[data-d-pierre]',r).textContent.replace(/^./,function(x){return x.toLowerCase()})+', '+$('[data-d-tour]',r).textContent.toLowerCase()],['Gravure',s.gravure.trim()&&'«\u00a0'+s.gravure.trim()+'\u00a0»']],total:SM.euros(this.prix()),r:'Bonjour, c\'est noté pour '+q+'. Le dessin de votre bague sera sur la table.'});
   },
   maj:function(anim){
     var s=this.s,r=this.root,self=this;

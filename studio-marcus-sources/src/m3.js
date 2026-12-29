@@ -93,7 +93,8 @@ SM.mq.minett={
         if(!ag.pret()){msg.textContent=SM.fr('Il reste à choisir : '+ag.manque()+'.');return}
         if(!K.table){msg.textContent='Touchez une table libre sur le plan.';return}
         if(K.pl.length&&K.pl.length<4){msg.textContent=SM.fr('Votre planche a '+K.pl.length+(K.pl.length>1?' bières':' bière')+' sur quatre.');return}
-        K.ok=true;maj();
+        K.ok=true;maj();var pb=K.pl.map(function(k){return self.CHOIX.filter(function(x){return x[0]===k})[0][1]});
+        SM.recu('minett',{t:'Nouvelle réservation',l:[['Table '+K.table,K.n+(K.n>1?' personnes':' personne')],['Jour et heure',ag.texte()],[pb.length?'Planche à préparer':'',pb.join(', ')]],total:pb.length?SM.euros(11):'',r:'Bonjour, la table '+K.table+' est à vous '+ag.texte()+'. '+(pb.length?'La planche sera prête. ':'')+'À bientôt !'});
       }
     });
     maj();

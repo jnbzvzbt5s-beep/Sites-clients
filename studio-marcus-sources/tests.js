@@ -567,6 +567,13 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
   async function sm(id, pg) { const p = await page({ reduit: true }); await p.evaluate(id => SM.poserNiveau(id, 3), id); await ouvrir(p, id); if (pg) { await p.evaluate(([id, pg]) => SM.mq[id].aller(pg), [id, pg]); await p.waitForTimeout(200); } return p; }
   async function rdv(p, Z) { await p.click(Z + ' [data-ag-jour="1"]'); await p.click(Z + ' [data-ag-heure]:not([disabled])'); }
   const lire = async (p, s) => fine(await p.locator('[data-calque] ' + s).first().textContent()).trim();
+  const recu = async (p, nom, attendu) => {
+    // le téléphone du commerçant : tout y est, il répond, Échap ne ferme que lui
+    const vu = await p.waitForSelector('.recu.ouvert', { timeout: 9000 }).then(() => true, () => false); if (!vu) { ok('[commerçant] ' + nom, false, 'rien reçu'); return; }
+    const d = fine(await p.locator('.recu dl').textContent()); await p.click('.recu-rep'); await p.waitForSelector('.recu-parti', { timeout: 9000 }); const r = fine(await p.locator('.recu-bulle').textContent());
+    await p.keyboard.press('Escape'); await p.waitForTimeout(150); const reste = await p.evaluate(() => !document.querySelector('.recu') && !document.querySelector('[data-calque]').hidden);
+    ok('[commerçant] ' + nom + ' : la demande arrive complète, la réponse part, Échap rend la boutique', attendu.test(d) && r.length > 20 && reste, d + ' >> ' + r + ' ' + reste);
+  };
   await bloc('Sur-mesure Lenz : coffret', async () => {
     const p = await sm('lenz', 'coffret'), Z = '[data-calque] .l-coffret';
     await p.click(Z + ' [data-cof-ok]'); const m1 = await lire(p, '[data-cof-msg]');
@@ -574,6 +581,7 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
     await p.click(Z + ' [data-cof-mode="livraison"]').catch(() => {}); await p.click(Z + ' [data-cof-ok]'); const m2 = await lire(p, '[data-cof-msg]');
     await rdv(p, Z); await p.click(Z + ' [data-cof-ok]'); const m3 = await lire(p, '[data-cof-msg]');
     ok('[Sur-mesure] Lenz : coffret incomplet refusé, puis date exigée, puis commande confirmée', /cases? à remplir/.test(m1) && /Il reste à choisir/.test(m2) && /^Coffret de \d+, .+ avec votre mot\. Total : \d/.test(m3) && await lire(p, '[data-cof-ok]') === 'Commande confirmée', [m1, m2, m3].join(' | '));
+    await recu(p, 'Lenz', /^Coffret de 9, ruban or.+Livraison.+ à \d+ h.*Mot à joindre« Joyeux anniversaire Lou ».*Total\d+ €$/);
     await p.click(Z + ' [data-case="0"]'); ok('[Sur-mesure] Lenz : retirer un bonbon annule la confirmation', await lire(p, '[data-cof-ok]') === 'Commander'); await fin(p, 'coffret');
   });
   await bloc('Sur-mesure Becker : caisse, conseil, table', async () => {
@@ -583,26 +591,28 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
     const plein = await p.evaluate(() => [...document.querySelectorAll('[data-calque] [data-plus]')].every(b => b.disabled)), rem = await lire(p, '[data-c-rem]');
     await rdv(p, Z); await p.click(Z + ' [data-c-ok]'); const m2 = await lire(p, '.b-caisse [data-c-msg]');
     ok('[Sur-mesure] Becker : caisse de six, remise, commande confirmée', /bouteilles à choisir/.test(m1) && plein && /^− \d/.test(rem) && /Total : \d/.test(m2), [m1, rem, m2].join(' | '));
+    await recu(p, 'Becker, caisse', /^Caisse de 6.*2 .+Remise− .+Retrait au caveau.+Total\d+/);
     await p.evaluate(() => SM.mq.becker.aller('table')); await p.waitForTimeout(200);
     for (let i = 0; i < 3; i++) await p.locator(`[data-calque] .b-sommelier [data-q="${i}"]`).nth(i % 2).click();
     const c = await lire(p, '[data-conseil-nom]'); ok('[Sur-mesure] Becker : trois réponses, une bouteille conseillée', c.length > 3, c);
     await p.evaluate(() => SM.mq.becker.aller('caveau')); await p.waitForTimeout(200);
     await rdv(p, '[data-calque] .b-reserver'); await p.click('[data-calque] [data-b-reserver]'); const r = await lire(p, '[data-b-reserver]') + ' ' + await lire(p, '[data-billet-txt]');
-    ok('[Sur-mesure] Becker : dégustation réservée', /^Table réservée .+2 personnes/.test(r), r); await fin(p, 'caisse');
+    ok('[Sur-mesure] Becker : dégustation réservée', /^Table réservée .+2 personnes/.test(r), r); await recu(p, 'Becker, dégustation', /^Dégustation au caveau2 personnes, en français.+ à \d+ h.*Total24 €$/); await fin(p, 'caisse');
   });
   await bloc('Sur-mesure Minett : table', async () => {
     const p = await sm('minett', 'reserver'), Z = '[data-calque] [data-page="reserver"]';
     await p.click(Z + ' [data-m-ok]'); const m1 = await lire(p, '[data-m-msg]'); await rdv(p, Z);
     await p.click(Z + ' .m-table[data-etat="libre"]'); await p.click(Z + ' [data-m-ok]'); const m2 = await lire(p, '[data-m-ok]') + ' ' + await lire(p, '[data-m-resume]');
-    ok('[Sur-mesure] Minett : jour, heure et table exigés, puis table réservée', /Il reste|Choisissez/.test(m1) && /^Table réservée/.test(m2), m1 + ' | ' + m2); await fin(p, 'table');
+    ok('[Sur-mesure] Minett : jour, heure et table exigés, puis table réservée', /Il reste|Choisissez/.test(m1) && /^Table réservée/.test(m2), m1 + ' | ' + m2); await recu(p, 'Minett', /^Table [A-J]2 personnes.+Planche à préparerBelval, Rout Äerd, Hauts-Fourneaux, SchmelzTotal11 €$/); await fin(p, 'table');
   });
   await bloc('Sur-mesure Vinyl : disques et atelier', async () => {
     const p = await sm('vinyl', 'bacs'), Z = '[data-calque] [data-panier]';
     await p.click('[data-calque] .v-poch:nth-child(1) .v-carte'); await p.locator('[data-calque] [data-cote="0"]').click({ force: true }); await p.evaluate(() => document.querySelector('[data-calque] [data-cote="3"]').click());
     const t = await lire(p, '[data-pan-total]'); await rdv(p, Z); await p.click(Z + ' [data-pan-ok]'); const m = await lire(p, '[data-pan-msg]');
     ok('[Sur-mesure] Vinyl : deux disques mis de côté et réservés', /^\d+/.test(t) && /^Vos 2 disques vous attendent le/.test(m), t + ' | ' + m);
+    await recu(p, 'Vinyl, disques', /^Disques.+ ; .+Passage en boutique.+Total\d+ €$/);
     await p.evaluate(() => SM.mq.vinyl.aller('atelier')); await p.waitForTimeout(200); await p.locator('[data-calque] [data-panne]').first().click(); await rdv(p, '[data-calque] [data-diag]'); await p.click('[data-calque] [data-diag-ok]');
-    const d = await lire(p, '[data-diag-msg]'); ok('[Sur-mesure] Vinyl : diagnostic et dépôt à l’atelier', /établi est réservé le/.test(d), d); await fin(p, 'disques');
+    const d = await lire(p, '[data-diag-msg]'); ok('[Sur-mesure] Vinyl : diagnostic et dépôt à l’atelier', /établi est réservé le/.test(d), d); await recu(p, 'Vinyl, atelier', /^Ce que dit le clientElle ne tourne plus.+Dépôt/); await fin(p, 'disques');
   });
   await bloc('Sur-mesure Forno : deux pizzas et suivi ; Thill : baguier', async () => {
     const p = await sm('forno'), F = '[data-calque] .mq-forno ';
@@ -610,11 +620,12 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
     await p.click(F + '[data-autre]'); await p.click(F + '[data-ing-btn="mozza"]'); await p.click(F + '[data-enfourner]'); await p.waitForFunction(() => document.querySelector('[data-calque] .mq-forno').dataset.etat === 'cuit', null, { timeout: 6000 });
     const n = await p.locator(F + '[data-ret]').count(); await p.click(F + '[data-creneau]:not([disabled])'); await p.click(F + '[data-commander]'); await p.waitForTimeout(400);
     ok('[Sur-mesure] Forno : un classique, une deuxième pizza, commande suivie en direct', n >= 1 && await p.locator(F + '[data-suivi]').isVisible(), n + ' ligne(s) au panier');
-    await fin(p, 'suivi');
+    await recu(p, 'Forno', /^Pizza 1, .+Pizza 2, .+À emporter\d+ h \d\dTotal/); await fin(p, 'suivi');
     const q = await sm('thill'), J = '[data-calque] .mq-thill ';
     await q.click(J + '[data-mesurer]'); await q.waitForTimeout(200); const v = await q.locator(J + '[data-mesure]').isVisible(); await q.click(J + '[data-mes-suite]'); await q.waitForTimeout(150); const tx = await lire(q, '[data-mes-txt]');
     ok('[Sur-mesure] Thill : le baguier s’ouvre et passe de la pièce à la bague', v && tx.length > 10, tx);
-    await q.click(J + '[data-coupe="princesse"]'); await q.click(J + '[data-pave]'); const px = await lire(q, '[data-j-prix]'); ok('[Sur-mesure] Thill : le pavage ajoute 420 €', px === '2 740 €', px); await fin(q, 'baguier');
+    await q.click(J + '[data-coupe="princesse"]'); await q.click(J + '[data-pave]'); const px = await lire(q, '[data-j-prix]'); ok('[Sur-mesure] Thill : le pavage ajoute 420 €', px === '2 740 €', px);
+    await q.fill(J + '[data-gravure]', 'Toujours'); await q.click(J + '[data-jour="1"]'); await q.click(J + '[data-heure]'); await q.click(J + '[data-confirmer]'); await recu(q, 'Thill', /^Jour et heure.+La bague dessinée.+princesse.+Gravure« Toujours »Total2 780 €$/); await fin(q, 'baguier');
   });
 
   // 3D : chaque scène démarre, dessine, et ne laisse aucune erreur

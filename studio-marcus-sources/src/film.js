@@ -1,6 +1,6 @@
 /* ---------- La visite en une minute : une boutique monte de 299 à 599 € sous les yeux du commerçant ---------- */
 SM.module('film',function(){
-  var c=$('[data-calque]'),cadre=$('[data-calque-cadre]',c),scene=$('[data-scene]',c),jeton=0,bo=null,doigt=null,txt=null,pas=0,TOTAL=9;
+  var c=$('[data-calque]'),cadre=$('[data-calque-cadre]',c),scene=$('[data-scene]',c),jeton=0,bo=null,doigt=null,txt=null,pas=0,TOTAL=10;
   function el(t,cl,tx,pere){var e=D.createElement(t);e.className=cl;if(tx)e.textContent=SM.fr(tx);if(pere)pere.appendChild(e);return e}
   function ote(){[bo,doigt].forEach(function(e){if(e&&e.parentNode)e.parentNode.removeChild(e)});bo=doigt=null;c.classList.remove('en-film')}
   function stop(){if(!SM.enFilm&&!bo)return;jeton++;SM.enFilm=false;ote()}
@@ -8,7 +8,7 @@ SM.module('film',function(){
   async function dire(j,t,ms){txt.textContent=SM.fr(t);txt.classList.remove('dit');void txt.offsetWidth;txt.classList.add('dit');bo.style.setProperty('--p',++pas/TOTAL);await dort(j,ms||0)}
   /* le doigt va jusqu'au bouton, appuie, et attend */
   async function touche(j,s,apres){
-    var e=typeof s==='string'?$(s,SM.calqueMq):s;if(!e)return;
+    var e=typeof s==='string'?$(s,SM.calqueMq)||$(s,c):s;if(!e)return;
     var r=e.getBoundingClientRect(),z=cadre.getBoundingClientRect(),bas=cadre.contains(e)&&(r.top>z.bottom-190||r.bottom<z.top+4);
     if(bas||r.left<0||r.right>innerWidth){e.scrollIntoView({behavior:SM.reduit()?'auto':'smooth',block:bas?'center':'nearest',inline:'center'});await dort(j,750);r=e.getBoundingClientRect()}
     doigt.style.transform='translate('+(r.left+r.width/2)+'px,'+(r.top+r.height/2)+'px)';doigt.classList.add('la');await dort(j,600);
@@ -39,8 +39,10 @@ SM.module('film',function(){
       for(i=0;i<3;i++)await touche(j,'[data-pal="'+[0,5,8][i]+'"]',60);
       await touche(j,'[data-cof-surprise]',800);
       await dire(j,"Un ruban, un jour, une heure.",100);await touche(j,'[data-ruban-btn="framboise"]',500);await touche(j,'.l-coffret [data-ag-jour="2"]',300);await touche(j,'.l-coffret [data-ag-heure]:not([disabled])',400);
-      await dire(j,"La commande part. Le chocolatier n'a pas décroché le téléphone.",100);await touche(j,'[data-cof-ok]',3600);
-      doigt.classList.remove('la');SM.enFilm=false;
+      await dire(j,"La commande part. Le chocolatier n'a pas décroché le téléphone.",100);await touche(j,'[data-cof-ok]',1500);
+      doigt.classList.remove('la');await dire(j,"Elle arrive sur son écran, complète. Une réponse, et c'est réglé.",2900);
+      if($('.recu-rep',c))await touche(j,'.recu-rep',3400);
+      doigt.classList.remove('la');SM.fermerRecu();SM.enFilm=false;
       bo.textContent='';bo.className='film film--fin';el('p','film-txt','La même boutique, trois formules. Et la vôtre ?',bo);
       var z=el('div','film-actions','',bo),a=el('button','btn btn--plein','Mettre mon nom sur une vitrine',z),k=el('button','btn btn--trait','Rester dans la boutique',z);a.type=k.type='button';
       a.addEventListener('click',function(){stop();SM.fermer();var v=$('#vitrine'),n=$('#vitrine input');v.scrollIntoView({behavior:SM.reduit()?'auto':'smooth'});if(n)n.focus({preventScroll:true})});
@@ -49,7 +51,7 @@ SM.module('film',function(){
   }
   SM.jouerFilm=jouer;
   /* un vrai geste reprend la main */
-  c.addEventListener('pointerdown',function(e){if(e.isTrusted&&(SM.enFilm||bo)&&!e.target.closest('.film'))stop()},true);
+  c.addEventListener('pointerdown',function(e){if(e.isTrusted&&(SM.enFilm||bo)&&!e.target.closest('.film,.recu'))stop()},true);
   D.addEventListener('keydown',function(e){if(e.key==='Escape')stop()},true);
   $$('[data-film]').forEach(function(b){b.addEventListener('click',jouer)});
   if(SM.p.film)setTimeout(jouer,SM.reduit()?300:2600);

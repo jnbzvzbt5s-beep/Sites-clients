@@ -44,7 +44,7 @@ html.js .mq-minett .m-page.vu .m-c{animation:mq-pose .6s cubic-bezier(.2,.7,.2,1
 .m-service{display:grid;grid-template-columns:1.45fr 1fr;gap:10px 14px;align-items:center;align-content:center}
 .m-verre-zone{grid-row:span 2;display:grid;place-items:center;position:relative}
 .m-verre-zone{min-height:590px;margin:-40px -10px -30px -60px}
-.m-verre-zone > canvas{-webkit-mask-image:radial-gradient(58% 56% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(58% 56% at 50% 50%,#000 62%,transparent 100%)}
+.m-verre-zone > canvas{-webkit-mask-image:radial-gradient(51% 54% at 50% 50%,#000 64%,transparent 98%);mask-image:radial-gradient(51% 54% at 50% 50%,#000 64%,transparent 98%)}
 .m-verre-zone.avec-gl::before{display:none}
 .m-pencher{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-family:var(--serif);font-style:italic;font-size:19px;color:#F3E2BE;opacity:.8;pointer-events:none}
 .m-verre-zone:not(.avec-gl) .m-pencher{display:none}

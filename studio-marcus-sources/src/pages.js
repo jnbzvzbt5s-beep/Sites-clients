@@ -8,6 +8,9 @@ SM.pages=function(root,o){
       s.classList.toggle('hors',!on);s.classList.remove('pg-vu');if(on&&multi){void s.offsetWidth;s.classList.add('pg-vu')}
     });
     $$('[data-pg-btn]',root).forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-pg-btn')===cour?'true':'false')});
+    // sur téléphone, l'onglet ouvert reste visible dans la barre qui défile
+    var on=$('[data-pg-btn="'+cour+'"]',root),ba=on&&on.parentNode;
+    if(ba&&ba.scrollWidth>ba.clientWidth+2)ba.scrollLeft=on.offsetLeft-ba.offsetLeft-(ba.clientWidth-on.offsetWidth)/2;
     root.setAttribute('data-page-vue',multi?cour:'tout');
     if(o.surPage)o.surPage(cour,multi);
   }
@@ -35,6 +38,7 @@ SM.jours=function(ouverts,nb){
   for(var i=1;l.length<nb&&i<40;i++){var d=new Date(b.getTime()+i*864e5);if(ouverts.indexOf(d.getUTCDay())>-1&&!SM.ferie(d))l.push(d)}
   return l;
 };
+SM.compte=function(l){var n={},o=[];l.forEach(function(x){if(!n[x]){n[x]=0;o.push(x)}n[x]++});return o.map(function(x){return (n[x]>1?n[x]+'\u00a0':'')+x}).join(', ')};
 SM.dateLongue=function(d){return new Intl.DateTimeFormat('fr-FR',{weekday:'long',timeZone:'UTC'}).format(d)+' '+(d.getUTCDate()===1?'1er':d.getUTCDate())+' '+new Intl.DateTimeFormat('fr-FR',{month:'long',timeZone:'UTC'}).format(d)};
 SM.heureFr=function(h){var a=h.split(':');return +a[0]+'\u00a0h'+(a[1]!=='00'?'\u00a0'+a[1]:'')};
 /* z : conteneur ; o : {ouverts, nb, heures, complets(i,h), change} */

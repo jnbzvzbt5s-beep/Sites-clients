@@ -139,6 +139,8 @@ SM.mq.lenz={
         if(K.l.length<K.t){var r=K.t-K.l.length;msg.textContent=SM.fr('Il reste '+r+(r>1?' cases':' case')+' à remplir.');return}
         if(!ag.pret()){msg.textContent=SM.fr('Il reste à choisir : '+ag.manque()+'.');return}
         K.ok=true;maj();if(bo.getBoundingClientRect().top<60)bo.scrollIntoView({behavior:SM.reduit()?'auto':'smooth',block:'center'});
+        var re=K.mode==='retrait',mt=mot.value.trim();
+        SM.recu('lenz',{t:'Nouvelle commande',l:[['Coffret de '+K.t+', ruban '+$('[data-ruban-btn="'+K.ruban+'"]',z).getAttribute('aria-label').toLowerCase(),SM.compte(K.l.map(function(i){return $('[data-pal="'+i+'"] span',pa).textContent}))],[re?'Retrait en boutique':'Livraison',ag.texte()],['Mot à joindre',mt&&'«\u00a0'+mt+'\u00a0»']],total:SM.euros(self.total()),r:"Bonjour, c'est noté. Votre coffret "+(re?'vous attend ':'arrive ')+ag.texte()+'. Merci !'});
       }
     });
     mot.addEventListener('input',function(){K.ok=false;maj()});

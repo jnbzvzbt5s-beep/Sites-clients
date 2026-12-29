@@ -1,0 +1,42 @@
+/* ========== L'AUTRE CÔTÉ DU COMPTOIR : le téléphone du commerçant ========== */
+.recu{position:absolute;right:clamp(12px,2.4vw,34px);bottom:clamp(12px,2.4vh,26px);z-index:24;display:flex;align-items:center;gap:26px;width:min(620px,calc(100% - 24px));max-height:calc(100% - 24px);padding:20px 28px 20px 20px;border-radius:26px;background:#130F0C;color:var(--ivoire);box-shadow:0 0 0 1px rgba(243,236,225,.14),0 30px 80px rgba(0,0,0,.65);opacity:0;transform:translateY(60px);transition:transform .55s cubic-bezier(.2,.85,.25,1),opacity .35s}
+.recu.la{opacity:1;transform:none}
+.recu-tel{flex:none;width:270px;height:min(500px,calc(100vh - 230px));padding:8px;border-radius:38px;background:linear-gradient(135deg,#4A443D,#1D1916 40%,#38322C);box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.recu.sonne .recu-tel{animation:recu-vibre .42s linear 2}
+@keyframes recu-vibre{0%,100%{transform:none}15%,55%{transform:translateX(-3px) rotate(-1.3deg)}35%,75%{transform:translateX(3px) rotate(1.3deg)}}
+.recu-ecran{position:relative;height:100%;border-radius:31px;overflow:hidden;background-color:var(--rf);background-image:radial-gradient(120% 70% at 80% 8%,color-mix(in srgb,var(--ra) 55%,transparent),transparent 70%),radial-gradient(120% 80% at 10% 95%,color-mix(in srgb,var(--ra) 26%,transparent),transparent 65%)}
+.recu p,.recu h3,.recu dl,.recu dd{margin:0}
+.recu-heure{padding-top:46px;text-align:center;font-weight:500;font-size:64px;line-height:1;letter-spacing:-.03em;color:#FFF9EE;transition:opacity .3s}
+.recu-notif{position:absolute;left:10px;right:10px;top:136px;display:flex;align-items:center;gap:10px;padding:12px;border-radius:18px;background:rgba(255,250,241,.94);color:#1E1712;font-size:14px;line-height:1.3;opacity:0;transform:translateY(-40px) scale(.92);transition:transform .45s cubic-bezier(.2,1.3,.4,1),opacity .25s}
+.recu.sonne .recu-notif{opacity:1;transform:none}
+.recu-notif i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--rf);color:var(--ra);font:400 24px/1 var(--serif)}
+.recu-notif b,.recu-notif span{display:block}
+.recu-mail{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;padding:30px 18px 18px;overflow:auto;scrollbar-width:none;background:#FBF6EC;color:#1E1712;font-size:14.5px;line-height:1.38;transform:translateY(102%);transition:transform .5s cubic-bezier(.3,.8,.2,1)}
+.recu.ouvert .recu-mail{transform:none}
+.recu:not(.ouvert) .recu-mail{visibility:hidden}
+.recu-a{font-size:13px;color:#6B5E50}
+.recu-mail h3{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.05}
+.recu-mail dl>div{padding:8px 0;border-top:1px solid rgba(30,23,18,.12)}
+.recu-mail dt{font-size:13px;color:#6B5E50}
+.recu-mail dd{overflow-wrap:anywhere}
+.recu-mail .recu-total{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(30,23,18,.12)}
+.recu-mail .recu-total dt{font-size:14.5px;color:inherit}
+.recu-total dd{font-weight:700;font-size:19px}
+.recu-rep{align-self:stretch;flex:none;min-height:46px;border:0;border-radius:14px;background:var(--rf);color:#FFF6E6;font-weight:600;font-size:15px}
+.recu-bulle{align-self:flex-end;max-width:92%;padding:10px 13px;border-radius:16px 16px 4px 16px;background:var(--rf);color:#FFF6E6}
+.recu-parti{align-self:flex-end;font-size:13px;color:#6B5E50}
+.recu-titre{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,2.9vw,2.15rem);line-height:1.08}
+.recu-txt{display:grid;gap:14px;justify-items:start;line-height:1.5}
+.recu-vrai{font-size:.86rem;color:var(--cendre)}
+.en-film .recu{bottom:auto;top:16px;width:auto;padding:12px}
+.en-film .recu-txt{display:none}
+.en-film .recu-tel{height:min(480px,calc(100vh - 330px))}
+@media (max-width:640px){
+  .recu{right:12px;left:12px;width:auto;flex-direction:column;align-items:stretch;gap:14px;padding:18px 14px 14px;border-radius:22px;overflow:auto}
+  .recu-txt{display:contents}.recu-txt>p{order:1;padding:0 6px}.recu-txt .recu-titre{order:0;padding:0 6px;font-size:1.6rem}.recu-tel{order:2}.recu-txt .recu-vrai{order:3}.recu-txt .btn{order:4}
+  .recu-tel{width:100%;height:min(400px,calc(100vh - 420px));min-height:270px}
+  .recu-mail{padding-top:20px;gap:9px}
+  .recu-heure{padding-top:26px;font-size:54px}.recu-notif{top:98px}
+  .en-film .recu{left:auto;width:min(300px,calc(100% - 24px))}.en-film .recu-tel{height:min(400px,calc(100vh - 430px))}
+}
+@media (prefers-reduced-motion:reduce){.recu,.recu *{transition:none!important;animation:none!important}}

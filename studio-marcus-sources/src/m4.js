@@ -107,7 +107,7 @@ SM.mq.vinyl={
     root.addEventListener('click',function(e){
       var b=e.target.closest('button');if(!b)return;
       if(b.hasAttribute('data-cote')||b.hasAttribute('data-retirer')){var i=+(b.getAttribute('data-cote')||b.getAttribute('data-retirer')),p=K.l.indexOf(i);if(p>-1)K.l.splice(p,1);else K.l.push(i);K.ok=false;maj();SM.tressaille(b)}
-      else if(b.hasAttribute('data-pan-ok')){if(!K.l.length){msg.textContent=SM.fr('Mettez au moins un disque de côté.');return}if(!ag.pret()){msg.textContent=SM.fr('Il reste à choisir : '+ag.manque()+'.');return}K.ok=true;maj()}
+      else if(b.hasAttribute('data-pan-ok')){if(!K.l.length){msg.textContent=SM.fr('Mettez au moins un disque de côté.');return}if(!ag.pret()){msg.textContent=SM.fr('Il reste à choisir : '+ag.manque()+'.');return}K.ok=true;maj();var ds=K.l.map(info),un=ds.length<2;SM.recu('vinyl',{t:un?'Un disque à mettre de côté':ds.length+' disques à mettre de côté',l:[[un?'Disque':'Disques',ds.map(function(d){return d.t+', '+d.a}).join('\u00a0; ')],['Passage en boutique',ag.texte()]],total:SM.euros(ds.reduce(function(a,d){return a+d.p},0)),r:un?'Bonjour, votre disque est derrière le comptoir. À '+ag.texte().split(' ')[0]+' !':'Bonjour, vos disques sont derrière le comptoir. À '+ag.texte().split(' ')[0]+' !'})}
     });
     maj();
   },
@@ -124,7 +124,7 @@ SM.mq.vinyl={
     z.addEventListener('click',function(e){
       var b=e.target.closest('button');if(!b)return;
       if(b.hasAttribute('data-panne')){K.p=b.getAttribute('data-panne');K.ok=false;maj();SM.tressaille($('[data-diag-txt]',z))}
-      else if(b.hasAttribute('data-diag-ok')){if(!K.p){msg.textContent=SM.fr("Il reste à dire ce qu'elle a.");return}if(!ag.pret()){msg.textContent=SM.fr('Il reste à choisir : '+ag.manque()+'.');return}K.ok=true;maj()}
+      else if(b.hasAttribute('data-diag-ok')){if(!K.p){msg.textContent=SM.fr("Il reste à dire ce qu'elle a.");return}if(!ag.pret()){msg.textContent=SM.fr('Il reste à choisir : '+ag.manque()+'.');return}K.ok=true;maj();SM.recu('vinyl',{t:'Une platine à réparer',l:[['Ce que dit le client',$('[data-panne="'+K.p+'"]',z).textContent],['Ce que le site a annoncé',self.PANNES[K.p][0]],['Dépôt',ag.texte()]],r:"Bonjour, l'établi est réservé. Je regarde votre platine dès "+ag.texte().split(' ')[0]+'.'})}
     });
     maj();
   },

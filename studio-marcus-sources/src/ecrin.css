@@ -483,6 +483,6 @@ html:not(.js) .devis-bloc .chapeau{display:none}
 .entete-mono{height:38px;width:auto}
 .entete-mot{height:19px;width:auto}
 .entete.visible .entete-logo{animation:neon-allume .6s steps(1,end) .15s both}
-.pied-logo{display:block;width:180px;height:auto;margin:0 0 18px}
+.pied-logo{display:block;width:180px;aspect-ratio:607/300;margin:0 0 18px;background:var(--logo-complet) center/contain no-repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 @media (max-width:420px){.entete-mot{height:16px}.entete-mono{height:32px}}
 @media print{.pied-logo{filter:invert(1) hue-rotate(180deg)}}

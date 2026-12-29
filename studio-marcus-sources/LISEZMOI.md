@@ -15,6 +15,8 @@ Le livrable est `../index.html` : un seul fichier autonome (styles, scripts, pol
 | `pages.js` | pages d'une boutique, agendas (jours d'ouverture, jours fériés du Luxembourg) |
 | `conf.js`, `cameleon.*`, `sh/neon.frag` | « Mettez votre nom » : enseigne au néon et vitrine de démonstration |
 | `visite.js` | les visites automatiques des vitrines de la rue |
+| `film.js`, `film.css` | la visite en une minute : Lenz monte seule de 299 à 599 € |
+| `recu.js`, `recu.css` | l'autre côté du comptoir : ce que reçoit le commerçant quand un client commande |
 | `devis.js`, `vieux.*`, `print.css` | devis, avant/après, impression |
 
 `gen.py` fabrique les dessins et les listes, `fonts/` contient les polices réduites au latin utile, `logo/` le logo.
@@ -27,10 +29,12 @@ Une boutique porte `data-niv="1|2|3"`. Un élément marqué `data-des="2"` n'exi
 
 - `?nom=Chez%20Amado&metier=boulangerie&ville=Esch-sur-Alzette` : la fiche à son nom.
 - `?vitrine=lenz&niveau=3` : la boutique déjà montée en Sur-mesure.
+- `?visite=oui` : la visite en une minute démarre seule, à poser devant un commerçant.
 - `?heure=23:58` : règle l'heure du titre (essais) ; `?3d=non` : coupe la 3D (essais).
 
 ## Construire et vérifier
 
 - `python3 build.py` régénère `../index.html`.
 - `bash dev/tests.sh chromium` puis `bash dev/tests.sh webkit` (moteur de Safari) jouent toute la suite ; `BLOC=lenz node tests.js` n'en joue qu'une partie.
-- `node dev/vue.js becker 3 caveau ipad image.png` photographie une page d'une boutique.
+- `node dev/vue.js becker 3 caveau ipad image.png` photographie une page d'une boutique ; `NET=1` redessine la 3D en pleine définition.
+- `node dev/commande.js lenz tel image.png` passe une commande et photographie le téléphone du commerçant.

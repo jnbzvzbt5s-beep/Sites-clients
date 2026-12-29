@@ -155,7 +155,14 @@ SM.mq.forno={
     var s=this.s,L=this.L(),r=this.root,msg=$('[data-p-msg]',r);
     if(s.etat!=='cuit'&&!this.vide()){msg.textContent=L.manque_four;return}
     if(!s.creneau){msg.textContent=L.manque_creneau;return}
-    s.ok=true;this.maj();this.suivre(true);
+    s.ok=true;this.maj();this.suivre(true);this.prevenir();
+  },
+  /* le pizzaïolo lit toujours en français, et répond dans la langue du client */
+  prevenir:function(){
+    var s=this.s,F=T.fr,sl=s.creneau.split(':'),liv=s.mode==='livraison',h=this.heure(+sl[0],+sl[1]),l=s.panier.map(function(p){return [p.taille,p.base,p.ing]});
+    if(!this.vide())l.push([s.taille,s.base,Object.keys(s.ing)]);
+    var R={fr:['Bonjour, c\'est au four. '+(liv?'Livraison à ':'À tout de suite, à ')+h+'.'],de:['Guten Tag, Ihre Bestellung ist im Ofen. '+(liv?'Lieferung um ':'Bis gleich, um ')+h+' Uhr.','allemand'],en:['Hello, your order is in the oven. '+(liv?'Delivery at ':'See you at ')+h+'.','anglais'],pt:['Olá, a sua encomenda está no forno. '+(liv?'Entrega às ':'Até já, às ')+h+'.','portugais']}[s.langue];
+    SM.recu('forno',{t:l.length>1?'Nouvelle commande, '+l.length+' pizzas':'Nouvelle commande',l:l.map(function(p,i){return [(l.length>1?'Pizza '+(i+1)+', ':'Pizza de ')+p[0]+' cm',[F[p[1]==='creme'?'creme':'tomate']].concat(p[2].map(function(k){return F['i_'+k].charAt(0).toLowerCase()+F['i_'+k].slice(1)})).join(', ')]}).concat([[liv?'Livraison':'À emporter',(+sl[0])+' h '+sl[1].replace(/^(\d)$/,'0$1')],['Langue du client',R[1]||'']]),total:SM.euros(this.total()),r:R[0]});
   },
   recap:function(){
     var s=this.s,L=this.L(),n=Object.keys(s.ing).length,sl=s.creneau.split(':');

@@ -47,6 +47,7 @@
     thill:function(){return [[2600,R],[1700,clic('[data-metal-btn="jaune"]')],[1900,clic('[data-pierre-btn="rubis"]')],[1900,clic('[data-coupe="princesse"]')],[2600,clic('[data-metal-btn="blanc"]','[data-pierre-btn="emeraude"]','[data-coupe="emeraude"]','[data-lum="soir"]')],[2200,clic('[data-pave]')],[2600,function(r){clic('[data-lum="jour"]')(r);var i=$('[data-gravure]',r);i.value='Pour toujours';i.dispatchEvent(new Event('input',{bubbles:true}))}],[1800,va('.j-rdv')],[1100,clic('[data-jour="1"]')],[1000,clic('[data-heure="14:00"]')],[2600,clic('[data-confirmer]')],[2800,va('.j-creations')]]}
   };
   SM.visiteReset=function(root,garderPan){
+    if(SM.fermerRecu)SM.fermerRecu();
     var e=etats.get(root);if(e){e.i=0;e.t=0}
     if(!garderPan)root.style.setProperty('--pan','0px');
     var id=root.getAttribute('data-mq'),m=SM.mq[id];if(!m)return;

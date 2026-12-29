@@ -204,7 +204,7 @@ html.js .mq-becker.joue .b-bout{animation:mq-pose .7s cubic-bezier(.2,.7,.2,1) c
   .b-rang{grid-template-columns:repeat(2,1fr);gap:10px}
   .b-bout svg{width:70px}
   .b-accord-txt{font-size:24px}
-  .b-degustation{grid-template-columns:1fr;gap:20px}
+  .mq-becker[data-niv] .b-degustation{grid-template-columns:92px 1fr;gap:20px;padding:34px 18px}
   .b-verre{max-width:140px}
   .b-pied{flex-direction:column;padding:24px 18px 32px}
   .mq-becker[data-niv] .b-nav{flex-wrap:wrap}

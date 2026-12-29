@@ -152,7 +152,7 @@ SM.mq.becker={
       var b=e.target.closest('button');if(!b)return;
       if(b.hasAttribute('data-pers')){s.n=Math.max(1,Math.min(9,s.n+ +b.getAttribute('data-pers')));s.ok=false;maj();SM.tressaille($('[data-billet-prix]',z))}
       else if(b.hasAttribute('data-lg')){s.lg=b.getAttribute('data-lg');s.ok=false;maj()}
-      else if(b.hasAttribute('data-b-reserver')){if(!ag.pret()){msg.textContent=SM.fr('Il reste à choisir : '+ag.manque()+'.');return}s.ok=true;maj()}
+      else if(b.hasAttribute('data-b-reserver')){if(!ag.pret()){msg.textContent=SM.fr('Il reste à choisir : '+ag.manque()+'.');return}s.ok=true;maj();SM.recu('becker',{t:'Nouvelle réservation',l:[['Dégustation au caveau',s.n+(s.n>1?' personnes':' personne')+', en '+s.lg],['Jour et heure',ag.texte()]],total:SM.euros(s.n*12),r:'Bonjour, la table est à votre nom. Nous vous attendons '+ag.texte()+'.'})}
     });
     maj();
   },
@@ -191,7 +191,9 @@ SM.mq.becker={
       else if(b.hasAttribute('data-c-ok')){
         var r=K.t-K.l.length;if(r>0){msg.textContent=SM.fr('Il reste '+r+(r>1?' bouteilles':' bouteille')+' à choisir.');return}
         if(!ag.pret()){msg.textContent=SM.fr('Il reste à choisir : '+ag.manque()+'.');return}
-        K.ok=true;maj();var q=$('[data-bois]',z);if(q.getBoundingClientRect().top<60)q.scrollIntoView({behavior:SM.reduit()?'auto':'smooth',block:'center'});
+        K.ok=true;maj();var co=self.compte(),ca=K.mode==='caveau';
+        SM.recu('becker',{t:'Nouvelle commande',l:[['Caisse de '+K.t,SM.compte(K.l.slice().sort().map(function(k){return self.nom(k)}))],['Remise',co.rem?'− '+SM.euros(co.rem):''],[ca?'Retrait au caveau':'Livraison',ag.texte()]],total:SM.euros(co.total),r:'Bonjour, votre caisse est clouée. '+(ca?'Elle vous attend ':'Elle arrive ')+ag.texte()+'. Bonne dégustation !'});
+        var q=$('[data-bois]',z);if(q.getBoundingClientRect().top<60)q.scrollIntoView({behavior:SM.reduit()?'auto':'smooth',block:'center'});
       }
     });
     maj();

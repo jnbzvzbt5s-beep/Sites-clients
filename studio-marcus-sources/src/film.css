@@ -2,7 +2,7 @@
 .rue-film{margin:22px 0 0}
 .rue-film .btn{gap:.7em}
 .rue-film svg{width:12px;height:14px;fill:currentColor;flex:none}
-.film{position:absolute;left:50%;bottom:clamp(12px,2.4vh,26px);z-index:30;width:min(660px,calc(100% - 24px));transform:translateX(-50%);display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 18px 18px 24px;border-radius:14px;background:rgba(18,14,11,.95);color:var(--ivoire);box-shadow:0 0 0 1px rgba(243,236,225,.14),0 24px 60px rgba(0,0,0,.6);overflow:hidden;animation:film-vient .45s cubic-bezier(.2,.8,.2,1) both}
+.film{position:absolute;left:50%;bottom:clamp(12px,2.4vh,26px);z-index:30;width:min(660px,calc(100% - 24px));transform:translateX(-50%);display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 18px 18px 24px;border-radius:14px;background:#130F0C;color:var(--ivoire);box-shadow:0 0 0 1px rgba(243,236,225,.14),0 24px 60px rgba(0,0,0,.6);overflow:hidden;animation:film-vient .45s cubic-bezier(.2,.8,.2,1) both}
 .film::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#F0A344,#E8806A,#E69AC2);transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform .8s cubic-bezier(.3,.7,.2,1)}
 @keyframes film-vient{from{opacity:0;transform:translate(-50%,24px)}}
 .film-txt{margin:0;font-family:var(--serif);font-size:clamp(1.18rem,2vw,1.55rem);line-height:1.22;min-height:2.44em;display:flex;align-items:center}

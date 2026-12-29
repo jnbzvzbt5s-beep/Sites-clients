@@ -4,11 +4,11 @@ float arche(vec2 p,float r,float h){vec2 q=vec2(p.x,p.y-h);return p.y>h?length(q
 vec3 brique(vec2 p,float L){
   float r=length(p-vec2(0.,.30)),an=atan(p.x,p.y-.30);vec2 g;float k;
   if(p.y>.30&&r<1.02){k=1.;float i=floor((r-.64)/.19);g=vec2(an*(8.4+i*2.4)+i*.5,(r-.64)/.19);}
-  else if(p.y<=.30&&abs(p.x)<1.02){float i=floor((abs(p.x)-.64)/.19);g=vec2(p.y*7.5+i*.5,(abs(p.x)-.64)/.19);}
+  else if(p.y<=.30&&abs(p.x)<1.02){float i=floor((abs(p.x)-.64)/.19);g=vec2(sign(p.x)*(1.5708*(8.4+i*2.4)+(.30-p.y)*11.)+i*.5,(abs(p.x)-.64)/.19);}
   else{g=vec2(p.x*3.4+.5*floor(p.y*8.5),p.y*8.5);}
   vec2 id=floor(g),f=fract(g);float j=min(min(f.x,1.-f.x)*.55,min(f.y,1.-f.y)*.5);float b=smoothstep(.02,.075,j);
   float n=fbm(p*9.+id);vec3 c=mix(vec3(.30,.13,.085),vec3(.56,.27,.17),h2(id))*(.62+.7*n);c=mix(vec3(.11,.075,.06),c,b);
-  vec2 e=vec2(.012,0.);float relief=smoothstep(.02,.11,j)+n*.5;
+  float relief=smoothstep(.02,.11,j)+n*.5;
   return c*(.55+.55*relief);}
 float flamme(vec2 p,float g){float t=uT*1.25;p.x+=.05*sin(p.y*6.+t*2.+g)*p.y;vec2 q=vec2(p.x*3.4+g*7.,p.y*1.9-t*1.55);float n=fbm(q+.55*vec2(fbm(q*1.3+t*.4),fbm(q*1.3+4.-t*.5)));float w=mix(.52,.10,smoothstep(0.,.86,p.y));float e=1.-smoothstep(w*.35,w,abs(p.x));return n*1.25*e+ (.30-p.y*.95)*e;}
 vec4 image(vec2 f){
@@ -38,7 +38,14 @@ vec4 image(vec2 f){
   for(int i=0;i<14;i++){float k=float(i);float t=fract(uT*(.16+.12*h1(k*2.))+h1(k*5.));vec2 b=vec2((h1(k*7.+floor(uT*(.16+.12*h1(k*2.))+h1(k*5.)))-.5)*.9+.12*sin(t*9.+k),.05+t*1.55);float e=length((u-b)*vec2(1.,.75));col+=vec3(1.,.55,.18)*smoothstep(.011,.001,e)*(1.-t)*uFeu*2.;}
   /* halo sur la page */
   col+=vec3(1.,.40,.10)*uFeu*bat*.16*exp(-dot(u-vec2(0.,.2),u-vec2(0.,.2))*.85)*step(0.,d);
-  float bas=smoothstep(-.42,-.36,u.y);if(D>0.||u.y<-.36){}
-  col=mix(uFond+vec3(1.,.40,.10)*uFeu*bat*.12*exp(-u.x*u.x*1.4)*exp(-abs(u.y+.42)*3.5),col,bas);
+  col=mix(uFond+vec3(1.,.40,.10)*uFeu*bat*.12*exp(-u.x*u.x*1.4)*exp((u.y+.1)*3.5),col,smoothstep(-.3,0.,u.y));
+  /* tablette de pierre devant la bouche */
+  float ty=.004-u.y,tx=abs(u.x)-1.13-ty*.25*step(ty,.075);
+  if(ty>0.&&ty<.19&&tx<0.){float n=fbm(u*vec2(7.,26.))*.6+fbm(u*31.)*.4,l=exp(-u.x*u.x*1.9)*uFeu*bat;
+    vec3 p=mix(vec3(.17,.125,.10),vec3(.36,.27,.21),n);
+    p*=ty<.075?.55+vec3(2.3,1.02,.40)*l*(1.-ty*5.):.26+vec3(.75,.30,.11)*l*exp(-(ty-.075)*7.);
+    p+=vec3(1.,.55,.24)*l*.5*exp(-abs(ty-.075)*210.);
+    p*=smoothstep(.014,.022,abs(abs(u.x)-.38)+.006)*.35+.65;
+    col=mix(col,p,smoothstep(0.,-.008,tx)*smoothstep(.19,.182,ty));}
   col=mix(col,1.-exp(-(col-.75)*1.5)*.25,step(.75,col));
   return vec4(col,1.);}

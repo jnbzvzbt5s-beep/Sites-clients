@@ -20,6 +20,8 @@ const T={ordi:{width:1440,height:900},ipad:{width:1180,height:820},tel:{width:39
   await p.waitForTimeout(+att);
   if(process.env.HAUT)await p.evaluate(h=>{const s=document.querySelector('[data-calque-cadre]');(s&&s.offsetParent?s:document.scrollingElement).scrollTop=h},+process.env.HAUT);
   if(process.env.HAUT)await p.waitForTimeout(900);
+  // NET=1 : chaque scène figée et redessinée en pleine définition, comme sur un vrai appareil
+  if(process.env.NET){await p.evaluate(()=>SM.contextes.forEach(s=>{s.vivre(false);s.jusqua=0;s.ech=1;s.demander()}));await p.waitForTimeout(+process.env.NET>1?+process.env.NET:3500)}
   await p.screenshot({path:out,timeout:90000});
   console.log(out,err.slice(0,6).join('\n')||'aucune erreur');
   await b.close();

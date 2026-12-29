@@ -5,16 +5,16 @@ SM.NOMS={lenz:'Chocolaterie Lenz',becker:'Cave Becker',minett:'Brasserie Minett'
 SM.CHANGE={
   lenz:{
     2:{l:["Cinq pages : la maison, la collection, les ateliers, les avis et la boutique","Le bonbon tourne sous le doigt et s'ouvre couche par couche","Chacun des douze bonbons a sa fiche en volume","Les chiffres et les avis de la maison"],essai:"Essayez : ouvrez la page Collection et choisissez un bonbon.",pg:'collection',bt:'Voir la collection'},
-    3:{l:["Le client remplit son coffret case par case","Ruban, mot à joindre, retrait en boutique ou livraison","Le total se calcule et la commande se confirme"],essai:"Essayez : composez un coffret et fermez le couvercle.",pg:'coffret',bt:'Composer un coffret'}},
+    3:{l:["Le client remplit son coffret case par case","Ruban, mot à joindre, retrait en boutique ou livraison","Le total se calcule et la commande se confirme","Chaque demande arrive complète dans votre boîte e-mail"],essai:"Essayez : composez un coffret et fermez le couvercle.",pg:'coffret',bt:'Composer un coffret'}},
   becker:{
     2:{l:["Quatre pages : le domaine, les vins, à table, le caveau","La vallée vit : de l'aube à la nuit, du printemps à l'hiver","Une fiche complète pour chaque vin","Les chiffres et les avis du domaine"],essai:"Essayez : faites passer la vallée de l'aube à la nuit.",pg:'domaine',bt:'Voir la vallée'},
-    3:{l:["Trois questions, et le site conseille une bouteille","Le client compose sa caisse, la remise se calcule seule","La dégustation se réserve, jour et heure compris"],essai:"Essayez : composez une caisse de six.",pg:'caisse',bt:'Composer une caisse'}},
+    3:{l:["Trois questions, et le site conseille une bouteille","Le client compose sa caisse, la remise se calcule seule","La dégustation se réserve, jour et heure compris","Chaque demande arrive complète dans votre boîte e-mail"],essai:"Essayez : composez une caisse de six.",pg:'caisse',bt:'Composer une caisse'}},
   minett:{
     2:{l:["Quatre pages : les bières, la brasserie, l'agenda, le taproom","Le verre se remplit et penche sous le doigt","Les chiffres de la brasserie se comptent"],essai:"Essayez : changez de bière, le verre se remplit.",pg:'bieres',bt:'Voir les bières'},
-    3:{l:["Le client choisit sa table sur le plan du taproom","Il compose sa planche de quatre bières","Jour, heure et nombre de personnes, tout est confirmé"],essai:"Essayez : réservez une table sur le plan.",pg:'reserver',bt:'Réserver une table'}},
+    3:{l:["Le client choisit sa table sur le plan du taproom","Il compose sa planche de quatre bières","Jour, heure et nombre de personnes, tout est confirmé","Chaque demande arrive complète dans votre boîte e-mail"],essai:"Essayez : réservez une table sur le plan.",pg:'reserver',bt:'Réserver une table'}},
   vinyl:{
     2:{l:["Quatre pages : la platine, les bacs, les concerts, l'atelier","La platine tourne en volume, le bras se pose","Les pochettes se retournent et se trient par genre"],essai:"Essayez : retournez une pochette.",pg:'platine',bt:'Voir la platine'},
-    3:{l:["La platine joue vraiment : quatre morceaux, en 33 ou en 45 tours","Le disque se freine et se remonte au doigt","Les disques se mettent de côté, à retirer en boutique"],essai:"Essayez : lancez la musique, puis freinez le disque du doigt.",pg:'platine',bt:'Écouter un disque'}},
+    3:{l:["La platine joue vraiment : quatre morceaux, en 33 ou en 45 tours","Le disque se freine et se remonte au doigt","Les disques se mettent de côté, à retirer en boutique","Chaque demande arrive complète dans votre boîte e-mail"],essai:"Essayez : lancez la musique, puis freinez le disque du doigt.",pg:'platine',bt:'Écouter un disque'}},
   forno:{3:{l:[],pg:'',bt:''}},thill:{3:{l:[],pg:'',bt:''}}
 };
 SM.niv=function(id){var r=$('.mq[data-mq="'+id+'"]');return r?+r.getAttribute('data-niv')||1:1};
