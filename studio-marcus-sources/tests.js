@@ -30,7 +30,7 @@ async function page(opt = {}) {
   if (opt.init) await p.addInitScript(opt.init);
   p._errs = errs; p._ctx = ctx;
   await p.goto(URL + (opt.q || '') + (opt.ancre || ''));
-  if (opt.attente !== 0) await p.waitForTimeout(opt.attente || 2000);
+  if (opt.attente !== 0) { if (opt.js !== false) await p.waitForFunction(() => document.documentElement.classList.contains('pret')); await p.waitForTimeout(opt.attente || 2000); }
   return p;
 }
 async function fin(p, nom) { if (p._errs.length) erreursGlobales.push(nom + ' : ' + p._errs.join(' | ')); await p._ctx.close(); }
@@ -86,6 +86,14 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
     const [a, b] = await p.evaluate(() => [document.querySelector('[data-heure]').textContent.replace(/ /g, ' '), document.querySelector('[data-suite]').textContent.replace(/ /g, ' ')]);
     ok(`[4] ?heure=${q}`, a === t && b === s.replace(/ /g, ' '), a + ' / ' + b); await fin(p, 'heure');
   });
+  await bloc('démarrage : une boutique touchée tout de suite', async () => {
+    const p = await page({ attente: 0, w: 1180, h: 820 });
+    await p.waitForFunction(() => window.SM && SM.poserNiveau && SM.ouvrir);
+    const tot = await p.evaluate(() => { const avant = document.documentElement.classList.contains('pret'); SM.poserNiveau('thill', 3); SM.ouvrir('thill'); return avant; });
+    await p.waitForFunction(() => document.documentElement.classList.contains('pret')); await p.waitForTimeout(1800);
+    const r = await p.evaluate(() => { const m = document.querySelector('[data-calque] .mq'); return { id: m && m.dataset.mq, anneau: m ? Math.round(m.querySelector('.j-bague').getBoundingClientRect().width) : 0, pretes: document.querySelectorAll('.mq.la').length }; });
+    ok('[démarrage] Une boutique touchée avant la fin du chargement s’ouvre complète', r.id === 'thill' && r.anneau > 100 && r.pretes >= 6, JSON.stringify([tot, r])); await fin(p, 'démarrage');
+  });
   await bloc('4 : heures', async () => {
     const p = await page({ attente: 300 });
     const [a, lux] = await p.evaluate(() => [document.querySelector('[data-heure]').textContent, new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Luxembourg', hour: 'numeric', minute: '2-digit', hourCycle: 'h23' }).format(new Date())]);
@@ -109,7 +117,8 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
       ok(`[6] ${id} : ouverture à la touche Entrée, bouton Sortir`, k && await p.evaluate(() => document.querySelector('[data-calque]').hidden));
     }
     await p.evaluate(() => document.querySelector('.vt[data-vt="becker"]').scrollIntoView({ block: 'center', behavior: 'instant' })); await p.waitForTimeout(300);
-    await p.click('.vt[data-vt="becker"] .vt-cadre'); await p.keyboard.press('Escape'); await p.waitForTimeout(2500);
+    await p.evaluate(() => { const c = document.querySelector('[data-calque]'); window.vuOuvert = false; new MutationObserver(() => { if (!c.hidden) window.vuOuvert = true; }).observe(c, { attributes: true, attributeFilter: ['hidden'] }); });
+    await p.click('.vt[data-vt="becker"] .vt-cadre'); await p.keyboard.press('Escape'); await p.waitForFunction(() => window.vuOuvert && document.querySelector('[data-calque]').hidden, null, { timeout: 12000 }).catch(() => {}); await p.waitForTimeout(600);
     ok('[6] Échap pendant la transition d\'ouverture : la boutique se referme', await p.evaluate(() => document.querySelector('[data-calque]').hidden && !document.documentElement.classList.contains('calque-ouvert')));
     await p.click('.vt[data-vt="lenz"] .vt-plaque [data-ouvrir]'); await p.waitForTimeout(600);
     await p.click('[data-prec]'); await p.waitForTimeout(200);
@@ -437,7 +446,7 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
   await bloc('19 : pause hors écran', async () => {
     const p = await page();
     await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await p.waitForTimeout(400);
-    const r = await p.evaluate(() => { const m = document.querySelector('.mq[data-mq="vinyl"]'); return [m.dataset.actif, getComputedStyle(m.querySelector('.v-disque')).animationPlayState, getComputedStyle(document.querySelector('.mq-minett .m-bulles circle')).animationPlayState]; });
+    const r = await p.evaluate(() => { const m = document.querySelector('.mq[data-mq="vinyl"]'); return [m.dataset.actif, getComputedStyle(m.querySelector('.v-disque')).animationPlayState, getComputedStyle(document.querySelector('.mq-minett .m-bulles')).animationPlayState]; });
     await p.evaluate(() => document.querySelector('.vt[data-vt="vinyl"]').scrollIntoView({ block: 'center', behavior: 'instant' })); await p.waitForTimeout(800);
     const s = await p.evaluate(() => { const m = document.querySelector('.mq[data-mq="vinyl"]'); return [m.dataset.actif, getComputedStyle(m.querySelector('.v-disque')).animationPlayState]; });
     ok('[19] Maquette hors écran en pause, reprise à l\'écran', r.join() === 'false,paused,paused' && s.join() === 'true,running', r.join() + ' / ' + s.join());
@@ -506,7 +515,7 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
   } });
   await bloc('retours du client', async () => {
     const p = await page({ js: false, attente: 300 });
-    const n = await p.evaluate(() => [document.querySelector('.mq-thill .j-bague').getBBox().width > 100, [...document.querySelectorAll('.mq-minett [data-page]:not([hidden])')].filter(e => getComputedStyle(e).display !== 'none').length, document.querySelectorAll('.mq-vinyl [data-page]:not([hidden])').length]);
+    const n = await p.evaluate(() => [document.querySelector('.mq-thill .j-bague').getBoundingClientRect().width > 100, [...document.querySelectorAll('.mq-minett [data-page]:not([hidden])')].filter(e => getComputedStyle(e).display !== 'none').length, document.querySelectorAll('.mq-vinyl [data-page]:not([hidden])').length]);
     ok('[client] Sans JS : bague dessinée, toutes les pages des maquettes Pro visibles', n.join() === 'true,4,4', n.join()); await fin(p, 'maquettes sans js');
     const q = await page({ attente: 300 });
     const et = await q.evaluate(() => document.querySelectorAll('.etape')[2].textContent);
@@ -676,7 +685,7 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
     minett: async p => { const c = () => p.evaluate(() => document.querySelector('[data-calque] .m-verre').closest('[data-verse]').getAttribute('data-verse')); const a = await c(); await p.locator(C + '[data-biere-btn="stout"], ' + C + '[data-b="stout"], ' + C + 'button:has-text("Schmelz")').first().click(); await p.waitForTimeout(3200); const b = await c(); return [a !== b && b === 'stout', a + ' puis ' + b]; },
     vinyl: async p => { const t = () => p.evaluate(() => { const e = document.querySelector('[data-calque] .v-disque'); return e.getAttribute('style') + getComputedStyle(e).transform + (e.querySelector('g') ? getComputedStyle(e.querySelector('g')).transform : ''); }); await p.click(C + '[data-lecture]'); await p.waitForFunction(() => SM.son.etat().actif, null, { timeout: 20000 }).catch(() => {}); await p.waitForTimeout(900); const a = await t(); await p.waitForTimeout(300); const b = await t(); p._errs = p._errs.filter(x => !/ScriptProcessorNode is deprecated/.test(x)); return [a !== b, a.slice(0, 60)]; },
     forno: async p => { await p.locator(C + '[data-four]').dispatchEvent('pointerdown'); const a = await p.evaluate(() => !!document.querySelector('[data-calque] .attise')); return [a, 'attisé']; },
-    thill: async p => { const f = () => p.evaluate(() => { const s = getComputedStyle(document.querySelector('[data-calque] .j-bague')); return [0, 1, 2, 3, 4, 5].map(i => (+s.getPropertyValue('--f' + i)).toFixed(2)).join(' '); }); const b = await p.locator(C + '.j-bague').boundingBox(), v = []; for (const k of [.15, .5, .85]) { await p.mouse.move(b.x + b.width * k, b.y + b.height * .4); await p.waitForTimeout(700); v.push(await f()); } await p.click(C + '[data-metal="blanc"], ' + C + '[data-metal-btn="blanc"]'); await p.waitForTimeout(200); const m = await p.evaluate(() => document.querySelector('[data-calque] .mq').getAttribute('data-metal')); return [new Set(v).size > 1 && m === 'blanc', v.join(' / ') + ' ' + m]; }
+    thill: async p => { const f = () => p.evaluate(() => { return [...document.querySelectorAll('[data-calque] .j-feu')].map(e => e.style.opacity).join(' '); }); const b = await p.locator(C + '.j-bague').boundingBox(), v = []; for (const k of [.15, .5, .85]) { await p.mouse.move(b.x + b.width * k, b.y + b.height * .4); await p.waitForTimeout(700); v.push(await f()); } await p.click(C + '[data-metal="blanc"], ' + C + '[data-metal-btn="blanc"]'); await p.waitForTimeout(200); const m = await p.evaluate(() => document.querySelector('[data-calque] .mq').getAttribute('data-metal')); return [new Set(v).size > 1 && m === 'blanc', v.join(' / ') + ' ' + m]; }
   };
   for (const id of Object.keys(DES)) await bloc('dessins ' + id, async () => {
     const p = await page({ attente: 600 }); const l = [];
@@ -686,17 +695,30 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
   });
   await bloc('dessins : la rue et le néon', async () => {
     const p = await page({ q: '?nom=Chez%20Amado' });
-    const r = await p.evaluate(() => { const t = [...document.querySelectorAll('[data-rue-nom]')], r = document.querySelector('.ru-ens rect'); return { noms: t.map(x => x.textContent), plans: document.querySelectorAll('.ru-p').length, tient: t[0].getBBox().width <= r.getBBox().width - 8 || t[1].getBBox().width <= r.getBBox().width - 8, fen: document.querySelectorAll('.ru .fen').length }; });
-    ok('[dessins] La rue porte le nom du visiteur, sur la devanture et sur le panneau', r.noms.length === 2 && r.noms.every(x => x === 'Chez Amado') && r.plans === 6 && r.tient && r.fen > 40, JSON.stringify(r));
+    const r = await p.evaluate(() => { const t = [...document.querySelectorAll('[data-rue-nom]')], r = document.querySelector('.ru-ens rect'); return { noms: t.map(x => x.textContent), calques: document.querySelectorAll('.ru > .cq').length, tient: t[0].getBBox().width <= r.getBBox().width - 8 || t[1].getBBox().width <= r.getBBox().width - 8, fen: document.querySelectorAll('.ru .fen').length }; });
+    ok('[dessins] La rue porte le nom du visiteur, sur la devanture et sur le panneau', r.noms.length === 2 && r.noms.every(x => x === 'Chez Amado') && r.calques > 12 && r.tient && r.fen > 9, JSON.stringify(r));
     ok('[dessins] La rue est riche en teintes', await divers(p, p.locator('.hero')) > 120);
     await p.mouse.click(1200, 300); await p.waitForTimeout(60); const e1 = await p.evaluate(() => document.querySelectorAll('.ru .eteinte').length); await p.waitForTimeout(3200); const e2 = await p.evaluate(() => document.querySelectorAll('.ru .eteinte').length);
-    ok('[dessins] Un doigt dans la rue : les fenêtres se rallument de proche en proche', e1 > 20 && e2 === 0, e1 + ' puis ' + e2);
+    ok('[dessins] Un doigt dans la rue : les fenêtres se rallument de proche en proche', e1 > 9 && e2 === 0, e1 + ' puis ' + e2);
     await p.evaluate(() => document.querySelector('.conf-neon').scrollIntoView({ block: 'center', behavior: 'instant' })); await p.waitForTimeout(1200);
     const n = await divers(p, p.locator('.conf-neon')); await p.click('.conf-neon'); const et = await p.evaluate(() => document.querySelector('[data-n-lum]').classList.contains('eteint')); await p.click('.conf-neon'); const al = await p.evaluate(() => !document.querySelector('[data-n-lum]').classList.contains('eteint'));
     ok('[dessins] Le néon est peint, s’éteint et se rallume au toucher', n > 40 && et && al, [n, et, al].join(' '));
     const d = await Promise.all([p.waitForEvent('download', { timeout: 9000 }), p.click('[data-garder]')]).then(x => x[0], () => null); const f = d && await d.path(), o = f && fs.readFileSync(f);
     ok('[dessins] L’image de l’enseigne se télécharge en 1600 × 900', !!o && d.suggestedFilename() === 'enseigne-chez-amado.png' && o.readUInt32BE(16) === 1600 && o.readUInt32BE(20) === 900, d ? d.suggestedFilename() + ' ' + (o.length / 1024).toFixed(0) + ' Ko' : 'rien');
     ok('[dessins] Plus aucune scène en trois dimensions dans la page', !/webgl|gl_FragColor|precision highp/i.test(fs.readFileSync(FILE, 'utf8'))); await fin(p, 'dessins rue');
+  });
+  // une animation à l'intérieur d'un grand dessin le fait repeindre en entier à chaque image : tout ce qui bouge doit avoir son propre calque
+  for (const id of ['page', ...Object.keys(DES)]) await bloc('fluidité ' + id, async () => {
+    const p = await page({ attente: 600 }), f = [];
+    const dedans = () => p.evaluate(() => new Promise(r => {
+      const c = new Set(), k = (e, q) => { let s = e.closest('svg'); if (!s || e === s) return; while (s.parentNode.closest && s.parentNode.closest('svg')) s = s.parentNode.closest('svg'); const n = s.querySelectorAll('*').length; if (n > 70) c.add((s.getAttribute('class') || s.parentNode.className) + ' (' + n + ') ' + q); };
+      document.getAnimations().forEach(a => { const e = a.effect && a.effect.target; if (e && a.playState === 'running' && a.effect.getTiming().iterations === Infinity) k(e, a.animationName); });
+      const o = new MutationObserver(l => { const v = new Map(); l.forEach(m => v.set(m.target, (v.get(m.target) || 0) + 1)); v.forEach((x, e) => k(e, 'script')); }); setTimeout(() => o.observe(document.body, { attributes: true, subtree: true }), 100); setTimeout(() => { o.disconnect(); r([...c]); }, 500);
+    }));
+    if (id === 'page') ok('[fluidité] Aucune couleur animée à la racine : elle ferait recalculer toute la page à chaque image', await p.evaluate(() => [document.documentElement, document.body].every(e => !getComputedStyle(e).transitionProperty.includes('--'))));
+    if (id === 'page') { const H = await p.evaluate(() => document.body.scrollHeight); for (let y = 0; y < H; y += 1100) { await p.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), y); await p.waitForTimeout(700); f.push(...await dedans()); } f.splice(0, f.length, ...f.filter(x => !/^fixe|script$/.test(x))); }
+    else for (const n of [1, 2, 3]) { await p.evaluate(([id, n]) => { SM.poserNiveau(id, n); SM.ouvrir(id); }, [id, n]); await p.waitForTimeout(3600); f.push(...await dedans()); await p.keyboard.press('Escape'); await p.waitForTimeout(500); }
+    ok(`[fluidité] ${id} : rien ne bouge en continu à l’intérieur d’un grand dessin`, f.length === 0, [...new Set(f)].join(', ')); await fin(p, 'fluidité ' + id);
   });
   await bloc('dessins sans JavaScript et sans animation', async () => {
     for (const [nom, o] of [['sans JavaScript', { js: false }], ['mouvement réduit', { reduit: true }]]) {

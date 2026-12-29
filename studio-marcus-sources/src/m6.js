@@ -49,16 +49,17 @@ SM.mq.thill={
   prix:function(){var s=this.s,p=this.METAL[s.metal]+this.PIERRE[s.pierre]*(s.pierre==='aucune'?0:this.MULT[s.ct])+(s.pave?this.PAVE:0)+(s.gravure.trim()?40:0);return Math.round(p/10)*10},
   /* ---- la lumière : chaque facette s'allume quand elle passe devant ---- */
   eclairer:function(root){
-    var self=this,z=$('[data-scene-bague]',root),b=this.svg=$('.j-bague',z),v=this.v={a:.6,f:.55,x:0,y:0,q:[60,58,280,312]},c=this.c={a:.6,x:0,y:0,libre:0,retour:0,cadre:[60,58,280,312]},vu='',cad='';
+    var self=this,z=$('[data-scene-bague]',root),b=this.svg=$('.j-cadre',z),fx=$$('.j-feu',b),v=this.v={a:.6,f:.55,x:0,y:0,q:[60,58,280,312]},c=this.c={a:.6,x:0,y:0,libre:0,retour:0,cadre:[60,58,280,312]},vu='';
     this.sc=SM.boucle(root,z,function(t,dt){
-      var V=SM.vers,m=performance.now(),i,s='',k,q=v.q;
+      var V=SM.vers,m=performance.now(),i,s,k,q=v.q;
       if(m>c.libre){c.a+=dt*.55;c.x=Math.sin(t*.5)*.35;c.y=Math.cos(t*.37)*.25}
       if(c.retour&&m>c.retour){c.retour=0;c.cadre=[60,58,280,312]}
       V(v,'a',c.a,dt,6);V(v,'x',c.x,dt,5);V(v,'y',c.y,dt,5);
-      for(i=0;i<6;i++){k=Math.max(0,Math.cos(v.a-i*1.0472));k=.06+.94*k*k*k;s+='--f'+i+':'+k.toFixed(2)+';'}
-      s+='transform:perspective(900px) rotateX('+(-v.y*5).toFixed(2)+'deg) rotateY('+(v.x*8).toFixed(2)+'deg)';
-      if(s!==vu){vu=s;b.style.cssText=s}
-      for(i=0;i<4;i++)V(q,i,c.cadre[i],dt,4.2);k=q.map(function(x){return x.toFixed(1)}).join(' ');if(k!==cad){cad=k;b.setAttribute('viewBox',k)}
+      for(i=0;i<6;i++){k=Math.max(0,Math.cos(v.a-i*1.0472));k=(.06+.94*k*k*k).toFixed(2);if(fx[i]._o!==k){fx[i]._o=k;fx[i].style.opacity=k}}
+      for(i=0;i<4;i++)V(q,i,c.cadre[i],dt,4.2);
+      k=Math.min(280/q[2],312/q[3]);
+      s='perspective(1350px) rotateX('+(-v.y*5).toFixed(2)+'deg) rotateY('+(v.x*8).toFixed(2)+'deg) translate('+((200-q[0]-q[2]/2)*k/4.2).toFixed(2)+'%,'+((214-q[1]-q[3]/2)*k/4.68).toFixed(2)+'%) scale('+(k/1.5).toFixed(4)+')';
+      if(s!==vu){vu=s;b.style.transform=s}
     },2);
     function vers(e){var r=z.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*2-1,y=(e.clientY-r.top)/r.height*2-1,a=Math.atan2(y+.25,x);c.libre=performance.now()+1600;while(a-c.a>Math.PI)a-=6.28319;while(a-c.a<-Math.PI)a+=6.28319;c.a=a;c.x=x;c.y=y;self.sc.demander()}
     z.addEventListener('pointermove',function(e){if(SM.niv('thill')>1&&e.pointerType==='mouse')vers(e)},{passive:true});

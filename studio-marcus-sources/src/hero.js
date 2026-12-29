@@ -1,7 +1,7 @@
 /* ---------- L'ouverture : la rue dessinée ---------- */
 SM.module('ouverture',function(){
   var z=$('[data-rue-decor]');if(!z)return;
-  var ru=$('.ru-cam',z),svg=$('svg',z),noms=$$('[data-rue-nom]',z),noir=$('[data-passage]'),v={x:0,y:0},c={x:0,y:0},elan=false;
+  var ru=$('.ru-cam',z),noms=$$('[data-rue-nom]',z),noir=$('[data-passage]'),v={x:0,y:0},c={x:0,y:0},elan=false;
   SM.rueNom=function(n){noms.forEach(function(t){SM.nomme(t,n||'Votre nom')})};
   if(SM.p.nom)SM.rueNom(SM.p.nom);
   SM.polices(function(){SM.rueNom(SM.p.nom)});
@@ -13,12 +13,13 @@ SM.module('ouverture',function(){
     f.forEach(function(p){p[0].classList.add('eteinte')});f.forEach(function(p){setTimeout(function(){p[0].classList.remove('eteinte')},250+p[1]*1.5)});
   });
   if(SM.reduit())return;
-  /* on avance d'un pas en faisant défiler ; les plans glissent avec la souris */
-  var tic=0;
-  addEventListener('scroll',function(){if(tic||elan)return;tic=requestAnimationFrame(function(){tic=0;var k=Math.min(1.6,(window.pageYOffset||0)/(innerHeight||800));ru.style.transform=k?'scale('+(1+k*.16).toFixed(4)+')':''})},{passive:true});
-  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
-    var p=$$('.ru-p',svg),K=[2,4,0,9,13,20];
-    var b=SM.boucle(null,z,function(t,dt){SM.vers(v,'x',c.x,dt,3);SM.vers(v,'y',c.y,dt,3);p.forEach(function(g,i){if(K[i])g.setAttribute('transform','translate('+(-v.x*K[i]).toFixed(1)+' '+(-v.y*K[i]*.4).toFixed(1)+')')})});
+  /* on avance d'un pas en faisant défiler ; à la souris, la rue suit un peu le regard. Seul le calque de la rue bouge. */
+  var tic=0,k=0,fin=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  function camera(){ru.style.transform=(fin?'translate('+(-v.x*14).toFixed(1)+'px,'+(-v.y*6).toFixed(1)+'px) ':'')+'scale('+(1+(fin?.03:0)+k*.16).toFixed(4)+')'}
+  addEventListener('scroll',function(){if(tic||elan)return;tic=requestAnimationFrame(function(){tic=0;var n=Math.min(1.6,(window.pageYOffset||0)/(innerHeight||800));if(n!==k){k=n;camera()}})},{passive:true});
+  if(fin){
+    camera();
+    var b=SM.boucle(null,z,function(t,dt){SM.vers(v,'x',c.x,dt,3);SM.vers(v,'y',c.y,dt,3);if(!elan)camera()});
     addEventListener('pointermove',function(e){if(e.pointerType!=='mouse'||(window.pageYOffset||0)>innerHeight)return;c.x=e.clientX/innerWidth*2-1;c.y=e.clientY/innerHeight*2-1;b.animer(1200)},{passive:true});
   }
   /* « Entrer dans la rue » : on avance entre les vitrines, puis la vraie rue s'ouvre */

@@ -39,22 +39,23 @@ def _four():
     # l'intérieur
     o.append(f'<g clip-path="url(#fo-bo)"><path d="M260 320H660V570H260z" fill="url(#fo-in)"/><g fill="none" stroke="#C2481A" stroke-opacity=".5" stroke-width="3">' + ''.join(f'<path d="{_arc(CX + 6, CY - 8, 158 - i * 30, 146 - i * 30)}" stroke-dasharray="30 3"/>' for i in range(4)) + '</g>')
     o.append(f'<path d="M322 512H598L700 566H220z" fill="url(#fo-so)"/><path d="M394 512L352 566M460 512V566M526 512L568 566M300 526H620M262 544H660" stroke="#7E3216" stroke-width="2" opacity=".55"/>')
-    o.append('<circle class="p-halo" cx="380" cy="470" r="230" fill="url(#fo-lu)"/>')
+    o.append('<circle opacity=".72" cx="380" cy="470" r="230" fill="url(#fo-lu)"/>')
     # feu de bois : braises, bûches, flammes
-    o.append('<g class="p-feu"><g transform="translate(362 532)">')
+    AN = (268, 334, 384, 226); fl = []
     F = [(0, -44, 1, '1.3s'), (0, 26, 1.05, '1.7s'), (0, -8, 1.18, '1.1s'), (1, -36, 1.0, '1.5s'), (1, 32, .98, '1.2s'), (1, -4, 1.16, '1.6s'), (2, -26, 1.2, '.9s'), (2, 28, 1.1, '1.1s'), (2, 2, 1.35, '1s')]
-    for i, (q, x, e, d) in enumerate(F): o.append(f'<g transform="translate({x})scale({-e if i % 2 else e} {e})" fill="{FC[q]}"><use class="p-fl" style="--t:{d};--r:-{(i * 37) % 90 / 100}s" href="#fl{q}"/></g>')
-    o.append('<g fill="#FFF3C4">' + ''.join(f'<g transform="translate({x})scale({e})"><use class="p-fl" style="--t:{d};--r:-.3s" href="#fl2"/></g>' for x, e, d in ((-20, .62, '.8s'), (20, .56, '1s'), (2, .74, '.9s'))) + '</g></g></g>')
-    o.append('<g stroke-linecap="round"><path d="M290 540L424 524M300 522L432 542" stroke="#2A0E08" stroke-width="19"/><path d="M294 535L420 519M306 518L430 536" stroke="#7A2E12" stroke-width="5"/><path d="M322 545l22-3M372 536l26 3M340 524l16 2" stroke="#FFB53A" stroke-width="4"/></g><g fill="#2A0E08"><ellipse cx="290" cy="540" rx="8" ry="10"/><ellipse cx="432" cy="542" rx="8" ry="10"/></g><g fill="none" stroke="#C26A2E" stroke-width="1.8"><ellipse cx="290" cy="540" rx="4.500" ry="6"/><ellipse cx="432" cy="542" rx="4.500" ry="6"/></g>'.replace('.500', '.5'))
+    for i, (q, x, e, d, c, t) in enumerate([(q, x, e, d, FC[q], (i * 37) % 90 / 100) for i, (q, x, e, d) in enumerate(F)] + [(2, x, e, d, '#FFF3C4', .3) for x, e, d in ((-20, .62, '.8s'), (20, .56, '1s'), (2, .74, '.9s'))]):
+        h = (162, 140, 88)[q] * e; w = (48, 36, 22)[q] * e; fl.append(cq(AN, (362 + x - w, 532 - h, 2 * w, h), f'<use href="#fl{q}" fill="{c}" transform="translate({362 + x} 532)scale({-e if i < 9 and i % 2 else e} {e})"/>', 'p-fl', f'--t:{d};--r:-{t}s'))
+    avant = '<g stroke-linecap="round"><path d="M290 540L424 524M300 522L432 542" stroke="#2A0E08" stroke-width="19"/><path d="M294 535L420 519M306 518L430 536" stroke="#7A2E12" stroke-width="5"/><path d="M322 545l22-3M372 536l26 3M340 524l16 2" stroke="#FFB53A" stroke-width="4"/></g><g fill="#2A0E08"><ellipse cx="290" cy="540" rx="8" ry="10"/><ellipse cx="432" cy="542" rx="8" ry="10"/></g><g fill="none" stroke="#C26A2E" stroke-width="1.8"><ellipse cx="290" cy="540" rx="4.500" ry="6"/><ellipse cx="432" cy="542" rx="4.500" ry="6"/></g>'.replace('.500', '.5')
+    antre = f'<div class="p-antre">{cq(AN, AN, '<circle cx="380" cy="470" r="230" fill="url(#fo-lu)"/>', "p-halo")}<div class="p-feu">{"".join(fl)}</div>{cq(AN, (268, 500, 384, 60), serre(avant))}</div>'
     BR = {}
     for i in range(24): BR.setdefault((["#FF7A1C", "#FFB53A", "#E23F18", "#7A2410"][i % 4], [6, 10, 8, 9][i % 4]), []).append((r.randint(286, 450), r.randint(549, 559)))
     o.append(''.join(points(l, c, w) for (c, w), l in BR.items()))
     # la pizza au four, vraie pizza en perspective
     o.append('<ellipse cx="548" cy="549" rx="80" ry="13" fill="#5A1E0C" opacity=".6"/><g transform="translate(548 540)scale(.54 .125)"><use href="#g-cuit"/><use href="#g-tomate"/><use href="#pz-mb"/></g><path d="M473 540q75 26 150 0v5q-75 26-150 0z" fill="#8A4416" opacity=".75"/></g>')
     # étincelles
-    o.append('<g class="p-braises" fill="#FFD27A">' + ''.join(f'<circle cx="{x}" cy="{y}" r="{q}" style="--d:{d}s;--x:{dx}px"/>' for x, y, q, d, dx in ((330, 460, 2.6, 0, 20), (372, 440, 2, .7, -14), (410, 470, 3, 1.3, 26), (352, 420, 2, 1.9, 34), (392, 430, 2.4, 2.5, -8), (436, 480, 2, .4, 40), (318, 480, 2, 2.2, 10))) + '</g>')
+    VB = (0, 0, 920, 800); etin = ''.join(cq(VB, (x - 4, y - 4, 8, 8), f'<circle cx="{x}" cy="{y}" r="{q}" fill="#FFD27A"/>', 'p-etin', f'--d:{d}s;--x:{dx}px') for x, y, q, d, dx in ((330, 460, 2.6, 0, 20), (372, 440, 2, .7, -14), (410, 470, 3, 1.3, 26), (352, 420, 2, 1.9, 34), (392, 430, 2.4, 2.5, -8), (436, 480, 2, .4, 40), (318, 480, 2, 2.2, 10)))
     # tablette de pierre
-    o.append('<path d="M20 556H900V590H20z" fill="url(#fo-ta)"/><path d="M20 556H900V562H20z" fill="#FFF3DA" opacity=".8"/><path d="M38 590H882V606H38z" fill="#120806" opacity=".55"/><path d="M150 577h70M300 582h120M640 575h90M790 581h60" stroke="#8E7052" stroke-width="2" opacity=".6"/><ellipse class="p-halo" cx="430" cy="566" rx="230" ry="22" fill="url(#fo-lu)" opacity=".7"/>')
+    o.append('<path d="M20 556H900V590H20z" fill="url(#fo-ta)"/><path d="M20 556H900V562H20z" fill="#FFF3DA" opacity=".8"/><path d="M38 590H882V606H38z" fill="#120806" opacity=".55"/><path d="M150 577h70M300 582h120M640 575h90M790 581h60" stroke="#8E7052" stroke-width="2" opacity=".6"/><ellipse cx="430" cy="566" rx="230" ry="22" fill="url(#fo-lu)" opacity=".7"/>')
     # soubassement et niche à bois
     o.append('<path d="M38 590H882V800H38z" fill="#5A2415"/><g fill="none" stroke="#7A3520" stroke-width="22">' + ''.join(f'<path d="M38 {618 + j * 27}H882" stroke-dasharray="52 5" stroke-dashoffset="{(j % 2) * 26}"/>' for j in range(7)) + '</g><path d="M38 590H882V628H38z" fill="#120806" opacity=".45"/>')
     o.append('<path d="M276 800V716A184 88 0 0 1 644 716V800z" fill="#C4602E"/><path d="M292 800V716A168 74 0 0 1 628 716V800z" fill="#140806"/><g clip-path="url(#fo-ni)">')
@@ -68,7 +69,7 @@ def _four():
     # huile et basilic
     o.append('<g transform="translate(784 556)"><path d="M-26 0V-40L-9-66V-88H9V-66L26-40V0z" fill="url(#fo-cu)"/><path d="M9-70Q40-84 56-108" fill="none" stroke="#C46A38" stroke-width="6" stroke-linecap="round"/><path d="M-26-34Q-56-44-44-66T-9-74" fill="none" stroke="#8A3E1C" stroke-width="5"/><path d="M-11-94H11V-84H-11z" fill="#F0A36A"/></g>')
     o.append('<g transform="translate(132 556)"><g transform="translate(0 -62)">' + ''.join(f'<use href="#g-basilic" transform="translate({x} {y})rotate({a})scale({e})"/>' for x, y, a, e in ((-26, 2, 200, 1.7), (28, 0, -20, 1.7), (-14, -24, 230, 1.8), (18, -26, -60, 1.8), (0, -40, -95, 1.7), (-34, -14, 190, 1.4), (36, -18, -30, 1.4), (0, -8, -80, 1.8))) + '</g><path d="M-34-46H34L26 0H-26z" fill="#C9653A"/><path d="M-38-54H38V-42H-38z" fill="#E08A5A"/><path d="M12-42H34L26 0H8z" fill="#8E3C1E" opacity=".5"/></g>')
-    return f'<svg class="p-foyer" viewBox="0 0 920 800" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs>{D}</defs>{serre("".join(o))}</svg>'
+    return f'<div class="p-foyer" aria-hidden="true"><svg class="fixe" viewBox="0 0 920 800"><defs>{D}</defs>{serre("".join(o))}</svg>{antre}{etin}</div>'
 
 _P = {}
 def places():
@@ -81,7 +82,7 @@ def planche():
     """la planche, la pizza du client et, au four, une couronne de flammes"""
     r = random.Random(8); P = places(); o = []
     D = rg('pl-bo', [(0, '#B07A48'), (.8, '#99653A'), (1, '#7A4C2A')], '40%', '36%', '70%') + rg('pl-ch', [(0, '#FF8A2A', '.9'), (.6, '#FF5A1A', '.55'), (1, '#FF4A10', '0')]) + '<clipPath id="pl-ro"><circle r="182"/></clipPath><clipPath id="pl-re"><path data-reste d="M-260-260H260V260H-260z"/></clipPath>'
-    o.append('<g class="p-couronne">' + ''.join(f'<g transform="rotate({a})translate(0 -158)scale({e})" fill="{FC[q]}"><use class="p-fl" style="--t:{t}s;--r:-{t / 3:.2f}s" href="#fl{q}"/></g>' for a, e, q, t in [(a, round(r.uniform(.5, .72), 2), 0, round(r.uniform(.9, 1.6), 1)) for a in range(-115, 116, 23)] + [(a, round(r.uniform(.46, .62), 2), 1, round(r.uniform(.8, 1.4), 1)) for a in range(-104, 105, 26)] + [(a, round(r.uniform(.5, .7), 2), 2, round(r.uniform(.7, 1.1), 1)) for a in range(-90, 91, 30)]) + '</g>')
+    feu = ( ''.join(f'<g transform="rotate({a})translate(0 -158)scale({e})" fill="{FC[q]}"><use class="p-fl" style="--t:{t}s;--r:-{t / 3:.2f}s" href="#fl{q}"/></g>' for a, e, q, t in [(a, round(r.uniform(.5, .72), 2), 0, round(r.uniform(.9, 1.6), 1)) for a in range(-115, 116, 23)] + [(a, round(r.uniform(.46, .62), 2), 1, round(r.uniform(.8, 1.4), 1)) for a in range(-104, 105, 26)] + [(a, round(r.uniform(.5, .7), 2), 2, round(r.uniform(.7, 1.1), 1)) for a in range(-90, 91, 30)]))
     # la planche
     o.append('<g transform="rotate(-32)"><path d="M-26 170H26V262A26 26 0 0 1-26 262z" fill="#120C08" opacity=".5" transform="translate(-10 12)"/></g><circle cx="7" cy="12" r="184" fill="#0D0907" opacity=".5"/><g transform="rotate(-32)"><path d="M-25 160H25V262A25 25 0 0 1-25 262z" fill="#99653A"/><path d="M-25 160H-17V262A25 25 0 0 0-10 283 25 25 0 0 1-25 262z" fill="#C68E58"/><circle cy="258" r="9" fill="#231E1B"/></g><circle r="184" fill="#5E381E"/><circle r="182" fill="url(#pl-bo)"/>')
     v = ''.join(f'<path d="{lisse([(-190, y), (-90, y + r.uniform(-7, 7)), (10, y + r.uniform(-7, 7)), (100, y + r.uniform(-7, 7)), (190, y)])}"/>' for y in range(-160, 170, 26))
@@ -93,8 +94,9 @@ def planche():
     o.append('<g class="p-tail"><g clip-path="url(#pl-re)"><circle cx="4" cy="7" r="140" fill="#1A0D06" opacity=".4"/><g id="p-tout"><use href="#g-cru"/><use class="cu" href="#g-cuit"/><use class="p-s1" href="#g-tomate"/><use class="p-s2" href="#g-creme"/>')
     for k in RANG: o.append(f'<g class="p-ing{" on" if k in ("mozza", "basilic") else ""}" data-ing="{k}">{pose(P, k)}</g>')
     o.append('</g><g class="p-traits" stroke="#4A1C0C" stroke-width="1.8" stroke-linecap="round"><path d="M-138 0H138M0-138V138M-98-98L98 98M98-98L-98 98"/></g></g><g data-parts></g></g>')
-    o.append('<g class="p-vapeur" fill="none" stroke="#FFF7EA" stroke-width="9" stroke-linecap="round">' + ''.join(f'<path d="M{x} 0q-16-22 0-44t0-44" style="--d:{d}s"/>' for x, d in ((-60, 0), (0, .8), (58, 1.6))) + '</g>')
-    return f'<svg class="p-pizza" viewBox="-200 -200 400 400" aria-hidden="true"><defs>{D}</defs>{serre("".join(o))}</svg>'
+    vap = '<g fill="none" stroke="#FFF7EA" stroke-width="9" stroke-linecap="round">' + ''.join(f'<path d="M{x} 0q-16-22 0-44t0-44" style="--d:{d}s"/>' for x, d in ((-60, 0), (0, .8), (58, 1.6))) + '</g>'
+    sv = lambda c, x: f'<svg class="fixe {c}" viewBox="-200 -200 400 400">{x}</svg>'
+    return f'<div class="p-pizza" aria-hidden="true">{sv("p-couronne", serre(feu))}{sv("", f"<defs>{D}</defs>" + serre("".join(o)))}{sv("p-vapeur", vap)}</div>'
 
 def vignette(k):
     b, l = RECETTES[k]; P = places()

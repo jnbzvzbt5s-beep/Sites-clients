@@ -1,5 +1,5 @@
-# Génère src/chantier.html : la façade des quatre étapes
-import os; C=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','src','chantier.html')
+# Dessine la façade des quatre étapes d'un seul tenant, dans dev/chantier.brut.html. src/chantier.html en est tiré à la main : décor fixe d'un côté, ce qui bouge de l'autre
+import os; C=os.path.join(os.path.dirname(os.path.abspath(__file__)),'chantier.brut.html')
 def r(x,y,w,h,f,rx=0,extra=''):
     return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{f}"'+(f' rx="{rx}"' if rx else '')+extra+'/>'
 o=[]

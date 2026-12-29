@@ -1,8 +1,9 @@
 /* ========== LA FAÇADE DES QUATRE ÉTAPES ========== */
 .etape--j .etape-n{transition:background-color .5s,color .5s,box-shadow .5s,border-color .5s}
 .etape--j:not(.fait) .etape-n{background:var(--nuit-2);color:var(--ivoire);border-color:rgba(243,236,225,.3);box-shadow:none}
-.chantier{pointer-events:none}
-.ch-svg{width:100%;height:100%;overflow:visible}
+.chantier{pointer-events:none;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+/* deux dessins superposés : la façade, qu'on ne repeint qu'aux étapes, et ce qui vit devant */
+.ch-svg{grid-area:1/1;width:100%;height:100%;overflow:visible;will-change:transform}
 .ch-svg *{vector-effect:none}
 .ch-t{font-size:var(--ch-t,36px)}
 /* mise en page */

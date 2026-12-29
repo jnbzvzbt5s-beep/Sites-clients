@@ -12,7 +12,7 @@ SM.onglets=function(root,o){
       // en Vitrine, toutes les pages se suivent sur une seule
       var tout=(+root.getAttribute('data-niv')||1)<2,p=page(id);
       pages.forEach(function(q){q.hidden=!tout&&q!==p;q.classList.remove('vu')});
-      if(!p)return;void p.offsetWidth;pages.forEach(function(q){if(!q.hidden)q.classList.add('vu')});haut();
+      if(!p)return;if(SM.pret)void p.offsetWidth;pages.forEach(function(q){if(!q.hidden)q.classList.add('vu')});haut();
       if(o.surPage)o.surPage(id,p);
     }
     clearTimeout(minuteur);

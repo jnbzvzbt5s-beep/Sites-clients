@@ -152,10 +152,9 @@ def gemme(k, E=58):
         m = max(fl)
         if m > .3 and A > .012: FL.setdefault(fl.index(m), []).append(chemin(pl, K))
     ct = contour(co)
-    o = f'<path d="{chemin(ct, K*1.01)}" fill="var(--g3)"/>'+''.join(f'<path d="{"".join(T[t])}" fill="var(--g{t})"/>' for t in sorted(T))
+    o = f'<g id="j-{k}-b"><path d="{chemin(ct, K*1.01)}" fill="var(--g3)"/>'+''.join(f'<path d="{"".join(T[t])}" fill="var(--g{t})"/>' for t in sorted(T))
     ar = ''.join(chemin(c, K) for c in co)
-    o += f'<path d="{ar}" fill="none" stroke="var(--ga)" stroke-width=".9" stroke-linejoin="round" opacity=".55"/><g fill="var(--gf)">'+''.join(f'<path class="j-fx" style="opacity:var(--f{i},{".5" if i in (1, 4) else 0})" d="{"".join(FL[i])}"/>' for i in sorted(FL))+'</g>'
-    o += f'<path d="{chemin(ct, K)}" fill="none" stroke="var(--ga)" stroke-width="2.2" stroke-linejoin="round" opacity=".8"/>'
+    o += f'<path d="{ar}" fill="none" stroke="var(--ga)" stroke-width=".9" stroke-linejoin="round" opacity=".55"/><path d="{chemin(ct, K)}" fill="none" stroke="var(--ga)" stroke-width="2.2" stroke-linejoin="round" opacity=".8"/></g><g fill="var(--gf)">'+''.join(f'<path class="j-fx" id="j-{k}-{i}" style="opacity:var(--f{i},{".5" if i in (1, 4) else 0})" d="{"".join(FL[i])}"/>' for i in sorted(FL))+'</g>'
     return f'<g id="j-{k}">{o}</g>'
 
 # ---------- l'anneau ----------
@@ -267,8 +266,13 @@ def _pose(k): return f'<use href="#j-{k}" transform="translate({n(CXP)} {n(CYP)}
 def bague():
     """la bague que le client compose"""
     M = lambda i: f'var(--m{i})'; _, r = anneau()
-    pi = ''.join(f'<g class="j-co j-co--{k}">{chaton(k, M, _pose(k))}</g>' for k in GEMMES)
-    return f'<svg class="j-bague" viewBox="60 58 280 312" aria-hidden="true"><g id="j-vive"><ellipse cx="206" cy="342" rx="150" ry="26" fill="url(#j-om)"/>{r["int"]}{grave("", M, 1)}{r["ext"]}<use class="j-pavage" href="#j-pav"/>{r["av"]}<g class="j-pierre">{pi}</g><g class="j-eclats" fill="#fff">{etoile(166, 104, 15)}{etoile(238, 112, 11)}{etoile(206, 86, 9)}{etoile(270, 208, 9)}</g></g></svg>'
+    V = (60, 58, 280, 312); T = f'translate({n(CXP)} {n(CYP)})scale({RS/100})'; co = lambda f: ''.join(f'<g class="j-co j-co--{k}">{f(k)}</g>' for k in GEMMES)
+    # la monture, puis la pierre, puis six jeux de facettes : un calque par direction de lumière, dont seule l'opacité change
+    pi = [chaton(k, M, '|').split('|') for k in GEMMES]; bas, hautes = dict(zip(GEMMES, (p[0] for p in pi))), dict(zip(GEMMES, (p[1] for p in pi)))
+    P = (128, 84, 144, 126); fx = ''.join(cq(V, P, f'<g style="--f{i}:1">' + co(lambda k: f'<use href="#j-{k}-{i}" fill="var(--gf)" transform="{T}"/>') + '</g>', 'j-feu', f'opacity:{o}') for i, o in enumerate((.75, .2, .1, .35, .1, .6)))
+    et = ''.join(cq(V, (x - q, y - q, 2 * q, 2 * q), etoile(x, y, q), 'j-eclat', f'--d:{d}s') for x, y, q, d in ((166, 104, 15, 0), (238, 112, 11, .7), (206, 86, 9, 1.4), (270, 208, 9, 2)))
+    return (f'<div class="j-bague" aria-hidden="true"><div class="j-cadre"><svg class="fixe" viewBox="60 58 280 312"><ellipse cx="206" cy="342" rx="150" ry="26" fill="url(#j-om)"/>{r["int"]}{grave("", M, 1)}{r["ext"]}<use class="j-pavage" href="#j-pav"/>{r["av"]}</svg>'
+        f'<div class="j-pierre">{cq(V, P, co(lambda k: bas[k] + f'<use href="#j-{k}-b" transform="{T}"/>'))}{fx}{cq(V, P, co(lambda k: hautes[k]))}</div>{et}</div></div>')
 def creation(metal, pi, coupe, ct, pave, grav, pre):
     """une création de la maison, figée à la fabrication"""
     M = lambda i: f'var(--m{i})'; G, r = anneau(pre, M, 0); e = {'0.3': .7, '0.5': .85, '0.8': 1, '1': 1.14}[ct]

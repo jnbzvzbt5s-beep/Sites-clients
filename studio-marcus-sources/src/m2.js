@@ -26,22 +26,19 @@ SM.mq.becker={
       if(b.hasAttribute('data-saison')){self.saison(b.getAttribute('data-saison'));self.c.auto=false}
     });
     /* la vallée : l'heure et la saison redonnent chaque teinte du dessin */
-    var ciel=$('[data-b-ciel]',root),va=$('.va',ciel),hero=$('.b-hero',root),att=false,sc=null,T=SM.vallee.saison;
-    function copie(o){var r={};Object.keys(o).forEach(function(k){r[k]=o[k].slice?o[k].slice():o[k]});return r}
+    var ciel=$('[data-b-ciel]',root),va=$('.va',ciel),hero=$('.b-hero',root),att=false,sc=null;
     function maj(){att=false;var r=hero.getBoundingClientRect(),y=Math.max(0,(sc?sc.getBoundingClientRect().top:0)-r.top);if(y<r.height)ciel.style.transform=y>1?'translateY('+(y*.34).toFixed(1)+'px)':''}
     function onScroll(){if(!att){att=true;requestAnimationFrame(maj)}}
     this.brancher=function(){var n=root.parentElement&&root.parentElement.closest('.calque-cadre,.telephone-ecran');if(n===sc)return;if(sc)sc.removeEventListener('scroll',onScroll);sc=n;if(sc)sc.addEventListener('scroll',onScroll,{passive:true});maj()};
-    this.v={h:2,x:0,y:0,s:copie(T('ete'))};this.c={h:2,x:0,y:0,s:T('ete'),auto:true,t:0};
-    var pose='',plans=$$('.va-p',va),K=[0,1,3,6,10,16],px='';
+    this.v={x:0,y:0};this.c={h:2,x:0,y:0,s:'ete',auto:true,t:0};
+    var peindre=SM.vallee.peintre(va),px='',J=[2,2.75,1.75,1];
     this.ciel=SM.boucle(root,ciel,function(t,dt){
-      var v=self.v,c=self.c,V=SM.vers,k,i;
-      if(c.auto&&SM.niv('becker')>1&&!SM.reduit()){c.t+=dt;var J=[2,2.75,1.75,1],q=c.t/8.5,z=Math.floor(q),f=Math.max(0,(q-z)*8.5-6.2)/2.3;f=f*f*(3-2*f);c.h=J[z%4]+(J[(z+1)%4]-J[z%4])*f;self.curseur()}
-      V(v,'h',c.h,dt,3.4);V(v.s,'neige',c.s.neige,dt,2.4);['a','b','s','t1','t2','ch'].forEach(function(n){for(i=0;i<3;i++)V(v.s[n],i,c.s[n][i],dt,2.4)});
-      var cle=v.h.toFixed(2)+v.s.neige.toFixed(2)+Math.round(v.s.a[0])+Math.round(v.s.t2[1]);
-      if(cle!==pose){pose=cle;var o=SM.vallee(v.h,v.s);for(k in o)va.style.setProperty(k,o[k])}
-      V(v,'x',c.x,dt,3);V(v,'y',c.y,dt,3);var g=v.x.toFixed(2)+v.y.toFixed(2);if(g!==px){px=g;plans.forEach(function(p,i){if(K[i])p.setAttribute('transform','translate('+(-v.x*K[i]).toFixed(1)+' '+(-v.y*K[i]*.4).toFixed(1)+')')})}
+      var v=self.v,c=self.c,V=SM.vers,ms=420;
+      if(c.auto&&SM.niv('becker')>1&&!SM.reduit()){c.t+=dt;var h=J[Math.floor(c.t/8.5+.27)%4];if(h!==c.h){c.h=h;self.curseur()}ms=2300}
+      if(c.lent){ms=c.lent;c.lent=0}
+      peindre(c.h,c.s,ms);
+      if(Math.abs(c.x-v.x)+Math.abs(c.y-v.y)>.004){V(v,'x',c.x,dt,3);V(v,'y',c.y,dt,3);va.style.transform='translate('+(-v.x*9).toFixed(1)+'px,'+(-v.y*4).toFixed(1)+'px) scale(1.02)'}
     },2);
-    if(SM.fin())SM.pointeur(hero,function(x,y,e){if(e.pointerType==='mouse'&&SM.niv('becker')>1){self.c.x=x;self.c.y=y}});
     var cur=this.cur=$('[data-b-heure]',root);
     cur.addEventListener('input',function(){self.c.auto=false;self.c.h=+cur.value;self.curseur(true);self.ciel.demander()});
     /* la bouteille se penche et le verre se remplit */
@@ -68,11 +65,11 @@ SM.mq.becker={
     var c=this.c,l=$('[data-b-heure-nom]',this.root),n=this.HEURES[Math.round(Math.max(0,Math.min(3,c.h)))],t=SM.fr(n);
     if(!main)this.cur.value=c.h;if(l.textContent!==t)l.textContent=t;this.cur.setAttribute('aria-valuetext',n);
   },
-  saison:function(k){this.c.s=SM.vallee.saison(k);SM.presse($$('[data-saison]',this.root),function(b){return b.getAttribute('data-saison')===k});this.ciel.demander()},
+  saison:function(k){this.c.s=k;this.c.lent=900;SM.presse($$('[data-saison]',this.root),function(b){return b.getAttribute('data-saison')===k});this.ciel.demander()},
   heure:function(h){this.c.auto=false;this.c.h=h;this.curseur()},
   niveau:function(root,n){
     $$('[data-vin-btn]',root).forEach(function(b){b.disabled=n<2});
-    this.c.auto=true;this.c.t=0;this.c.h=2;this.v.h=2;this.curseur();this.saison('ete');this.pages.montrer('domaine',false);
+    this.c.auto=true;this.c.t=0;this.c.h=2;this.curseur();this.saison('ete');this.pages.montrer('domaine',false);
   },
   aller:function(p){this.pages.montrer(p,true)},
   fiche:function(k){

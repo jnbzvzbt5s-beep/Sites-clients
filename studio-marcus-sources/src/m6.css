@@ -67,7 +67,10 @@ html:not(.js) .j-voir{display:none}
 .j-mes-zone i{border-radius:50%;background:radial-gradient(circle,#EBD9A6 0 68%,#C9C2B6 69%);box-shadow:0 0 0 1.5px #6B4E16}
 .j-mesure.bague i{background:#fff;box-shadow:0 0 0 9px #D9B25F,0 0 0 10.5px #8A6A2C,inset 0 0 0 1.5px #8A6A2C}
 .j-mesure input{width:100%;max-width:320px;height:32px;accent-color:#8A6A2C}
-.j-bague{position:absolute;left:0;top:5%;width:100%;height:84%;overflow:visible}
+.j-bague{position:absolute;left:0;top:5%;width:100%;height:84%;container-type:size}
+/* dessinée à une fois et demie sa taille : la vue peut s'approcher sans perdre un trait */
+.j-cadre{--w:min(100cqw,89.74cqh);position:absolute;width:calc(var(--w)*1.5);aspect-ratio:280/312;left:calc(50% - var(--w)*.75);top:calc(50% - var(--w)*.8357);transform:scale(.6667);will-change:transform}
+@supports not (width:1cqw){.j-cadre{--w:min(100%,380px)}}
 .mq-thill[data-niv="1"] .j-bague{top:4%;height:92%}
 @property --m0{syntax:"<color>";inherits:true;initial-value:#fff}@property --m1{syntax:"<color>";inherits:true;initial-value:#fff}@property --m2{syntax:"<color>";inherits:true;initial-value:#fff}@property --m3{syntax:"<color>";inherits:true;initial-value:#fff}@property --m4{syntax:"<color>";inherits:true;initial-value:#fff}@property --m5{syntax:"<color>";inherits:true;initial-value:#fff}@property --m6{syntax:"<color>";inherits:true;initial-value:#fff}@property --m7{syntax:"<color>";inherits:true;initial-value:#fff}@property --m8{syntax:"<color>";inherits:true;initial-value:#fff}@property --g0{syntax:"<color>";inherits:true;initial-value:#fff}@property --g1{syntax:"<color>";inherits:true;initial-value:#fff}@property --g2{syntax:"<color>";inherits:true;initial-value:#fff}@property --g3{syntax:"<color>";inherits:true;initial-value:#fff}@property --g4{syntax:"<color>";inherits:true;initial-value:#fff}@property --g5{syntax:"<color>";inherits:true;initial-value:#fff}@property --g6{syntax:"<color>";inherits:true;initial-value:#fff}@property --g7{syntax:"<color>";inherits:true;initial-value:#fff}@property --g8{syntax:"<color>";inherits:true;initial-value:#fff}
 .mq-thill{--m0:#4E2214;--m1:#743C2A;--m2:#995641;--m3:#B9745D;--m4:#D6967C;--m5:#EAB59C;--m6:#F6D1BE;--m7:#FCE9DE;--m8:#FFFFFF;--g0:#5A5048;--g1:#8A8076;--g2:#AFA59B;--g3:#CBC3BB;--g4:#DDD7D0;--g5:#EAE6E1;--g6:#F4F1EE;--g7:#FBFAF8;--g8:#FFFFFF;--ga:#fff;--gf:#fff;--f0:0.75;--f1:0.2;--f2:0.1;--f3:0.35;--f4:0.1;--f5:0.6;--ct:.85;transition:--m0 .5s,--m1 .5s,--m2 .5s,--m3 .5s,--m4 .5s,--m5 .5s,--m6 .5s,--m7 .5s,--m8 .5s,--g0 .5s,--g1 .5s,--g2 .5s,--g3 .5s,--g4 .5s,--g5 .5s,--g6 .5s,--g7 .5s,--g8 .5s}
@@ -81,15 +84,14 @@ html:not(.js) .j-voir{display:none}
 .or0{stop-color:var(--m0)}.or1{stop-color:var(--m1)}.or2{stop-color:var(--m2)}.or3{stop-color:var(--m3)}.or4{stop-color:var(--m4)}.or5{stop-color:var(--m5)}.or6{stop-color:var(--m6)}.or7{stop-color:var(--m7)}.or8{stop-color:var(--m8)}
 /* la monture montrée suit la taille de la pierre, --ct sa grosseur */
 .j-co{display:none}.mq-thill[data-forme="rond"] .j-co--rond,.mq-thill[data-forme="emeraude"] .j-co--emeraude,.mq-thill[data-forme="princesse"] .j-co--princesse{display:inline}
-.j-pierre{transform-origin:200px 182px;transform:scale(var(--ct));transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .4s}
+.j-pierre{position:absolute;inset:0;transform-origin:50% 39.74%;transform:scale(var(--ct));transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .4s}
 .mq-thill[data-pierre="aucune"] .j-pierre{opacity:0;transform:scale(.2)}
 .j-pavage{opacity:0;transition:opacity .5s}.mq-thill[data-paves="oui"] .j-pavage{opacity:1}
 .j-gravure{font-family:var(--serif);font-style:italic;font-size:17px}
-.j-eclats path{transform-box:fill-box;transform-origin:center;opacity:0}
-.mq-thill.joue .j-eclats path{animation:j-eclat 2.6s ease-in-out infinite}
-.mq-thill.joue .j-eclats path:nth-child(2){animation-delay:.7s}.mq-thill.joue .j-eclats path:nth-child(3){animation-delay:1.4s}.mq-thill.joue .j-eclats path:nth-child(4){animation-delay:2s}
+.j-eclat{opacity:0;fill:#fff}
+.mq-thill.joue .j-eclat{animation:j-eclat 2.6s ease-in-out var(--d) infinite}
 @keyframes j-eclat{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
-.mq-thill[data-pierre="aucune"] .j-eclats{display:none}
+.mq-thill[data-pierre="aucune"] .j-eclat{display:none}
 .j-panneau{display:grid;gap:0;padding:26px 28px;border-radius:20px;background:#fff;box-shadow:0 30px 60px -30px rgba(20,17,16,.25),inset 0 0 0 1px rgba(201,160,78,.25)}
 .j-lib{display:block;margin:16px 0 8px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--taupe)}
 .j-panneau > .j-lib:first-child{margin-top:0}

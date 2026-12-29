@@ -13,7 +13,6 @@
   --largeur:1360px;
   --halo-force:1; --grain:.05;
   color-scheme:dark;
-  transition:--accent .8s ease;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;overflow-x:hidden}
@@ -31,11 +30,13 @@ html:not(.js) .needs-js{display:none!important}
 
 /* grain, halo, fil */
 .grain{position:fixed;inset:0;pointer-events:none;z-index:90;opacity:var(--grain);transition:opacity 1s;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-html.dans-rue{--grain:.02}
+html.dans-rue .grain{--grain:.02}
+/* la couleur change sur ces deux éléments seulement : animée à la racine, elle ferait recalculer toute la page à chaque image */
+.fil{transition:--accent .8s ease}
 .halo{position:fixed;left:0;top:0;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(closest-side,rgba(240,163,68,.13),rgba(240,163,68,.05) 45%,rgba(240,163,68,0));opacity:1;transition:opacity 1.2s;will-change:transform;transform:translate3d(70vw,30vh,0)}
 html.dans-rue .halo{opacity:.3}
 @media not all and (hover:hover) and (pointer:fine){.halo{opacity:.6}html.dans-rue .halo{opacity:.18}}
-.ambiance{position:fixed;inset:0;z-index:0;pointer-events:none;transition:opacity 1.2s;background:radial-gradient(70% 55% at 90% 6%,rgba(240,163,68,.12),transparent 70%)}
+.ambiance{position:fixed;inset:0;z-index:0;pointer-events:none;transition:opacity 1.2s,--accent .8s ease;background:radial-gradient(70% 55% at 90% 6%,rgba(240,163,68,.12),transparent 70%)}
 @supports (color:color-mix(in srgb,red 10%,transparent)){.ambiance{background:radial-gradient(70% 55% at 90% 6%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 70%),radial-gradient(55% 45% at 0% 100%,color-mix(in srgb,var(--accent) 11%,transparent),transparent 70%)}}
 html.dans-rue .ambiance{opacity:.3}
 .fil{position:fixed;left:0;top:0;bottom:0;width:2px;z-index:95;pointer-events:none;background:var(--accent);transform-origin:top;transform:scaleY(0)}
@@ -112,23 +113,28 @@ html.js .hero-heure{white-space:nowrap}
 @media (max-width:700px){.reperes{gap:8px 26px}.reperes li{border:0;margin:0;padding:0}}
 .insec{white-space:nowrap}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
-@keyframes fen-allume{0%{opacity:0}30%{opacity:.5}40%{opacity:.25}100%{opacity:.92}}
+@keyframes fen-nuit{0%{opacity:.95}30%{opacity:.5}42%{opacity:.75}100%{opacity:0}}
 
 /* ========== MANIFESTE ========== */
 .manifeste{min-height:88vh;min-height:88svh;display:flex;align-items:center}
 .ouverture{position:relative}
+.ouverture::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38vh;z-index:0;pointer-events:none;background:linear-gradient(rgba(21,17,13,0),rgba(21,17,13,.72) 60%,var(--nuit))}
 /* la rue dessinée : elle reste derrière l'ouverture et le manifeste, puis s'efface */
 .rue-decor{--W:max(100vw,160vh);position:sticky;top:0;height:100vh;margin-bottom:-100vh;z-index:0;overflow:hidden;pointer-events:none;background:#150C10}
 @supports (height:100svh){.rue-decor{--W:max(100vw,160svh);height:100svh;margin-bottom:-100svh}}
-.ru-cam{position:absolute;inset:0;transform-origin:63.1% 60%}
-.ru{position:absolute;top:0;height:100%;width:var(--W);left:max(calc(100vw - var(--W)),calc(50vw - var(--W)*.675));max-width:none;overflow:visible}
+.ru-cam{position:absolute;inset:0;transform-origin:63.1% 60%;will-change:transform}
+.ru{position:absolute;width:var(--W);height:calc(var(--W)/1.6);top:calc(50% - var(--W)/3.2);left:max(calc(100vw - var(--W)),calc(50vw - var(--W)*.675))}
+/* un dessin fixe et ses calques : seuls les calques bougent, le décor n'est peint qu'une fois */
+/* un tracé de découpe rangé dans un décor caché doit continuer de découper */
+clipPath *,mask *{visibility:visible}
+.fixe{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;overflow:visible}
+.cq{position:absolute;display:block;max-width:none;overflow:visible;pointer-events:none;will-change:transform,opacity}
 .elan .ru-cam{transform:scale(3.4)!important;transition:transform 1.15s cubic-bezier(.6,0,.9,.6)}
-.rue-decor::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,11,9,.93),rgba(14,11,9,.86) 36%,rgba(14,11,9,.44) 54%,transparent 70%),linear-gradient(180deg,rgba(14,11,9,.42),transparent 20%,transparent 80%,rgba(14,11,9,.5))}
+.rue-decor::after{will-change:opacity;content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,11,9,.93),rgba(14,11,9,.86) 36%,rgba(14,11,9,.44) 54%,transparent 70%),linear-gradient(180deg,rgba(14,11,9,.42),transparent 20%,transparent 80%,rgba(14,11,9,.5))}
 .elan::after{opacity:0;transition:opacity .5s}
-.ru .fl{transition:opacity .5s}
-.ru .fen.eteinte .fl{opacity:0}
 .ru-n{font-family:var(--serif)}
-html.js .ru .fen:not(.eteinte) .fl{animation:fen-allume .5s ease-out var(--d,0s) backwards}
+.fen{opacity:0;fill:#221119;transition:opacity .4s}.fen.eteinte{opacity:.95}
+html.js .fen{animation:fen-nuit .5s ease-out var(--d,0s) backwards}
 @keyframes ru-scin{50%{opacity:.25}}
 @keyframes ru-lan{0%,100%{opacity:1}42%{opacity:.86}47%{opacity:1}53%{opacity:.8}}
 @keyframes ru-gui{to{transform:translateY(2.4px)}}
@@ -223,14 +229,20 @@ html:not(.js) .vt-ecran{max-height:560px}
 html:not(.js) .ens--neon .neon-lum{opacity:1}
 html:not(.js) .ens-volet{transform:scaleX(0)}
 html:not(.js) .ens-projo{opacity:1}
+/* une vitrine se met en page pour elle seule ; loin de l'écran, elle n'est pas peinte (content-visibility ferait mieux, mais fait planter Chrome) */
+html.js .vt-ecran{contain:layout paint}
+/* au démarrage, les six boutiques entrent l'une après l'autre : la rue s'affiche sans les attendre */
+html.js .vt .mq:not(.la){display:none}
+.loin .mq,.hero.loin .rue-decor{visibility:hidden}.loin .vt-reflet{display:none}
 html.js .vt-ecran .mq{position:absolute;left:0;top:0;width:var(--mq-w,1280px);transform-origin:0 0;transform:scale(var(--k,.5))}
+@property --pan{syntax:"<length>";inherits:false;initial-value:0px}
 html.js .vt-ecran .mq.en-visite{transform:scale(var(--k,.5)) translateY(calc(var(--pan,0px) * -1));transition:transform 1.5s cubic-bezier(.45,0,.25,1)}
 .vt-vitre::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%);opacity:1;transition:opacity 1.4s ease}
 .vt-nuit{position:absolute;inset:0;z-index:1;pointer-events:none;background:#0B0907;opacity:.78;transition:opacity 1.4s ease}
 .vt.allumee .vt-nuit{opacity:0}
 .vt.allumee .vt-vitre::after{opacity:.35}
 html:not(.js) .vt-nuit{display:none}
-.vt-reflet{position:absolute;inset:-40%;pointer-events:none;z-index:2;background:linear-gradient(115deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.07) 47%,rgba(255,255,255,.02) 52%,rgba(255,255,255,0) 58%);transform:translate3d(var(--rx,0px),0,0)}
+.vt-reflet{position:absolute;inset:0 -40%;pointer-events:none;z-index:2;background:linear-gradient(115deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.07) 47%,rgba(255,255,255,.02) 52%,rgba(255,255,255,0) 58%);transform:translate3d(var(--rx,0px),0,0)}
 @media not all and (hover:hover) and (pointer:fine){.vt-reflet{animation:reflet-glisse 14s ease-in-out infinite alternate}}
 @keyframes reflet-glisse{from{transform:translate3d(-12%,0,0)}to{transform:translate3d(12%,0,0)}}
 .vt-trottoir{position:absolute;left:8%;right:8%;bottom:-38px;height:60px;border-radius:50%;background:radial-gradient(closest-side,var(--lum),transparent);opacity:0;transition:opacity 1.4s ease .3s;pointer-events:none;z-index:-1}
@@ -266,9 +278,10 @@ html:not(.js) .vt:target .vt-sortir{display:flex;position:fixed;left:0;right:0;t
 .f-thill{font-family:var(--fraunces);font-weight:300;font-size:2.5rem;color:#EBD3A6}
 
 /* ========== CALQUE PLEIN ÉCRAN ========== */
-.calque{position:fixed;inset:0;z-index:130;display:flex;flex-direction:column;background:rgba(10,8,6,.78)}
+.calque{position:fixed;inset:0;z-index:130;display:flex;flex-direction:column;background:radial-gradient(90% 70% at 50% 40%,#2A2017,#120E0A 70%)}
+/* boutique ouverte : la page derrière ne coûte plus rien */
+html.calque-ouvert main,html.calque-ouvert .pied,html.calque-ouvert .entete{visibility:hidden}
 @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
-  .calque{background:rgba(10,8,6,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 }
 .calque.entre{animation:calque-entre .28s ease-out both}
 @keyframes calque-entre{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}

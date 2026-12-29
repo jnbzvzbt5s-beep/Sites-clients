@@ -36,6 +36,19 @@ Une boutique porte `data-niv="1|2|3"`. Un élément marqué `data-des="2"` n'exi
 - `?visite=oui` : la visite en une minute démarre seule, à poser devant un commerçant.
 - `?heure=23:58` : règle l'heure du titre (essais).
 
+## Fluidité : la règle du calque
+
+Dans Safari, animer un élément à l'intérieur d'un grand `<svg>` fait repeindre tout le `<svg>` à chaque image. Chaque scène est donc faite d'un décor dessiné une seule fois (`.fixe`) et de petits `<svg class="cq">` posés dessus au pourcentage près (`cq()` dans `art/base.py`). Seule la racine d'un calque s'anime, et seulement par `transform` ou `opacity`.
+
+- La vallée change d'heure par un fondu entre deux exemplaires du décor : `SM.vallee.peintre` peint le suivant une fois, caché, puis l'éclaire.
+- Loin de l'écran, une vitrine porte `.loin` et n'est plus peinte. Boutique ouverte, la page derrière est masquée.
+- Au démarrage, les modules passent par tranches de 9 ms (`src/fin.js`) et les six boutiques entrent une par une.
+- `content-visibility` est à éviter : il fait planter Chrome sur cette page.
+- `PLAYWRIGHT_BROWSERS_PATH=… node dev/fluide.js` donne les images par seconde dans le moteur de Safari ; `node dev/dedans.js` liste ce qui bouge encore à l'intérieur d'un dessin ; `node dev/demarrage.js` et `node dev/memoire.js` mesurent le démarrage et la mémoire. Les tests « fluidité » de `tests.js` refusent toute animation continue dans un grand dessin.
+- Jamais de variable animée sur `html` ou `body` : toute la page serait recalculée à chaque image. La couleur d'accent est écrite sur chaque section ; seuls `.fil` et `.ambiance` la font varier.
+- `node dev/defile.js` (moteur de Safari) et `node dev/travail.js` (Chrome, processeur ralenti quatre fois) mesurent la fluidité pendant le défilement : c'est la première chose à regarder après un changement. `node dev/allume.js` donne le délai d'allumage de chaque vitrine.
+- `traces.py` compacte les tracés à la construction, au même dessin près.
+
 ## Construire et vérifier
 
 - `python3 build.py` régénère `../index.html`. Avec `npm i terser` dans ce dossier, le script est compacté (25 Ko de moins) ; sans lui, la page marche pareil et dépasse 900 Ko.
@@ -44,7 +57,7 @@ Une boutique porte `data-niv="1|2|3"`. Un élément marqué `data-des="2"` n'exi
 - `node dev/apercu.js dessin.svg image.png 1600 1000` photographie un dessin seul ; `python3 dev/css_mort.py` et `node dev/css_mort.js` cherchent les styles inutiles.
 - `node dev/debords.js` et `node dev/ecrin.js` cherchent les débords, les textes coupés et les boutons trop petits à toutes les largeurs.
 - `python3 dev/icone.py` redessine l'icône du site depuis le logo vectoriel.
-- `python3 dev/facade.py` redessine la façade des quatre étapes (`src/chantier.html`).
+- `python3 dev/facade.py` redessine la façade des quatre étapes d'un seul tenant (`dev/chantier.brut.html`) ; `src/chantier.html` en est tiré à la main, décor fixe d'un côté, ce qui bouge de l'autre.
 - `node dev/commande.js lenz tel image.png` passe une commande et photographie le téléphone du commerçant.
 
 ## Archive

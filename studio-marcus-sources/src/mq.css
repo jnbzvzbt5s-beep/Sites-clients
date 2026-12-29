@@ -15,3 +15,7 @@ html.js .mq.joue .ch{animation:mq-pose .6s cubic-bezier(.2,.7,.2,1) var(--d,0ms)
 
 /* liens de menu : une vraie zone pour le doigt, sans changer le dessin */
 .l-liens button,.b-liens button,.m-liens button,.v-liens button,.p-liens button,.j-liens button{padding:10px 0;margin:-10px 0}
+
+/* .couvre : une scène au rapport --rap qui remplit son cadre ; ses calques tombent toujours juste */
+.couvre{--w:max(100cqw,100cqh*var(--rap));position:absolute;width:var(--w);height:calc(var(--w)/var(--rap));left:calc(50% - var(--w)/2);top:calc(50% - var(--w)/var(--rap)/2)}
+@supports not (width:1cqw){.couvre{inset:0;width:100%;height:100%}.couvre .cq{display:none}}

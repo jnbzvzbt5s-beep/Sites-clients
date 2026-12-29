@@ -52,7 +52,7 @@ SM.module('niveaux',function(){
   }
   /* change le contenu de la boutique, sans décor */
   function poser(id,n){
-    var r=mq(id);if(!r)return;
+    var r=mq(id);if(!r)return;SM.eveiller(r);
     n=Math.max(1,Math.min(3,n));r.setAttribute('data-niv',n);
     var m=SM.mq[id];
     try{if(m.niveau)m.niveau(r,n)}catch(e){if(window.console)console.warn(e)}

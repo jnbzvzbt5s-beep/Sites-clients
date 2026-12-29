@@ -47,6 +47,11 @@ def serre(s):
         fin = m.end()
     if d is not None: o.append(f'<path d="{d}"{a}/>')
     return ''.join(o) + s[fin:]
+def cq(vb, b, s, cl='', st='', **a):
+    """calque : un morceau du dessin dans son propre svg, posé exactement à sa place. Lui seul bouge ; le décor n'est jamais repeint."""
+    p = lambda v: ('%.2f' % v).rstrip('0').rstrip('.')
+    X, Y, W, H = vb; x, y, w, h = b
+    return f'<svg class="cq {cl}" viewBox="{n(x)} {n(y)} {n(w)} {n(h)}" style="left:{p((x - X) / W * 100)}%;top:{p((y - Y) / H * 100)}%;width:{p(w / W * 100)}%;height:{p(h / H * 100)}%{";" + st if st else ""}"{att(a)}>{s}</svg>'
 def poly(l, fill, **a): return f'<path d="{pts(l)}z" fill="{fill}"{att(a)}/>'
 def trait(l, stroke, w, **a): return f'<path d="{pts(l)}" fill="none" stroke="{stroke}" stroke-width="{n(w) if w>=.1 else w}"{att(a)}/>'
 def att(a):

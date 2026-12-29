@@ -1,5 +1,5 @@
 """La rue de l'ouverture : une perspective exacte, calculée puis dessinée à plat."""
-import math, random
+import math, random, re
 from .base import *
 
 F, CX, CY, OEIL = 880, 1010, 600, 1.7
@@ -96,10 +96,12 @@ def facade(m, c, k, lum, sombre=0, etages=2, cols=3, store=None, ens=None, devan
                     a, b = sorted((u + sg * (l + .12), u + sg * (l + .58))); bat += pts(m.q(a, b, y0, y0 + hh, .04)) + 'z'
                     e2 = m.ech(a); xa, xb = m.p(a + .07, y0, .05), m.p(b - .07, y0, .05); xm = m.p((a + b) / 2, y0 + .1, .05); lames += f'<path d="M{n(xm[0])} {n(xm[1])}v{n(-(hh - .2) * e2)}" stroke-width="{n(abs(xb[0] - xa[0]))}" stroke-dasharray="{n(e2 * .1)} {n(e2 * .055)}"/>'
             on = (e, q) in allume if allume else r.random() < .55
-            v = pts(m.q(u - l, u + l, y0, y0 + hh)) + 'z'; noir += v; g = f'<path class="fl" d="{v}"/>'
+            v = pts(m.q(u - l, u + l, y0, y0 + hh)) + 'z'; noir += v; g = f'<path d="{v}"/>'
             if on and E > 28:  # rideaux
-                g += '<path class="fl" fill="#B4532E" opacity=".5" d="' + pts([m.p(u - l, y0 + hh), m.p(u - l * .25, y0 + hh), m.p(u - l * .75, y0 + hh * .35), m.p(u - l, y0)]) + 'z' + pts([m.p(u + l, y0 + hh), m.p(u + l * .25, y0 + hh), m.p(u + l * .75, y0 + hh * .35), m.p(u + l, y0)]) + 'z"/>'
-            feux += f'<g class="fen{"" if on else " eteinte"}" style="--d:{r.uniform(.3, 4.6):.1f}s">{g}</g>'
+                g += '<path fill="#B4532E" opacity=".5" d="' + pts([m.p(u - l, y0 + hh), m.p(u - l * .25, y0 + hh), m.p(u - l * .75, y0 + hh * .35), m.p(u - l, y0)]) + 'z' + pts([m.p(u + l, y0 + hh), m.p(u + l * .25, y0 + hh), m.p(u + l * .75, y0 + hh * .35), m.p(u + l, y0)]) + 'z"/>'
+            d = r.uniform(.3, 4.6)
+            if on: feux += g
+            if on and sombre < .4: LOT.append((m.q(u - l, u + l, y0, y0 + hh), v, d))
             cadres += v + pts([m.p(u, y0), m.p(u, y0 + hh)]) + pts([m.p(u - l, y0 + hh * .62), m.p(u + l, y0 + hh * .62)])
             appuis += pts(m.q(u - l - .2, u + l + .2, y0 - .18, y0 - .06, .14)) + 'z'
             if e == 0 and E > 28 and (q + i) % 2 == 0 and sombre < .4:  # jardinière
@@ -108,6 +110,7 @@ def facade(m, c, k, lum, sombre=0, etages=2, cols=3, store=None, ens=None, devan
                     x = u - l + .08 + b * (2 * l - .16) / 6; feuil[b % 2].append(m.p(x, y0 + .2 + (b % 2) * .07, .2)); fleurs[b % 3].append(m.p(x + .05, y0 + .27 + ((b + 1) % 2) * .06, .22))
     o.append(f'<path d="{sur}" fill="{S(pierre, .02)}"/>')
     if bat: o.append(f'<path d="{bat}" fill="{S(volets)}"/><g stroke="{S(volets, .32)}">{lames}</g>')
+    caches()
     o.append(f'<path d="{noir}" fill="{S("#2A1620")}"/><g fill="url(#ru-f)">{feux}</g><path d="{cadres}" fill="none" stroke="{S(mel(devant, "#FFE8C4", .55))}" stroke-width="{n(E * .055)}"/><path d="{appuis}" fill="{S(pierre)}"/>')
     if bacs:
         o.append(f'<path d="{bacs}" fill="{S("#6B2E1E")}"/>' + points(feuil[0], S('#5E7A34'), E * .25) + points(feuil[1], S('#7C9440'), E * .25) + ''.join(points(fleurs[z], S(c3, -.1 if sombre > .1 else 0), E * .12) for z, c3 in enumerate(('#E8607A', '#FFD27A', '#F2F0DC'))))
@@ -116,14 +119,14 @@ def facade(m, c, k, lum, sombre=0, etages=2, cols=3, store=None, ens=None, devan
     o.append(poly(m.q(a - .1, b + .1, 0, 3.5, D), S(devant))); o.append(poly(m.q(a - .1, b + .1, 3.36, 3.56, D + .12), S(mel(devant, '#FFE0B0', .3)))); 
     o.append(poly(m.q(a - .1, b + .1, 0, .16, D + .04), S(devant, .3)))
     porte = L - 1.55 if i % 2 else .5; v0, v1 = (.55, porte - .25) if i % 2 else (porte + 1.3, L - .55)
-    vit = f'<g class="fen" style="--d:{.2 + i * .5:.1f}s">'
+    vit = ''
     for x0, x1, y0, y1 in ((v0, v1, .72, 2.62), (porte + .16, porte + .9, .72, 2.35)):
-        vit += poly(m.q(x0, x1, y0, y1, D), S('#24121A')) + poly(m.q(x0, x1, y0, y1, D), f'url(#ru-l{lum})', cl='fl')
-    if not plat: vit += '<g class="fl">' + etalage(m, k, v0 + .06, v1 - .06, .74, r) + '</g>'
+        vit += poly(m.q(x0, x1, y0, y1, D), S('#24121A')) + poly(m.q(x0, x1, y0, y1, D), f'url(#ru-l{lum})')
+    if not plat: vit += etalage(m, k, v0 + .06, v1 - .06, .74, r)
     # lampes de la vitrine
     pl = [v0 + (v1 - v0) * (q + .5) / 3 for q in range(3)]
-    vit += '<path class="fl" fill="#3A1610" d="' + ''.join(pts([m.p(u - .02, 2.62, D), m.p(u + .02, 2.62, D), m.p(u + .02, 2.42, D), m.p(u + .13, 2.28, D), m.p(u - .13, 2.28, D), m.p(u - .02, 2.42, D)]) + 'z' for u in pl) + '"/>' + points([m.p(u, 2.25, D) for u in pl], '#FFF9E4', E * .12, cl='fl')
-    o.append(vit + '</g>')
+    vit += '<path fill="#3A1610" d="' + ''.join(pts([m.p(u - .02, 2.62, D), m.p(u + .02, 2.62, D), m.p(u + .02, 2.42, D), m.p(u + .13, 2.28, D), m.p(u - .13, 2.28, D), m.p(u - .02, 2.42, D)]) + 'z' for u in pl) + '"/>' + points([m.p(u, 2.25, D) for u in pl], '#FFF9E4', E * .12)
+    o.append(vit)
     bo = S(mel(devant, '#FFE0B0', .22))
     o.append(f'<path d="{pts(m.q(v0, v1, .72, 2.62, D + .02))}z{pts([m.p(v0 + (v1 - v0) / 2, .72, D + .02), m.p(v0 + (v1 - v0) / 2, 2.62, D + .02)])}{pts(m.q(porte + .16, porte + .9, .72, 2.35, D + .02))}z" fill="none" stroke="{bo}" stroke-width="{n(E * .07)}"/>')
     for x0, x1 in ((v0 + .08, v0 + (v1 - v0) / 2 - .06), (v0 + (v1 - v0) / 2 + .06, v1 - .08)): o.append(f'<path d="{pts(m.q(x0, x1, .24, .58, D + .02))}z" fill="none" stroke="{bo}" stroke-width="{n(E * .03)}"/>')
@@ -144,7 +147,9 @@ def facade(m, c, k, lum, sombre=0, etages=2, cols=3, store=None, ens=None, devan
     if ens:
         u = ens[1]; x = m
         lb = 2.45 if ens[0] is panonceau else 1.5; o.append(trait([x.p(u, 4.25, 0), x.p(u, 4.25, lb)], '#1E1012', E * .05))
-        o.append(ens[0](x, u, S))
+        g, pivot, bt = ens[0](x, u, S)
+        if sombre < .4: calque(bt, g, 'ru-ens', f'transform-origin:{(pivot[0] - bt[0]) / bt[2] * 100:.0f}% {(pivot[1] - bt[1]) / bt[3] * 100:.0f}%')
+        else: o.append(g)
     return ''.join(o)
 
 def drapeau(forme, coul, dessin):
@@ -155,7 +160,7 @@ def drapeau(forme, coul, dessin):
         o = trait([m.p(u, y1, d0 + .15), m.p(u, 4.25, d0 + .15)], '#1E1012', E * .035) + trait([m.p(u, y1, d1 - .15), m.p(u, 4.25, d1 - .15)], '#1E1012', E * .035)
         o += poly(l, S(coul)) + f'<path d="{pts(li)}z" fill="none" stroke="#F2C878" stroke-width="{n(E * .03)}"/>'
         q = lambda a, b: m.p(u, (y0 + y1) / 2 + b, c + a)
-        return f'<g class="ru-ens" style="transform-origin:{n(m.p(u, 4.25, c)[0])}px {n(m.p(u, 4.25, c)[1])}px">' + o + dessin(q) + '</g>'
+        return o + dessin(q), m.p(u, 4.25, c), boite(l + [m.p(u, 4.25, d0), m.p(u, 4.25, d1)], 3)
     return f
 def cercle(q, x, y, r, c, k=14): return poly([q(x + math.cos(a / k * 6.2832) * r, y + math.sin(a / k * 6.2832) * r) for a in range(k)], c)
 def d_bonbon(q): return poly([q(math.cos(a / 14 * math.pi) * .3, -.14 + math.sin(a / 14 * math.pi) * .34) for a in range(15)], '#F6E3B8') + poly([q(-.34, -.24), q(.34, -.24), q(.34, -.15), q(-.34, -.15)], '#F2C063')
@@ -170,19 +175,30 @@ def panonceau(m, u, S):
     d0, d1, y0, y1 = .25, 2.35, 3.28, 4.08; E = m.ech(u); x0, y = m.p(u, y1, d0); x1, y2 = m.p(u, y0, d1); x0, x1 = min(x0, x1), max(x0, x1); cx, cy = (x0 + x1) / 2, (y + y2) / 2
     o = trait([(x0 + 8, y - 12), (x0 + 8, y)], '#1E1012', 2) + trait([(x1 - 8, y - 12), (x1 - 8, y)], '#1E1012', 2)
     o += f'<rect x="{n(x0)}" y="{n(y)}" width="{n(x1 - x0)}" height="{n(y2 - y)}" rx="5" fill="#3E5226"/><rect x="{n(x0 + 4)}" y="{n(y + 4)}" width="{n(x1 - x0 - 8)}" height="{n(y2 - y - 8)}" rx="3" fill="none" stroke="#F2C878" stroke-width="1.4"/>'
-    return f'<g class="ru-ens" style="transform-origin:{n(cx)}px {n(y - 12)}px">{o}<text class="ru-n" data-rue-nom data-l="{n(x1 - x0 - 22)}" data-t="34" x="{n(cx)}" y="{n(cy + 10)}" text-anchor="middle" font-size="34" fill="#FFF0C8">Votre nom</text></g>'
+    return f'{o}<text class="ru-n" data-rue-nom data-l="{n(x1 - x0 - 22)}" data-t="34" x="{n(cx)}" y="{n(cy + 10)}" text-anchor="middle" font-size="34" fill="#FFF0C8">Votre nom</text>', (cx, y - 12), (x0 - 3, y - 14, x1 - x0 + 6, y2 - y + 18)
 
-def lanterne(x, y, z, cote):
+LOT = []
+def caches():
+    """les fenêtres s'allument par petits groupes voisins"""
+    while LOT:
+        g = LOT[:3]; del LOT[:3]; calque(boite([p for q, _, _ in g for p in q]), f'<path d="{"".join(v for _, v, _ in g)}"/>', 'fen', f'--d:{g[0][2]:.1f}s')
+CALQUES = []   # ce qui bouge dans la rue : chaque élément a son propre calque
+def boite(l, m=0):
+    x, y = [q[0] for q in l], [q[1] for q in l]; return (min(x) - m, min(y) - m, max(x) - min(x) + 2 * m, max(y) - min(y) + 2 * m)
+def calque(b, s, cl, st=''): CALQUES.append(cq((0, 0, W, H), b, s, cl, st))
+
+def lanterne(x, y, z, cote, vit=False):
     a, e = P(x, y, z), F / z
-    X, Y = a; o = f'<g class="ru-lan"><circle cx="{n(X)}" cy="{n(Y)}" r="{n(e * 1.5)}" fill="url(#ru-halo)"/>'
+    X, Y = a; o = f'<circle cx="{n(X)}" cy="{n(Y)}" r="{n(e * 1.5)}" fill="url(#ru-halo)"/>'; R = e * 1.5
+    if vit: calque((X - R, Y - R, 2 * R, 2 * R), o, 'ru-lan'); o = ''
     o += f'<path d="M{n(X + cote * e * .75)} {n(Y - e * .35)}Q{n(X + cote * e * .3)} {n(Y - e * .75)} {n(X)} {n(Y - e * .42)}" fill="none" stroke="#1A0E10" stroke-width="{n(e * .05)}"/>'
     o += poly([(X - e * .13, Y - e * .26), (X + e * .13, Y - e * .26), (X + e * .09, Y + e * .2), (X - e * .09, Y + e * .2)], '#FFEFC0') + poly([(X - e * .19, Y - e * .25), (X + e * .19, Y - e * .25), (X, Y - e * .46)], '#1A0E10') + poly([(X - e * .11, Y + e * .19), (X + e * .11, Y + e * .19), (X + e * .05, Y + e * .27), (X - e * .05, Y + e * .27)], '#1A0E10')
-    return o + trait([(X, Y - e * .26), (X, Y + e * .2)], '#1A0E10', e * .025) + '</g>'
+    return o + trait([(X, Y - e * .26), (X, Y + e * .2)], '#1A0E10', e * .025)
 
 def rue():
     PAS[0] = 5; s = _rue(); PAS[0] = 1; return s
 def _rue():
-    r = random.Random(12); o = []
+    r = random.Random(12); o = []; CALQUES.clear()
     D = '<defs>' + lg('ru-ciel', [(0, '#1C0F1C'), (.28, '#3E1A2C'), (.46, '#7A2E34'), (.58, '#C8583A'), (.66, '#F0964A')]) \
         + lg('ru-mur', [(0, '#12060C', .62), (.45, '#12060C', .16), (.72, '#FFB45E', .05), (.86, '#FFB45E', .30), (1, '#FF9A4A', .12)]) \
         + lg('ru-f', [(0, '#FFE9AE'), (.6, '#FFC05C'), (1, '#E8853A')]) \
@@ -194,7 +210,10 @@ def _rue():
     # ciel
     o.append(f'<g class="ru-p ru-p0"><rect x="-60" y="-60" width="{W + 120}" height="800" fill="url(#ru-ciel)"/>')
     et = [(r.uniform(380, 1300), abs(r.gauss(0, 120)) + 8) for _ in range(46)]
-    o.append(''.join(points(et[g::5], '#FFE9C8', (1.8, 2.4, 2.4, 3.4, 2)[g], cl='ru-et', style=f'--d:{g * -1.3:.1f}s') for g in range(5)))
+    for g in range(5):
+        p = points(et[g::5], '#FFE9C8', (1.8, 2.4, 2.4, 3.4, 2)[g])
+        if g % 2: o.append(p)
+        else: calque(boite(et[g::5], 3), p, 'ru-et', f'--d:{g * -.8:.1f}s')
     o.append('<circle cx="1010" cy="150" r="150" fill="url(#ru-lune)"/><circle cx="1010" cy="150" r="34" fill="#FFE9C4"/><path d="M1010 116a34 34 0 0 1 0 68a44 44 0 0 0 0-68" fill="#F3C98E" opacity=".8"/><g fill="#EFC48C" opacity=".6"><circle cx="1000" cy="140" r="6"/><circle cx="1012" cy="162" r="4"/><circle cx="994" cy="158" r="3"/></g>')
     for y, x0, x1, c, op in ((300, 560, 1120, '#8E3438', .55), (344, 640, 1260, '#B84A38', .5), (392, 520, 1010, '#D96A40', .45), (430, 720, 1200, '#F08A4C', .4)):
         o.append(f'<path d="M{x0} {y}Q{x0 + 90} {y - 16} {x0 + 210} {y - 9}T{(x0 + x1) // 2 + 40} {y - 13}T{x1} {y}Q{x1 - 120} {y + 7} {(x0 + x1) // 2} {y + 5}T{x0} {y}z" fill="{c}" opacity="{op}"/>')
@@ -269,9 +288,9 @@ def _rue():
     PAS[0] = 5
     # lanternes, guirlandes
     o.append('<g class="ru-p ru-p5">')
-    for x, y, z, c in ((4.55, 5.3, 12.2, 1), (3.35, 4.7, 18.5, 1), (.75, 4.7, 23.6, 1), (-3.0, 4.7, 26.7, 1), (-4.1, 4.6, 11.2, -1), (-6.6, 4.6, 23, -1)): o.append(lanterne(x, y, z, c))
+    for x, y, z, c in ((4.55, 5.3, 12.2, 1), (3.35, 4.7, 18.5, 1), (.75, 4.7, 23.6, 1), (-3.0, 4.7, 26.7, 1), (-4.1, 4.6, 11.2, -1), (-6.6, 4.6, 23, -1)): o.append(lanterne(x, y, z, c, x > 3))
     def guirlande(a, b, creux, k, i):
-        g = f'<g class="ru-gui" style="--d:{i * -1.7:.1f}s">'; ps = [P(a[0] + (b[0] - a[0]) * t / 20, a[1] + (b[1] - a[1]) * t / 20 - creux * (1 - (t / 10 - 1) ** 2), a[2] + (b[2] - a[2]) * t / 20) for t in range(21)]
+        g = ''; ps = [P(a[0] + (b[0] - a[0]) * t / 20, a[1] + (b[1] - a[1]) * t / 20 - creux * (1 - (t / 10 - 1) ** 2), a[2] + (b[2] - a[2]) * t / 20) for t in range(21)]
         g += f'<path d="{lisse(ps)}" fill="none" stroke="#1A0C10" stroke-width="1.8"/>'
         am = {}; ha = []
         for j in range(1, k):
@@ -279,8 +298,8 @@ def _rue():
             am.setdefault(['#FFD98A', '#FF9FB4', '#FFE2A6', '#C9DC8A'][j % 4], []).append((X, Y)); ha.append((X, Y))
         for w, op in ((.62, .10), (.42, .16), (.26, .26)): g += points(ha, '#FFB45A', e * w, opacity=op)
         for c, l in am.items(): g += points(l, c, max(3.8, e * .15))
-        return g + '</g>'
-    o.append(guirlande((-6.2, 7.6, 19), (3.9, 7.4, 18.6), 1.2, 15, 0)); o.append(guirlande((-4.9, 7.2, 11), (5.2, 7.7, 12.6), 1.25, 17, 1))
+        calque(boite(ps, 22), g, 'ru-gui', f'--d:{i * -1.7:.1f}s')
+    guirlande((-6.2, 7.6, 19), (3.9, 7.4, 18.6), 1.2, 15, 0); guirlande((-4.9, 7.2, 11), (5.2, 7.7, 12.6), 1.25, 17, 1)
     o.append('</g>')
     # le passant
     def passant(x, z, sens, c1, c2):
@@ -296,4 +315,5 @@ def _rue():
             f'<path d="{pts(q([(.1, 2.42), (.2, 2.02)]))}{pts(q([(.1, 2.42), (-.2, 1.99)]))}{pts(q([(.1, 2.42), (.6, 2.05)]))}" stroke="#A82C22" stroke-width="{n(e * .02)}" fill="none"/>'])
         return f'<g class="ru-pas"><g transform="matrix(1 0 0 -.62 0 {n(Y * 1.62)})" opacity=".34">{cor(1)}</g>{cor(0)}</g>'
     o.append(passant(.78, 12.4, -1, '#8A5A2E', '#2A1418'))
-    return f'<svg class="ru" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{D}{serre("".join(o))}</svg>'
+    ordre = lambda c: ['fen', 'ru-et', 'ru-ens', 'ru-lan', 'ru-gui'].index(re.search('cq ([a-z-]+)', c).group(1))
+    return f'<div class="ru" aria-hidden="true"><svg class="fixe" viewBox="0 0 {W} {H}">{D}{serre("".join(o))}</svg>{"".join(sorted(CALQUES, key=ordre))}</div>'

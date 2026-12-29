@@ -26,9 +26,9 @@
 .l-place{position:relative;min-height:400px;display:grid;place-items:center}.mq-lenz:not([data-niv="1"]) .l-place{padding-bottom:26px}
 .l-place .l-bonbon{width:100%;max-width:420px}
 /* le bonbon éclaté : --ec règle l'écart, --dy la course de chaque couche */
-.l-bonbon{--ec:.62;display:block;height:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.l-c{--dy:0;transform:translateY(calc(var(--dy)*var(--ec)*1px));transition:transform .95s cubic-bezier(.3,1.3,.45,1) calc(var(--k)*35ms)}
-.l-c--sable{--dy:30}.l-c--ganache{--dy:-24}.l-c--coeur{--dy:-56}.l-c--coque{--dy:-262}
+.l-bonbon{--ec:.62;position:relative;aspect-ratio:480/645;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.l-c{transform:translateY(calc(var(--dy)*var(--ec)));transition:transform .95s cubic-bezier(.3,1.3,.45,1) calc(var(--k)*35ms)}
+.l-c > *{pointer-events:auto}
 .glisse .l-c{transition:none}
 .mq-lenz:not([data-niv="1"]) .l-place{cursor:pointer}
 .l-fil{opacity:0;transition:opacity .3s}
@@ -37,7 +37,7 @@ html.js .mq-lenz.joue .l-bonbon{animation:l-pose 1s cubic-bezier(.2,.8,.3,1) .3s
 @keyframes l-pose{from{transform:translateY(-50px);opacity:0}}
 .l-tourner{position:absolute;left:0;right:0;bottom:-10px;text-align:center;font-family:var(--serif);font-style:italic;font-size:19px;color:var(--or-clair);opacity:.85;pointer-events:none}
 /* la nappe de chocolat coule une fois, puis se fige */
-.l-coulure svg{width:100%;height:100%;overflow:visible}
+.l-coulure svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 html.js .mq-lenz.joue .l-nappe{animation:l-coule 2s cubic-bezier(.25,.7,.2,1) both;transform-origin:50% 0}
 @keyframes l-coule{from{transform:scaleY(.22)}}
 html.js .mq-lenz.joue .l-lustre{animation:l-lustre .7s ease-out 1.5s both}

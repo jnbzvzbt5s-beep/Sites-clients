@@ -27,11 +27,36 @@ SM.vallee=(function(){
     o['--n1']=s(c(A.n[0],B.n[0]));o['--n2']=s(c(A.n[1],B.n[1]));o['--fe']=s(c(A.fe,B.fe));o['--fv']=s(c(A.fe,B.fe));o['--ba']=pl([255,246,230],.05);o['--rb']=pl([206,72,48],.05);o['--br']=s(mx(ha,ci[3],.5));o['--oi']=s(mu([110,60,60],lu));
     var nuit=Math.max(0,h-2.25)/.75,p=Math.max(-.1,Math.min(1.15,h/2.32));
     // la course du soleil : bas à gauche à l'aube, haut à midi, bas à droite le soir
-    o['--sx']=(560+p*470).toFixed(1)+'px';o['--sy']=(520-Math.sin(Math.max(0,Math.min(1,(p+.06)/1.02))*Math.PI)*390+(h>2?(h-2)*190:0)).toFixed(1)+'px';
-    o['--mx']='1070px';o['--my']=(330-Math.min(1,Math.max(0,h-2.2)/.8)*170).toFixed(1)+'px';
+    o['--sx']=(560+p*470).toFixed(1);o['--sy']=(520-Math.sin(Math.max(0,Math.min(1,(p+.06)/1.02))*Math.PI)*390+(h>2?(h-2)*190:0)).toFixed(1);
+    o['--mx']='1070';o['--my']=(330-Math.min(1,Math.max(0,h-2.2)/.8)*170).toFixed(1);
     o['--nuit']=Math.min(1,nuit).toFixed(3);o['--ec']=v('ec').toFixed(2);o['--brume']=(h<1?1-h:h>2.4?(h-2.4)*.5:0).toFixed(3);o['--neige']=nu.toFixed(3);
     return o;
   }
   teintes.saison=function(n){var q=S[n];return {a:rv(q[0]),b:rv(q[1]),s:rv(q[2]),t1:rv(q[3]),t2:rv(q[4]),ch:rv(q[5]),neige:q[6]}};
+  /* le peintre : deux vallées superposées, l'une fond dans l'autre ; le dessin n'est peint qu'une fois par changement */
+  teintes.peintre=function(va){
+    var A=[$('.va-ciel',va),$('.va-terre',va)],B=null,mob=$$('.cq',va),t=0,cle='',suite=null;
+    function double(e){
+      var d=e.cloneNode(true);d.classList.add('va-double');
+      [d].concat($$('*',d)).forEach(function(n){['id','fill','href','clip-path'].forEach(function(a){var v=n.getAttribute(a);if(v&&v.indexOf('va-')>-1)n.setAttribute(a,v.replace('va-','vb-'))})});
+      va.appendChild(d);return d;
+    }
+    function teindre(l,o){l.forEach(function(e){for(var k in o)e.style.setProperty(k,o[k])})}
+    function etage(P,z){P[0].style.zIndex=z;P[1].style.zIndex=3+z}
+    function poser(h,s,ms){
+      var o=teintes(h,s);va.style.setProperty('--fd',ms+'ms');va.classList.toggle('neige',s.neige>0||va.classList.contains('neige')&&ms>0);
+      va.style.setProperty('--c1',o['--c1']);teindre(mob,o);
+      if(!ms){teindre(A,o);if(!s.neige)va.classList.remove('neige');return}
+      if(!B)B=A.map(double);
+      teindre(B,o);etage(A,0);etage(B,1);
+      B.forEach(function(e){e.style.transition='none';e.style.opacity=0;e.style.visibility='inherit'});
+      requestAnimationFrame(function(){requestAnimationFrame(function(){B.forEach(function(e){e.style.transition='opacity '+ms+'ms linear';e.style.opacity=1})})});
+      t=setTimeout(function(){A.forEach(function(e){e.style.visibility='hidden'});var x=A;A=B;B=x;t=0;if(!s.neige)va.classList.remove('neige');if(suite){var q=suite;suite=null;aller.apply(null,q)}},ms+90);
+    }
+    function aller(h,n,ms){
+      var k=h.toFixed(2)+n;if(t){suite=[h,n,ms];return}if(k===cle)return;cle=k;poser(h,teintes.saison(n),SM.reduit()?0:ms);
+    }
+    return aller;
+  };
   return teintes;
 })();

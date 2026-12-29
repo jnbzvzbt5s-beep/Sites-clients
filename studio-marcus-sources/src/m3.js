@@ -9,7 +9,7 @@ SM.mq.minett={
     var self=this;this.root=root;
     this.v={inc:0,vit:0,x:0,vx:0,niv:1};this.c={k:'ambree',t0:-1e9,inc:0};
     var z=this.z=$('[data-m-verre]',root),nom=$('[data-marque]',z);
-    this.t={tout:$('.m-tout',z),surf:$('.m-surf',z),niv:$('.m-niv',z),col:$('.m-col',z)};
+    this.t={tout:$('.m-tout',z),niv:$('.m-niv',z),bul:$('.m-bul',z),col:$('.m-col',z)};
     this.sc=SM.boucle(root,z,function(t,dt){self.image(t,dt)},2);
     SM.glisser(z,{bouge:function(x){if(SM.niv('minett')<2)return;self.c.inc=Math.max(-.6,Math.min(.6,self.c.inc+x*1.7));self.sc.demander()},fin:function(){self.c.inc=0;self.sc.demander()}});
     function marque(){SM.nomme(nom,SM.p.nom&&SM.p.vitrine==='minett'?SM.p.nom:'Brasserie Minett')}
@@ -31,10 +31,9 @@ SM.mq.minett={
     if(dep>=.34||red)this.z.setAttribute('data-verse',c.k);
     this.z.classList.toggle('sert',!red&&dep<2.2);
     var pen=Math.abs(v.inc);
-    T.tout.setAttribute('transform','rotate('+(v.inc*57.3).toFixed(2)+' 150 460)');
-    T.surf.setAttribute('transform','rotate('+((v.x*.7-v.inc)*57.3).toFixed(2)+' 150 200)');
-    T.niv.setAttribute('transform','translate(0 '+((1-n)*338+pen*88+(red?0:Math.sin(t*1.4)*.8)).toFixed(1)+')');
-    T.col.setAttribute('opacity',Math.max(0,Math.min(1,(n-.9)*10-pen*9)).toFixed(2));
+    T.tout.style.transform='rotate('+(v.inc*57.3).toFixed(2)+'deg)';
+    T.niv.style.transform='rotate('+((v.x*.7-v.inc)*57.3).toFixed(2)+'deg) translateY('+(((1-n)*338+pen*88+(red?0:Math.sin(t*1.4)*.8))/4.6).toFixed(2)+'%)';
+    T.col.style.opacity=Math.max(0,Math.min(1,(n-.9)*10-pen*9)).toFixed(2);T.bul.style.opacity=Math.max(0,n*n-pen*1.6).toFixed(2);
   },
   servir:function(k,anim){
     var r=this.root,b=this.B[k];if(!b)return;

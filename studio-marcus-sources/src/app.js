@@ -8,6 +8,11 @@ var $=function(s,r){return (r||D).querySelector(s)};
 var $$=function(s,r){return Array.prototype.slice.call((r||D).querySelectorAll(s))};
 SM.$=$;SM.$$=$$;
 SM.module=function(nom,fn){SM.mods.push([nom,fn])};
+/* prépare une boutique, une seule fois : à son tour au démarrage, ou tout de suite si on la touche avant */
+SM.eveiller=function(r){
+  if(!r||r._la)return;r._la=true;r.classList.add('la');
+  var m=SM.mq[r.getAttribute('data-mq')];if(m&&m.init){try{m.init(r)}catch(e){if(window.console)console.warn(e)}}
+};
 SM.reduit=function(){return !!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)};
 SM.fin=function(){return !!(window.matchMedia&&matchMedia('(hover: hover) and (pointer: fine)').matches)};
 SM.NB=' ';
@@ -96,7 +101,8 @@ SM.module('defilement',function(){
 /* ---------- Accent qui glisse, rue ---------- */
 SM.module('accent',function(){
   if(!('IntersectionObserver' in window))return;
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){H.style.setProperty('--accent',e.target.getAttribute('data-accent'))}})},{rootMargin:'-50% 0px -50% 0px'});
+  var l=$$('.fil,.ambiance');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)l.forEach(function(x){x.style.setProperty('--accent',e.target.getAttribute('data-accent'))})})},{rootMargin:'-50% 0px -50% 0px'});
   $$('[data-accent]').forEach(function(s){io.observe(s)});
   var rue=$('[data-rue]');
   if(rue){new IntersectionObserver(function(es){es.forEach(function(e){H.classList.toggle('dans-rue',e.isIntersecting)})},{rootMargin:'-40% 0px -40% 0px'}).observe(rue)}
@@ -108,6 +114,8 @@ SM.module('eclairage',function(){
   if(!('IntersectionObserver' in window)){vts.forEach(function(v){v.classList.add('allumee')});return}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('allumee');io.unobserve(e.target)}})},{threshold:.3});
   vts.forEach(function(v){io.observe(v)});
+  var pres=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('loin',!e.isIntersecting)})},{rootMargin:'500px 0px'});
+  vts.concat($$('.hero')).forEach(function(v){pres.observe(v)});
   if(!SM.fin())return;
   var p=$('.pastille'),px=-100,py=-100,att=false;
   function place(){att=false;p.style.transform='translate3d('+(px+14)+'px,'+(py+14)+'px,0)'}
@@ -122,17 +130,18 @@ SM.module('eclairage',function(){
 /* ---------- Miniatures : mise à l'échelle ---------- */
 SM.miniature=function(ecran,opt){
   opt=opt||{};
-  function maj(){
-    var ordi=innerWidth>900,w=ordi?1280:390,h=ordi?800:720,W=ecran.clientWidth;if(!W)return;
+  function maj(l){
+    var ordi=innerWidth>900,w=ordi?1280:390,h=ordi?800:720,W=l>0?l:ecran.clientWidth;if(!W)return;
     var k=W/w;ecran.style.setProperty('--k',k);ecran.style.setProperty('--mq-w',w+'px');ecran.style.height=(h*k)+'px';
     if(opt.apres)opt.apres(k,w,h);
   }
-  maj();
+  maj(opt.W);
   if('ResizeObserver' in window){new ResizeObserver(function(){maj()}).observe(ecran)}
-  addEventListener('resize',maj,{passive:true});
+  addEventListener('resize',function(){maj()},{passive:true});
   return maj;
 };
-SM.module('miniatures',function(){$$('.vt [data-ecran]').forEach(function(e){SM.miniature(e)})});
+/* toutes les largeurs d'abord, les écritures ensuite : une seule mise en page */
+SM.module('miniatures',function(){var l=$$('.vt [data-ecran]'),W=l.map(function(e){return e.clientWidth});l.forEach(function(e,i){SM.miniature(e,{W:W[i]})})});
 
 /* ---------- Maquettes : chorégraphie et activité ---------- */
 SM.rejouer=function(root){
@@ -152,6 +161,7 @@ SM.actifs=function(){
     var avant=r.getAttribute('data-actif')==='true';
     r.setAttribute('data-actif',a?'true':'false');
     if(a!==avant&&SM.scenesMaj)SM.scenesMaj(r);
+    if(a)SM.eveiller(r);
     if(a&&!avant&&!r._vu){r._vu=true;SM.rejouer(r)}
   });
 };
@@ -161,10 +171,11 @@ SM.module('activite',function(){
     var l=[];ratios.forEach(function(v,k){if(v>0)l.push([k,v])});
     l.sort(function(a,b){return b[1]-a[1]});SM.vus=l.map(function(x){return x[0]});SM.actifs();
   }
-  if(!('IntersectionObserver' in window)){$$('.mq').forEach(function(r){r.setAttribute('data-actif','true');r.classList.add('joue')});return}
+  if(!('IntersectionObserver' in window)){$$('.mq').forEach(function(r){r.setAttribute('data-actif','true');r.classList.add('joue','la')});return}
   SM.ioMq=new IntersectionObserver(function(es){es.forEach(function(e){ratios.set(e.target,e.isIntersecting?e.intersectionRatio:0)});trier()},{threshold:[0,.1,.25,.5,.75,1]});
   $$('.mq').forEach(function(r){SM.ioMq.observe(r)});
-  $$('.mq').forEach(function(r){var id=r.getAttribute('data-mq'),m=SM.mq[id];if(m&&m.init){try{m.init(r)}catch(e){console.warn(e)}}});
+  // les boutons d'abord, les six boutiques à la suite
+  $$('.mq').forEach(function(r){SM.module(r.getAttribute('data-mq'),function(){SM.eveiller(r)})});
 });
 
 /* ---------- Boutons de démonstration et navigation interne ---------- */
@@ -217,7 +228,7 @@ SM.module('calque',function(){
   function rendre(){if(SM.calqueMq&&hote){hote.appendChild(SM.calqueMq);if(SM.visiteReset)SM.visiteReset(SM.calqueMq)}SM.calqueMq=null;hote=null;if(SM.mq.vinyl&&SM.mq.vinyl.silence)SM.mq.vinyl.silence();if(SM.surBoutique)SM.surBoutique(null)}
   function monter(id){
     var mq=mqDe(id);if(!mq)return;
-    rendre();
+    SM.eveiller(mq);rendre();
     courant=id;hote=mq.parentNode;SM.calqueMq=mq;
     if(SM.visiteReset)SM.visiteReset(mq);
     etiquette(id);if(SM.surBoutique)SM.surBoutique(id);placer();SM.actifs();SM.rejouer(mq);

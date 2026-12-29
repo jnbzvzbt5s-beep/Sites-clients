@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Assemble src/* en un seul index.html autonome."""
+import traces
 import base64, os, re, sys, json
 
 R = os.path.dirname(os.path.abspath(__file__))
@@ -60,6 +61,7 @@ def serrer(h):
     h = ''.join(Q)
     P = re.split(r'(<script\b.*?</script>|<style\b.*?</style>)', h, flags=re.S)
     for i in range(0, len(P), 2):
+        P[i] = re.sub(r'(?<=\sd=")[^"{}]+(?=")', lambda m: traces.court(m.group(0)), P[i])
         P[i] = re.sub(r'<([a-zA-Z][\w-]*)((?:\s+[^\s=/"<>]+(?:="[^"]*")?)*)\s*(/?)>', balise, P[i])
         P[i] = re.sub(r'<svg\b.*?</svg>', lambda m: re.sub(r'>\s+<', '><', m.group(0)), P[i], flags=re.S)
         P[i] = re.sub(r'\n\s+', '\n', P[i])

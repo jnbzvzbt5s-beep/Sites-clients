@@ -20,13 +20,13 @@
 html.js .mq-minett .m-c{opacity:0}
 html.js .mq-minett .m-page.vu .m-c{animation:mq-pose .6s cubic-bezier(.2,.7,.2,1) calc(var(--i,0) * 90ms + 80ms) both}
 .m-hero{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:30px;min-height:600px}
-.m-usine{position:absolute;left:-48px;right:-48px;bottom:-50px;height:440px;z-index:0;-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%);mask-image:linear-gradient(180deg,transparent,#000 40%)}
-.m-usine svg{position:absolute;inset:0;width:100%;height:100%}
-.m-usine::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,22,20,.86),rgba(26,22,20,.66) 42%,rgba(26,22,20,.2) 70%)}
+.m-usine{position:absolute;left:-48px;right:-48px;bottom:-50px;height:440px;z-index:0;container-type:size;overflow:hidden}
+.m-usine .couvre{--rap:3.0476;top:auto;bottom:0}
+.m-usine::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--acier),rgba(26,22,20,0) 40%),linear-gradient(90deg,rgba(26,22,20,.86),rgba(26,22,20,.66) 42%,rgba(26,22,20,.2) 70%)}
 .mq-minett.joue .m-coule{animation:m-coulee 5s ease-in-out infinite alternate}
 @keyframes m-coulee{from{opacity:.5}to{opacity:1}}
 .mq-minett.joue .m-gueule,.mq-minett.joue .m-balise{animation:m-balise 2.6s ease-in-out infinite}
-.m-balise:nth-of-type(even){animation-delay:1.3s}
+.m-balise:nth-of-type(even){animation-delay:-1.3s!important}
 @keyframes m-balise{50%{opacity:.35}}
 .mq-minett.joue .m-fumee{animation:m-fumee 9s ease-in-out infinite alternate}
 @keyframes m-fumee{to{transform:translate(26px,-9px)}}
@@ -54,15 +54,21 @@ html.js .mq-minett .m-page.vu .m-c{animation:mq-pose .6s cubic-bezier(.2,.7,.2,1
 .m-verre-zone[data-verse="stout"]{--b1:#5A2C1A;--b2:#2A110A;--b3:#120503;--mo:#E3C296}
 .m-pencher{position:absolute;left:0;right:0;bottom:-20px;text-align:center;font-family:var(--serif);font-style:italic;font-size:19px;color:#F3E2BE;opacity:.8;pointer-events:none}
 .m-verre-zone::before{content:"";position:absolute;inset:8% 0;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--biere) 55%,transparent),transparent);transition:background .6s}
-.m-verre{position:relative;width:100%;max-width:340px;height:auto;overflow:visible}
+.m-verre{position:relative;width:100%;max-width:340px;aspect-ratio:300/510}
+.m-tout{position:absolute;inset:0;transform-origin:50% 90.2%}
+/* les parois : deux cadres penchés l'un contre l'autre retiennent la bière */
+.m-in{position:absolute;overflow:hidden;left:21.667%;top:24.314%;width:56.667%;height:64.314%;transform:skewX(2.898deg);transform-origin:0 0}
+.m-in .m-in{inset:0;width:auto;height:auto;transform:skewX(-5.782deg);transform-origin:100% 0}
+.m-droit{position:absolute;inset:0;transform:skewX(2.898deg);transform-origin:100% 0}
+.m-niv{transform-origin:50% 20%}.m-bul{position:absolute;inset:0}
 .m-marque{font-family:var(--fraunces);font-variation-settings:"WONK" 1;font-weight:700;fill:#FFF6E0}
-.m-tireuse{transform:translateY(-240px);transition:transform .4s cubic-bezier(.4,0,.3,1)}
+.m-tireuse{transform:translateY(-99.2%);transition:transform .4s cubic-bezier(.4,0,.3,1)}
 .sert .m-tireuse{transform:none}
-.m-jet{opacity:0;transform-origin:150px 70px}
+.m-jet{opacity:0;transform-origin:50% 0}
 .sert .m-jet{animation:m-jet 1.75s linear .42s both}
 @keyframes m-jet{0%{opacity:1;transform:scaleY(0)}9%{transform:none}96%{opacity:1;transform:none}100%{opacity:0}}
-.m-bulles circle{animation:m-bulle var(--t) linear var(--d) infinite;opacity:.6}
-@keyframes m-bulle{from{transform:none;opacity:0}12%{opacity:.75}88%{opacity:.75}to{transform:translateY(-236px);opacity:0}}
+.m-bulles{animation:m-bulle var(--t) linear var(--d) infinite;opacity:.6}
+@keyframes m-bulle{from{transform:none;opacity:0}12%{opacity:.75}88%{opacity:.75}to{transform:translateY(-190%);opacity:0}}
 .m-fiche{display:grid;gap:14px}
 .m-fiche div{display:grid;gap:4px}
 .m-fiche dt{font-size:13px;color:#CDBFA8;text-transform:uppercase;letter-spacing:.08em;font-weight:700;font-stretch:75%}

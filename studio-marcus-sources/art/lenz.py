@@ -39,9 +39,10 @@ def bonbon():
     k += '<g fill="none" stroke="#7E452A" stroke-width="6" stroke-linecap="round" opacity=".9"><path d="M-20-101Q26-40 24 164M18-103Q78-44 84 154M52-94Q124-40 134 134"/></g><g fill="none" stroke="#B87850" stroke-width="1.8" stroke-linecap="round" opacity=".9"><path d="M-23-100Q22-40 20 164M15-102Q75-44 80 154M49-93Q120-40 130 136"/></g>'
     k += '<g class="l-feuille"><path d="M-44-98l16-16 22 6 16-12 24 8 14 16-20 4-8 12-22-4-14 9-14-10z" fill="url(#lz-or)"/><path d="M-44-98l16-16 10 14-6 10zM-6-108l16-12 6 16-14 10zM20-94l28-2-14-16z" fill="#FFF6CF" opacity=".7"/></g>'
     C.append(('coque', 4, k))
-    Q = dict(sable=(174, 160), praline=(142, 116), ganache=(136, 66), coeur=(88, 4), coque=(150, 40))
-    o += [f'<g class="l-c l-c--{i}" data-c="{i}" style="--k:{j}">{x}<g class="l-fil"><path d="M{Q[i][0]} {Q[i][1]}H214" stroke="#F1D08A" stroke-width="2"/><circle cx="214" cy="{Q[i][1]}" r="5" fill="#F1D08A"/></g></g>' for i, j, x in C]
-    return f'<svg class="l-bonbon" viewBox="-240 -385 480 645" aria-hidden="true"><defs>{D}</defs>{serre("".join(o))}</svg>'
+    VB = (-240, -385, 480, 645)
+    Q = dict(sable=(174, 160, 30, (-180, 82, 402, 152)), praline=(142, 116, 0, (-148, 44, 370, 148)), ganache=(136, 66, -24, (-138, -10, 360, 150)), coeur=(88, 4, -56, (-90, -56, 312, 94)), coque=(150, 40, -262, (-162, -132, 384, 302)))
+    c = ''.join(cq(VB, Q[i][3], f'<g>{serre(x)}</g><g class="l-fil"><path d="M{Q[i][0]} {Q[i][1]}H214" stroke="#F1D08A" stroke-width="2"/><circle cx="214" cy="{Q[i][1]}" r="5" fill="#F1D08A"/></g>', f'l-c l-c--{i}', f'--k:{j};--dy:{n(Q[i][2] / Q[i][3][3] * 100)}%', data_c=i) for i, j, x in C)
+    return f'<div class="l-bonbon" aria-hidden="true"><svg class="fixe" viewBox="-240 -385 480 645"><defs>{D}</defs>{o[0]}</svg>{c}</div>'
 
 # ---- douze recettes : forme, coque, ganache, cœur, décor
 REC = [('rond', '#3A190D', '#8A4630', '#B8325A', 'or'), ('carre', '#8A4F2E', '#C48A52', '#E3B06A', 'eclats'), ('rond', '#3A190D', '#D08C3A', '#F2BE5C', 'vague'), ('coeur', '#B02650', '#C85A72', '#F0698C', 'poudre'), ('carre', '#8A4F2E', '#B4BC74', '#8FA65A', 'pistache'), ('rond', '#3A190D', '#9A5C38', '#F2B23A', 'raies'),
@@ -90,7 +91,7 @@ def coulure():
         w = 13 + gh * .035; d += f'C{n((x + gx - w) / 2)} 34 {n(gx - w)} 30 {n(gx - w)} 54V{gh}A{n(w)} {n(w * 1.12)} 0 0 0 {n(gx + w)} {gh}V54C{n(gx + w)} 30 {n(gx + w + 14)} 34 {n(gx + w + 30)} 34'; x = gx + w + 30
         t.append(f'<path d="M{n(gx - w * .45)} {round(gh * .5 + 10)}V{n(gh - 2)}"/>')
     d += 'H1330V-60z'
-    return '<svg viewBox="0 0 1280 220" preserveAspectRatio="xMidYMin slice"><defs>' + lg('lc-c', [(0, '#1E0D06'), (.4, '#4A2413'), (1, '#6B3A22')]) + f'</defs><path class="l-nappe" d="{d}" fill="url(#lc-c)"/><g class="l-lustre" stroke="#E0A884" stroke-width="4" stroke-linecap="round" opacity=".55">{"".join(t)}<path d="M-20 14H1300" stroke-width="3" opacity=".6"/></g></svg>'
+    return '<svg class="l-nappe" viewBox="0 0 1280 220" preserveAspectRatio="xMidYMin slice"><defs>' + lg('lc-c', [(0, '#1E0D06'), (.4, '#4A2413'), (1, '#6B3A22')]) + f'</defs><path d="{d}" fill="url(#lc-c)"/></svg><svg class="l-lustre" viewBox="0 0 1280 220" preserveAspectRatio="xMidYMin slice"><g stroke="#E0A884" stroke-width="4" stroke-linecap="round" opacity=".55">{"".join(t)}<path d="M-20 14H1300" stroke-width="3" opacity=".6"/></g></svg>'
 def tablette():
     r = random.Random(2); o = ''
     for j in range(3):

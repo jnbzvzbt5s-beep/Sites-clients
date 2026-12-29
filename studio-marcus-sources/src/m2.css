@@ -9,18 +9,25 @@
 .b-appel{padding:10px 22px;border-radius:999px;background:rgba(42,20,32,.4);box-shadow:inset 0 0 0 1px rgba(247,239,227,.5);font-weight:600;font-size:15px}
 .b-hero{position:relative;min-height:764px;display:flex;align-items:flex-start;padding:170px 56px 0;overflow:hidden;background:linear-gradient(180deg,#3A1A2E 0%,#7A3448 30%,#D9705A 58%,#F2A65A 74%,#FFD58A 86%)}
 /* la vallée : toutes ses teintes sont des variables, --c0 à --oi, que l'heure et la saison redessinent */
-.b-ciel{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.b-ciel{position:absolute;inset:0;pointer-events:none;overflow:hidden;container-type:size;will-change:transform}
 .b-ciel::after{content:"";position:absolute;inset:0;background:linear-gradient(95deg,rgba(42,20,32,.72),rgba(42,20,32,.34) 42%,rgba(42,20,32,0) 66%),linear-gradient(180deg,rgba(42,20,32,.42),rgba(42,20,32,0) 22%)}
-.va{position:absolute;inset:0;width:100%;height:100%;--c0:#4a1c40;--c1:#a63a4c;--c2:#f07c48;--c3:#ffd07a;--so:#ffb45a;--so2:#fff0b4;--l1:#c16d4c;--l2:#9e623e;--a1:#3e4514;--b1:#988622;--s1:#a05523;--a2:#615723;--b2:#a6832d;--s2:#ac5c2e;--a3:#7b5e2e;--b3:#b18136;--s3:#b76137;--t1:#534b23;--t2:#796929;--ch:#ee8d51;--m1:#ffa56f;--m2:#db7d50;--r1:#703429;--r2:#a63d23;--e0:#ffd280;--e1:#dc7344;--e2:#622b38;--e3:#ffdd9c;--om:#5f281c;--n1:#d85a50;--n2:#ffa860;--fe:#ffd880;--fv:#ffd880;--ba:#ffb480;--rb:#db371d;--br:#f0a46a;--oi:#752c22;--sx:965.2px;--sy:404.1px;--mx:1070px;--my:330.0px;--nuit:0.000;--ec:1.00;--brume:0.000;--neige:0.000}
-.va-so{transform:translate(var(--sx),var(--sy))}.va-lu{transform:translate(var(--mx),var(--my));opacity:var(--nuit)}.va-et{opacity:var(--nuit)}.va-ec{transform:translateX(var(--sx));opacity:var(--ec)}.va-br{opacity:var(--brume)}.va-ne{opacity:var(--neige)}.va-ba{transform:translate(1010px,770px)}.va-oi{transform:translate(1180px,250px)}
-@keyframes va-ba{from{transform:translate(1130px,772px)}to{transform:translate(890px,768px)}}
-@keyframes va-oi{from{transform:translate(1420px,300px)}to{transform:translate(620px,190px)}}
-@keyframes va-ec{50%{opacity:.2}}
-@keyframes va-ne{to{transform:translateY(1040px)}}
+.va{z-index:0;--rap:1.6;--fd:.35s;--c0:#4a1c40;--c1:#a63a4c;--c2:#f07c48;--c3:#ffd07a;--so:#ffb45a;--so2:#fff0b4;--l1:#c16d4c;--l2:#9e623e;--a1:#3e4514;--b1:#988622;--s1:#a05523;--a2:#615723;--b2:#a6832d;--s2:#ac5c2e;--a3:#7b5e2e;--b3:#b18136;--s3:#b76137;--t1:#534b23;--t2:#796929;--ch:#ee8d51;--m1:#ffa56f;--m2:#db7d50;--r1:#703429;--r2:#a63d23;--e0:#ffd280;--e1:#dc7344;--e2:#622b38;--e3:#ffdd9c;--om:#5f281c;--n1:#d85a50;--n2:#ffa860;--fe:#ffd880;--fv:#ffd880;--ba:#ffb480;--rb:#db371d;--br:#f0a46a;--oi:#752c22;--sx:965.2;--sy:404.1;--mx:1070;--my:330;--nuit:0.000;--ec:1.00;--brume:0.000;--neige:0.000}
+.va-ciel{z-index:0}.va-lu,.va-so{z-index:2}.va-terre{z-index:3}.va > .cq:not(.va-lu):not(.va-so){z-index:5}
+/* l'heure passe par un fondu : la vallée suivante est peinte une fois, cachée, puis la carte graphique l'éclaire */
+.va-double{visibility:hidden}
+.va-so{transform:translate(calc(var(--sx)*1%/6.6),calc(var(--sy)*1%/6.6));transition:transform var(--fd) linear}
+.va-lu{transform:translate(calc(var(--mx)*1%/1.2),calc(var(--my)*1%/1.2));opacity:var(--nuit);transition:transform var(--fd) linear,opacity var(--fd) linear}
+.va-et{opacity:var(--nuit)}.va-ec{transform:translateX(calc(var(--sx)*1px))}.va-e1,.va-e2{opacity:var(--ec);transition:opacity var(--fd) linear}
+.va-br{opacity:var(--brume);transition:opacity var(--fd) linear}.va-ne{opacity:var(--neige);transition:opacity var(--fd) linear}.va:not(.neige) .va-ne{display:none}
+.va-ba *,.va-oi *{transition:fill var(--fd),stroke var(--fd)}
+@keyframes va-ba{from{transform:translate(90%,4%)}to{transform:translate(-90%,-4%)}}
+@keyframes va-oi{from{transform:translate(160%,80%)}to{transform:translate(-370%,-90%)}}
+@keyframes va-ec{50%{opacity:.12}}
+@keyframes va-ne{to{transform:translateY(50.98%)}}
 .mq-becker.joue .va-ba{animation:va-ba 60s linear infinite alternate}
 .mq-becker.joue .va-oi{animation:va-oi 46s linear infinite}
-.mq-becker.joue .va-ec > :nth-child(2n){animation:va-ec 2.8s ease-in-out var(--d,0s) infinite}
-.mq-becker.joue .va-ne > *{animation:va-ne var(--t) linear infinite}
+.mq-becker.joue .va-e2{animation:va-ec 2.8s ease-in-out infinite}
+.mq-becker.joue .va-ne{animation:va-ne var(--t) linear infinite}
 .mq-becker:not([data-page-vue="domaine"]):not([data-page-vue="tout"]) .va *{animation:none}
 .b-hero-txt{position:relative;z-index:2;max-width:640px}
 .b-sur{font-size:14px;font-weight:600;letter-spacing:.04em;color:#FFE2B8}
@@ -205,6 +212,8 @@ html.js .mq-becker.joue .b-bout{animation:mq-pose .7s cubic-bezier(.2,.7,.2,1) c
   .b-appel{padding:8px 14px;font-size:14px}
   .b-hero{min-height:720px;padding:110px 18px 0}
   .b-ciel::after{background:linear-gradient(180deg,rgba(42,20,32,.74),rgba(42,20,32,.5) 48%,rgba(42,20,32,0) 72%)}
+  /* derrière le texte, le soleil reste orangé sous le voile */
+  .va-so circle:last-child{fill:var(--so)}
   .b-titre{font-size:54px}
   .b-intro{font-size:16px}
   .b-soleil{left:70%;top:56%;width:150px;height:150px;margin-left:-75px}

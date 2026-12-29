@@ -1,0 +1,11 @@
+/* node dev/memoire.js [fichier…] : mémoire des calques (largeur × hauteur × 4 octets × densité²) et du processus, page puis boutiques */
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{for(const f of process.argv.slice(2).length?process.argv.slice(2):['out.html'])for(const [nom,w,h,d] of [['iPad',1180,820,2],['iPhone',390,844,3]]){
+const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium'}),p=await (await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:d,hasTouch:true,isMobile:true})).newPage(),c=await p.context().newCDPSession(p);let L=[];p.on('crash',()=>console.log('   PLANTAGE'));
+await c.send('DOM.enable');
+const rss=()=>{let m=0;for(const x of fs.readdirSync('/proc'))if(/^\d+$/.test(x))try{const q=fs.readFileSync('/proc/'+x+'/cmdline','utf8');if(q.includes('type=renderer')&&q.includes('chromium-1243')){const s=+/VmRSS:\s+(\d+)/.exec(fs.readFileSync('/proc/'+x+'/status','utf8'))[1]/1024;m=Math.max(m,s)}}catch(e){}return Math.round(m)};
+const dit=async n=>{const v=await p.evaluate(()=>{const l=[];for(const e of document.querySelectorAll('body *')){const c=getComputedStyle(e);if(!/transform|opacity/.test(c.willChange)&&!e.getAnimations().some(a=>a.playState==='running'))continue;if(e.closest('svg')&&e.tagName!=='svg')continue;if(e.checkVisibility&&!e.checkVisibility({contentVisibilityAuto:true,visibilityProperty:true}))continue;const r=e.getBoundingClientRect();if(r.width*r.height)l.push([r.width*r.height,(e.getAttribute('class')||e.tagName)+' '+Math.round(r.width)+'×'+Math.round(r.height)])}return l.sort((a,b)=>b[0]-a[0])});
+console.log(f,nom,n.padEnd(9),v.length+' calques,',Math.round(v.reduce((s,l)=>s+l[0]*4*d*d,0)/1048576)+' Mo de calques, processus',rss(),'Mo | gros :',v.slice(0,5).map(l=>l[1]).join(', '))};
+await p.goto('file:///home/user/sm/'+f);await p.waitForTimeout(3000);await dit('accueil');
+for(const s of ['lenz','minett','forno']){await p.evaluate(s=>document.querySelector('[data-vt='+s+']').scrollIntoView({block:'center',behavior:'instant'}),s);await p.waitForTimeout(1200);await dit('vt '+s)}
+for(const s of ['becker','minett','thill']){await p.evaluate(s=>{SM.poserNiveau(s,3);SM.ouvrir(s)},s);await p.waitForTimeout(2200);await dit(s);await p.evaluate(()=>SM.fermer());await p.waitForTimeout(400)}
+await b.close()}})()

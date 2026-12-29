@@ -5,7 +5,7 @@ SM.pages=function(root,o){
     var multi=(+root.getAttribute('data-niv')||1)>1;
     $$('[data-pg]',root).forEach(function(s){
       var on=!multi||s.getAttribute('data-pg').split(' ').indexOf(cour)>-1;
-      s.classList.toggle('hors',!on);s.classList.remove('pg-vu');if(on&&multi){void s.offsetWidth;s.classList.add('pg-vu')}
+      s.classList.toggle('hors',!on);s.classList.remove('pg-vu');if(on&&multi){if(SM.pret)void s.offsetWidth;s.classList.add('pg-vu')}
     });
     $$('[data-pg-btn]',root).forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-pg-btn')===cour?'true':'false')});
     // sur téléphone, l'onglet ouvert reste visible dans la barre qui défile
