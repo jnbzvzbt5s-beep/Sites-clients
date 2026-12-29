@@ -193,7 +193,7 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
     const garn = await p.evaluate(F => [...document.querySelectorAll(F + '.p-ing.on')].map(g => g.dataset.ing).join(','), F);
     const tot = await txt(F + '[data-total]');
     ok('[9] Forno : ingrédients ajoutés et retirés, total exact', garn === 'mozza,salami,burrata' && tot === '20 €', garn + ' / ' + tot);
-    await p.click(F + '[data-base-btn="creme"]'); await p.waitForTimeout(900);
+    await p.click(F + '[data-base-btn="creme"]'); await p.waitForFunction(F => getComputedStyle(document.querySelector(F + '.p-s2')).opacity === '1', F, { timeout: 5000 }).catch(() => {});
     const sauce = await p.evaluate(F => getComputedStyle(document.querySelector(F + '.p-s2')).opacity, F);
     await p.click(F + '[data-enfourner]'); await p.waitForTimeout(400);
     const four = await p.evaluate(F => document.querySelector(F.trim()).dataset.etat, F);
