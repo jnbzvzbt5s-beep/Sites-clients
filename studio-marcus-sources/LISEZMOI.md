@@ -23,7 +23,7 @@ Le livrable est `../index.html` : un seul fichier autonome (styles, scripts, pol
 
 ## Prix
 
-Les trois prix sont écrits à un seul endroit : `PRIX = [299, 449, 649]` dans `build.py`. Les textes utilisent `{{P1}}`, `{{P2}}`, `{{P3}}` ; après un changement, `python3 build.py` met toute la page à jour.
+Les trois prix sont écrits à un seul endroit : `PRIX = [299, 499, 649]` dans `build.py`. Les textes utilisent `{{P1}}`, `{{P2}}`, `{{P3}}` ; après un changement, `python3 build.py` met toute la page à jour.
 
 ## Niveaux
 

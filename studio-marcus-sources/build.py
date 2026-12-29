@@ -8,7 +8,7 @@ OUT = os.path.join(R, '..', 'index.html')
 NB = ' '
 
 # Les trois prix du site : ils ne sont écrits qu'ici
-PRIX = [299, 449, 649]
+PRIX = [299, 499, 649]
 
 def lire(n, defaut=''):
     p = os.path.join(S, n)

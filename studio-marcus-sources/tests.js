@@ -155,7 +155,7 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
     const vp = [];
     for (const o of ['bacs', 'concerts', 'atelier', 'platine']) { await p.click(`[data-calque] [data-onglet="${o}"]`); await p.waitForTimeout(700); vp.push(await p.evaluate(o => !document.querySelector(`[data-calque] [data-page="${o}"]`).hidden, o)); }
     ok('[8] Vinyl : quatre pages', vp.every(Boolean), vp.join(','));
-    const angle = () => p.evaluate(() => document.querySelector('[data-calque] .v-disque').style.transform); const a1 = await angle(); await p.waitForTimeout(200); const tourne = a1 !== await angle();
+    const angle = () => p.evaluate(() => document.querySelector('[data-calque] .v-disque').style.transform); const a1 = await angle(), tourne = await p.waitForFunction(a => document.querySelector('[data-calque] .v-disque').style.transform !== a, a1, { timeout: 5000 }).then(() => true, () => false);
     await p.click('[data-calque] [data-lecture]'); await p.waitForFunction(() => SM.mq.vinyl.v.vit === 0, null, { timeout: 15000 }).catch(() => {}); const a2 = await angle(); await p.waitForTimeout(250);
     const pause = [await p.evaluate(() => document.querySelector('[data-calque] .mq-vinyl').dataset.joue), a2 === await angle() ? 'arrêté' : 'tourne'];
     await p.click('[data-calque] [data-suivant]'); await p.waitForTimeout(200);
@@ -540,10 +540,10 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
     return { niv: +r.dataset.niv, ici: t(c.querySelector('[data-dock-nom]')) + ' ' + t(c.querySelector('[data-dock-prix]')), allumees: c.querySelectorAll('.dock .ampoules .on').length, boutons: [...c.querySelectorAll('[data-dock] [data-vers]')].filter(vu).map(t).join(' ; '), page: pg.courante(), veux: decodeURIComponent(c.querySelector('[data-veux]').getAttribute('href')).replace(/[\u00a0\u202f]/g, ' '), d2: g('data-des', 2), d3: g('data-des', 3), j1: g('data-jusque', 1), mot: !!c.querySelector('.mot') };
   });
   const vers = async (p, n) => { await p.click('[data-calque] [data-vers="' + n + '"]'); await p.waitForFunction(n => document.querySelector('[data-calque] .mq').dataset.niv === String(n) && !document.documentElement.classList.contains('niv-passe'), n, { timeout: 9000 }); await p.waitForTimeout(150); return coin(p); };
-  const ATT = { 1: ['Vitrine 299 €', 'Passer en Vitrine Pro+ 150 € ; Passer en Sur-mesure+ 350 €'], 2: ['Vitrine Pro 449 €', 'Passer en Sur-mesure+ 200 € ; Passer en Vitrine− 150 €'], 3: ['Sur-mesure 649 €', 'Passer en Vitrine Pro− 200 € ; Passer en Vitrine− 350 €'] };
+  const ATT = { 1: ['Vitrine 299 €', 'Passer en Vitrine Pro+ 200 € ; Passer en Sur-mesure+ 350 €'], 2: ['Vitrine Pro 499 €', 'Passer en Sur-mesure+ 150 € ; Passer en Vitrine− 200 €'], 3: ['Sur-mesure 649 €', 'Passer en Vitrine Pro− 150 € ; Passer en Vitrine− 350 €'] };
   const BASE = { lenz: 1, becker: 1, minett: 2, vinyl: 2, forno: 3, thill: 3 };
   for (const id of Object.keys(BASE)) await bloc('niveaux ' + id, async () => {
-    const p = await page(); await ouvrir(p, id); let e = await coin(p); const juste = (e, n) => e.niv === n && e.allumees === n && e.ici === ATT[n][0] && e.boutons === ATT[n][1] && e.veux.includes({ 1: 'Vitrine à 299 €', 2: 'Vitrine Pro à 449 €', 3: 'Sur-mesure à 649 €' }[n]) && (n > 1 ? e.d2 > 0 && !e.j1 : !e.d2 && e.j1 > 0) && (n > 2 ? e.d3 > 0 : !e.d3);
+    const p = await page(); await ouvrir(p, id); let e = await coin(p); const juste = (e, n) => e.niv === n && e.allumees === n && e.ici === ATT[n][0] && e.boutons === ATT[n][1] && e.veux.includes({ 1: 'Vitrine à 299 €', 2: 'Vitrine Pro à 499 €', 3: 'Sur-mesure à 649 €' }[n]) && (n > 1 ? e.d2 > 0 && !e.j1 : !e.d2 && e.j1 > 0) && (n > 2 ? e.d3 > 0 : !e.d3);
     ok(`[coin] ${id} s'ouvre dans sa formule de départ, les deux autres sont proposées`, juste(e, BASE[id]) && !e.mot, JSON.stringify(e));
     for (const n of [1, 2, 3, 1, 3, 2].filter((n, i) => i || n !== BASE[id])) { const de = (await coin(p)).niv; if (de === n) continue; const t = Date.now(); e = await vers(p, n); ok(`[coin] ${id} : de ${de} à ${n} en un bouton`, juste(e, n) && e.mot === (n > de), (Date.now() - t) + ' ms ' + JSON.stringify({ ...e, veux: '' })); }
     // la phrase mène à la nouveauté ; une page commune aux deux formules reste ouverte
@@ -729,12 +729,12 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
     await p.click('[data-besoin="langues2"]'); await p.click('[data-besoin="langues4"]');
     const excl = await p.evaluate(() => [document.querySelector('[data-besoin="langues2"]').getAttribute('aria-pressed'), document.querySelector('[data-besoin="langues4"]').getAttribute('aria-pressed')].join());
     const mail = await p.evaluate(() => decodeURIComponent(document.querySelector('[data-devis-mail]').getAttribute('href')).replace(/[\u00a0\u202f]/g, ' '));
-    ok('[devis] Formule, ampoules et prix suivent les besoins', r0[0] === 'Vitrine' && r1[0] === 'Vitrine Pro' && px1 === '449 €' && r2[0] === 'Sur-mesure' && px2[0] === '649 €' && px2[1] === '+ 19 € par mois' && r2[1] === 'Niveau 3 sur 3' && px2[2] === 'forno', [r0, r1, px1, r2, px2].join(' | '));
+    ok('[devis] Formule, ampoules et prix suivent les besoins', r0[0] === 'Vitrine' && r1[0] === 'Vitrine Pro' && px1 === '499 €' && r2[0] === 'Sur-mesure' && px2[0] === '649 €' && px2[1] === '+ 19 € par mois' && r2[1] === 'Niveau 3 sur 3' && px2[2] === 'forno', [r0, r1, px1, r2, px2].join(' | '));
     ok('[devis] Deux langues et quatre langues s\'excluent, mailto complet', excl === 'false,true' && mail.includes('Formule proposée : Sur-mesure') && mail.includes('Réservations ou rendez-vous'), excl);
     await p.click('[data-devis-ex]'); await p.waitForTimeout(800);
     ok('[devis] L\'exemple ouvre la boutique correspondante', await p.evaluate(() => !document.querySelector('[data-calque]').hidden && document.querySelector('[data-calque-cadre] .mq').dataset.mq === 'forno'));
     const prix = await p.evaluate(() => [...document.querySelectorAll('.tarif-prix, .plaque-prix')].map(e => e.textContent.replace(/\s/g, ' ')));
-    ok('[prix] 299, 449 et 649 € partout, plus aucun ancien prix', prix.filter(x => x === '449 €').length === 2 && prix.includes('649 €') && !/\b(549|599|890)\s?€/.test(await p.evaluate(() => document.documentElement.outerHTML.replace(/[\u00a0\u202f]/g, ' '))), prix.join(','));
+    ok('[prix] 299, 499 et 649 € partout, plus aucun ancien prix', prix.filter(x => x === '499 €').length === 2 && prix.includes('649 €') && !/\b(449|549|599|890)\s?€/.test(await p.evaluate(() => document.documentElement.outerHTML.replace(/[\u00a0\u202f]/g, ' '))), prix.join(','));
     await fin(p, 'devis');
   });
 
