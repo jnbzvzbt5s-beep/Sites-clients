@@ -89,7 +89,7 @@ vec4 image(vec2 f){
     c+=cS*pow(max(0.,dot(rf,S)),160.)*(1.-nuit)*1.1+vec3(1.,.93,.8)*nuit*pow(max(0.,dot(rf,M)),90.)*.9;c=mix(c,uSol*lumiere(p,vec3(0.,1.,0.))*.55,smoothstep(-.030,-.002,hb(p.xz)));c=brume(c,d,te,.08);
   }
   /* oiseaux */
-  if(nuit<.5){for(int i=0;i<5;i++){float k=float(i);vec2 b=vec2(mod(uT*.035+k*.13+1.72*as,2.8*as)-1.4*as,.52+.05*sin(k*2.3)+.03*sin(uT*.6+k)+.1*k*.3);vec2 e=(u-b)*34.;float a=.9*abs(sin(uT*3.+k*1.7+.9));float y=abs(e.y-abs(e.x)*(a-.35)+.2*e.x*e.x);c=mix(c,c*.28,smoothstep(.13,.04,y)*step(abs(e.x),.62)*(1.-nuit));}}
+  if(nuit<.5){for(int i=0;i<5;i++){float k=float(i);vec2 b=vec2(mod(uT*.035+k*.13+1.72*as,2.8*as)-1.4*as,.52+.05*sin(k*2.3)+.03*sin(uT*.6+k)+.1*k*.3);vec2 e=(u-b)*27.;float a=.12+.85*abs(sin(uT*3.+k*1.7+.9));float y=abs(e.y-abs(e.x)*(a-.35)+.2*e.x*e.x);c=mix(c,c*.28,smoothstep(.13,.04,y)*step(abs(e.x),.62)*(1.-nuit));}}
   /* flocons */
   if(uNeige>.05){for(int i=0;i<3;i++){float k=float(i);vec2 g=u*(4.+k*3.)+vec2(sin(uT*.4+k*2.+u.y*2.)*.35,uT*(.55+.16*k));vec2 id=floor(g);float e=length(fract(g)-.5-(vec2(h2(id),h2(id+5.))-.5)*.7);c=mix(c,vec3(1.,.98,.95)*(1.-.6*nuit),smoothstep(.07,.02,e)*uNeige*.75*step(.45,h2(id+2.)));}}
   c=pow(max(c,0.),vec3(.92));c=mix(c,1.-exp(-(c-.75)*1.6)*.25,step(.75,c));

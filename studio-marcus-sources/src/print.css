@@ -28,9 +28,10 @@
   .tarif{box-shadow:inset 0 0 0 1px #bbb!important;background:#fff!important;transform:none!important;break-inside:avoid}
   .tarif-demande{background:#eee!important;color:#000!important}
   .pancarte-carton{transform:rotateY(180deg)!important}
+  .js .methode-g{display:block!important}.js .methode-g .etapes-cadre{margin-top:20px!important}.js .methode-g .etape{min-height:0!important;margin-bottom:22px!important}
   .etape-n{background:#fff!important;color:#000!important}
   .neon-lum{text-shadow:none!important;color:#1a1511!important}
-  .pied{border:0;color:#333}
+  .pied{border:0;color:#333;padding:8px 0!important;margin:0!important}.faq-item{break-inside:avoid}.bloc:last-of-type{padding-bottom:0!important}
   .contact-mail{color:#1a1511!important}
   .vt-nom{color:#1a1511!important}
 }

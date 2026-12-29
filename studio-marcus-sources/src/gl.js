@@ -1,10 +1,22 @@
 /* ---------- Moteur WebGL maison : une scène = un triangle plein écran + un shader ---------- */
 SM.sh=SM.sh||{};SM.contextes=[];
 SM.glOk=(function(){var r=null;return function(){if(r!==null)return r;try{var c=D.createElement('canvas'),g=c.getContext('webgl');r=!!(g&&g.getShaderPrecisionFormat(g.FRAGMENT_SHADER,g.HIGH_FLOAT).precision>0);var x=g&&g.getExtension('WEBGL_lose_context');x&&x.loseContext()}catch(e){r=false}return r}})();
+/* après chaque scène : contours lissés (recherche le long des bords), puis agrandissement net à la densité de l'écran */
+SM.shLisse='uniform sampler2D uS;uniform vec2 uPx;vec4 T(vec2 p){return texture2D(uS,p);}float L(vec4 c){return dot(c.rgb,vec3(.3,.59,.11))+c.a*.6;}'+
+'void main(){vec2 v=gl_FragCoord.xy*uPx,X=vec2(uPx.x,0.),Y=vec2(0.,uPx.y);vec4 c=T(v);float M=L(c),N=L(T(v+Y)),S=L(T(v-Y)),E=L(T(v+X)),W=L(T(v-X)),h=max(M,max(max(N,S),max(E,W))),b=min(M,min(min(N,S),min(E,W))),g=h-b;'+
+'if(g<max(.03,h*.09)){gl_FragColor=c;return;}float NE=L(T(v+uPx)),SO=L(T(v-uPx)),NO=L(T(v+Y-X)),SE=L(T(v-Y+X));'+
+'bool H=abs(NO+SO-2.*W)+2.*abs(N+S-2.*M)+abs(NE+SE-2.*E)>=abs(NO+NE-2.*N)+2.*abs(W+E-2.*M)+abs(SO+SE-2.*S);'+
+'float a=H?S:W,d=H?N:E,k=.25*max(abs(a-M),abs(d-M)),m;vec2 s=H?Y:X;if(abs(a-M)>=abs(d-M)){s=-s;m=.5*(a+M);}else m=.5*(d+M);'+
+'vec2 o=H?X:Y,p=v+s*.5,q=p+o;p-=o;float e=L(T(p))-m,f=L(T(q))-m;bool u=abs(e)>=k,w=abs(f)>=k;'+
+'for(int i=0;i<9;i++){if(u&&w)break;float z=i<4?1.:i<7?2.:4.;if(!u){p-=o*z;e=L(T(p))-m;u=abs(e)>=k;}if(!w){q+=o*z;f=L(T(q))-m;w=abs(f)>=k;}}'+
+'float A=H?v.x-p.x:v.y-p.y,B=H?q.x-v.x:q.y-v.y,D=((A<B?e:f)<0.)!=(M<m)?.5-min(A,B)/(A+B):0.,j=smoothstep(0.,1.,abs((2.*(N+S+E+W)+NE+NO+SE+SO)/12.-M)/g);gl_FragColor=T(v+s*max(D,j*j*.4));}';
+SM.shNet='uniform sampler2D uS;uniform vec2 uPx,uR;void main(){vec2 v=gl_FragCoord.xy/uR/uPx,c=floor(v-.5)+.5,f=v-c,a=f*(-.5+f*(1.-.5*f)),b=1.+f*f*(-2.5+1.5*f),d=f*(.5+f*(2.-1.5*f)),e=f*f*(-.5+.5*f),g=b+d,h=(c+d/g)*uPx,i=(c-1.)*uPx,j=(c+2.)*uPx;'+
+'vec4 o=texture2D(uS,vec2(h.x,h.y))*g.x*g.y+texture2D(uS,vec2(h.x,i.y))*g.x*a.y+texture2D(uS,vec2(h.x,j.y))*g.x*e.y+texture2D(uS,vec2(i.x,h.y))*a.x*g.y+texture2D(uS,vec2(j.x,h.y))*e.x*g.y;'+
+'o/=g.x*g.y+g.x*a.y+g.x*e.y+a.x*g.y+e.x*g.y;o=clamp(o,0.,1.);o.b=min(o.b,max(o.r,o.g));gl_FragColor=o;}';
 /* o : {uniformes(set,t,dt), pixels (plafond), dprMax, min (échelle mini), textures:{nom:canvas}, vie:bool} */
 SM.scene=function(cv,nom,o){
   o=o||{};
-  var gl,lx=null,prog,loc={},s={vit:false,pret:false,mort:false,vis:!('IntersectionObserver' in window),libre:false,jusqua:0,ech:1,t:0},tx={},derniere=0,ema=16,compte=0,plafond=o.max||1.3,rAF=0,demande=true,saut=0,bouge=false;
+  var gl,lx=null,prog,loc={},s={vit:false,pret:false,mort:false,vis:!('IntersectionObserver' in window),libre:false,jusqua:0,ech:1,t:0},tx={},derniere=0,ema=16,compte=0,plafond=o.max||1.5,rAF=0,fin=null,W=8,H=8,demande=true,saut=0,bouge=false;
   var boite=cv.parentNode;s.boite=boite;
   function rate(){s.mort=true;boite&&boite.classList.add('sans-gl');boite&&boite.classList.remove('avec-gl')}
   s.sain=function(){return s.pret&&!s.mort};
@@ -13,6 +25,31 @@ SM.scene=function(cv,nom,o){
   if(!SM.glOk()||SM.sansGl){rate();s.demander=s.vivre=s.texture=s.demarrer=s.animer=s.liberer=s.photo=function(){};return s}
   function shader(type,src){var h=gl.createShader(type);gl.shaderSource(h,src);gl.compileShader(h);return h}
   var ext=null,vs,fs;
+  /* les deux passes finales ; si l'appareil les refuse, la scène se dessine directement */
+  function passes(){
+    fin=null;
+    function p(src){var q=gl.createProgram();gl.attachShader(q,vs);gl.attachShader(q,shader(gl.FRAGMENT_SHADER,'precision highp float;'+src));gl.bindAttribLocation(q,0,'p');gl.linkProgram(q);
+      if(!gl.getProgramParameter(q,gl.LINK_STATUS))return null;gl.useProgram(q);var l={px:gl.getUniformLocation(q,'uPx'),r:gl.getUniformLocation(q,'uR'),q:q};l.s=gl.getUniformLocation(q,'uS');return l}
+    function c(u){var t=gl.createTexture(),f=gl.createFramebuffer();gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,t);
+      [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(function(k){gl.texParameteri(gl.TEXTURE_2D,k[0],k[1])});
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,8,8,0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);
+      return {u:u,f:f,w:8,h:8,ok:gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE}}
+    var a=p(SM.shLisse),b=p(SM.shNet),t=c(6),v=c(7);gl.bindFramebuffer(gl.FRAMEBUFFER,null);if(a&&b&&t.ok&&v.ok)fin={a:a,b:b,t:t,v:v};
+  }
+  function vers(c){
+    if(!c){gl.bindFramebuffer(gl.FRAMEBUFFER,null);return}
+    if(c.w!==W||c.h!==H){c.w=W;c.h=H;gl.activeTexture(gl.TEXTURE0+c.u);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,W,H,0,gl.RGBA,gl.UNSIGNED_BYTE,null)}
+    gl.bindFramebuffer(gl.FRAMEBUFFER,c.f);
+  }
+  function passe(q,c,w,h){gl.useProgram(q.q);gl.uniform1i(q.s,c.u);gl.uniform2f(q.px,1/W,1/H);if(q.r)gl.uniform2f(q.r,w,h);gl.viewport(0,0,w,h);gl.drawArrays(gl.TRIANGLES,0,3)}
+  /* la scène est calculée en W×H, puis lissée et portée à la taille de la toile */
+  function dessiner(regler){
+    vers(fin&&fin.t);gl.viewport(0,0,W,H);set('uR',[W,H]);regler();gl.drawArrays(gl.TRIANGLES,0,3);
+    if(!fin)return;
+    var w=cv.width,h=cv.height;
+    if(w<=W*1.02){vers(null);passe(fin.a,fin.t,w,h)}else{vers(fin.v);passe(fin.a,fin.t,W,H);vers(null);passe(fin.b,fin.v,w,h)}
+    gl.useProgram(prog);
+  }
   function monter(){
     gl=cv.getContext('webgl',{alpha:!!o.alpha,premultipliedAlpha:true,antialias:false,depth:false,stencil:false,powerPreference:'high-performance'});
     if(!gl){rate();return}
@@ -22,16 +59,16 @@ SM.scene=function(cv,nom,o){
     ext=gl.getExtension('KHR_parallel_shader_compile');
     vs=shader(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}');
     fs=shader(gl.FRAGMENT_SHADER,'precision highp float;uniform vec2 uR;uniform float uT;\n'+SM.sh[nom]+'\nvoid main(){vec4 c=image(gl_FragCoord.xy);c.b=min(c.b,max(c.r,c.g));gl_FragColor=c;}');
-    prog=gl.createProgram();gl.attachShader(prog,vs);gl.attachShader(prog,fs);gl.linkProgram(prog);
+    prog=gl.createProgram();gl.attachShader(prog,vs);gl.attachShader(prog,fs);gl.bindAttribLocation(prog,0,'p');gl.linkProgram(prog);
     attendre();
   }
   function attendre(){
     if(s.mort)return;
     if(ext&&!gl.getProgramParameter(prog,ext.COMPLETION_STATUS_KHR)&&!gl.isContextLost()){setTimeout(attendre,30);return}
     if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){if(window.console)console.warn('Scène '+nom+' :',(gl.getShaderInfoLog(fs)||gl.getProgramInfoLog(prog)||'contexte perdu').slice(0,600));rate();return}
-    gl.useProgram(prog);
+    passes();gl.useProgram(prog);
     var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-    var a=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+    gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
     loc={};s.pret=true;boite&&boite.classList.add('avec-gl');
     if(o.textures)Object.keys(o.textures).forEach(function(k,i){var src=tx[k]&&tx[k].src||o.textures[k];tx[k]={u:i,t:null};s.texture(k,src)});
     if(o.pret)o.pret(s);
@@ -60,8 +97,10 @@ SM.scene=function(cv,nom,o){
     var r=cv.getBoundingClientRect(),w=r.width,h=r.height;if(w<2||h<2)return false;
     // l'échelle s'applique après le plafond : c'est elle qui allège les grandes scènes sur un appareil lent
     var v=s.vit||performance.now()<s.jusqua,dr=window.devicePixelRatio||1,d=Math.min(dr,o.dprMax||1.75),max=v?(o.pixels||6e5):(o.pixelsPhoto||1.4e6);
-    var k=Math.min(d,Math.sqrt(max/(w*h)))*(v?s.ech:Math.sqrt(s.ech));k=Math.min(k,dr);var W=Math.max(8,Math.round(w*k)),H=Math.max(8,Math.round(h*k));
-    if(Math.abs(cv.width-W)>1||Math.abs(cv.height-H)>1){cv.width=W;cv.height=H}
+    var k=Math.min(d,Math.sqrt(max/(w*h)))*(v?s.ech:Math.sqrt(s.ech));k=Math.min(k,dr);W=Math.max(8,Math.round(w*k));H=Math.max(8,Math.round(h*k));
+    // la toile suit la densité de l'écran ; un appareil qui peine reste à un point par pixel
+    var z=fin?Math.max(k,Math.min(dr,s.ech<=.6?1:2,Math.sqrt(2.6e6/(w*h)))):k,lw=Math.max(8,Math.round(w*z)),lh=Math.max(8,Math.round(h*z));
+    if(Math.abs(cv.width-lw)>1||Math.abs(cv.height-lh)>1){cv.width=lw;cv.height=lh}
     return true;
   }
   function image(t){
@@ -78,17 +117,15 @@ SM.scene=function(cv,nom,o){
     }
     if(!taille())return;
     demande=false;
-    gl.viewport(0,0,cv.width,cv.height);set('uR',[cv.width,cv.height]);set('uT',s.t);
-    if(o.uniformes)o.uniformes(set,s.t,dt/1000,s);
-    gl.drawArrays(gl.TRIANGLES,0,3);
+    dessiner(function(){set('uT',s.t);if(o.uniformes)o.uniformes(set,s.t,dt/1000,s)});
     s.images=(s.images||0)+1;if(o.apres)o.apres(s);
     if(vif()){bouge=true;lancer()}else if(demande)lancer();else if(bouge){bouge=false;demande=true;lancer()}
   }
   /* tire une image à part, dans une petite toile 2D : vignettes, récapitulatifs */
-  s.photo=function(cible,W,H,fn){
+  s.photo=function(cible,lw,lh,fn){
     if(!s.pret||s.mort)return false;
-    cv.width=W;cv.height=H;gl.viewport(0,0,W,H);set('uR',[W,H]);set('uT',s.t);if(o.uniformes)o.uniformes(set,s.t,0,s);if(fn)fn(set);
-    gl.drawArrays(gl.TRIANGLES,0,3);cible.width=W;cible.height=H;var ok=true;try{cible.getContext('2d').drawImage(cv,0,0)}catch(e){ok=false}
+    W=cv.width=lw;H=cv.height=lh;
+    dessiner(function(){set('uT',s.t);if(o.uniformes)o.uniformes(set,s.t,0,s);if(fn)fn(set)});cible.width=lw;cible.height=lh;var ok=true;try{cible.getContext('2d').drawImage(cv,0,0)}catch(e){ok=false}
     s.demander();return ok;
   };
   function lancer(){if(!rAF&&!s.mort)rAF=requestAnimationFrame(image)}

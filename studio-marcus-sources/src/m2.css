@@ -187,6 +187,8 @@ html.js .mq-becker.joue .b-bout{animation:mq-pose .7s cubic-bezier(.2,.7,.2,1) c
 .b-caisse .b-btn{text-align:center}.b-btn.ok{background:#6E8B3D;color:#fff}
 .b-c-msg{min-height:1.6em;font-size:15px;color:#FFE2B8}
 @container (max-width:1000px){.b-temps{width:360px;right:24px}}
+/* iPad horizontal : le ciel, les boutons et les saisons tiennent dans l'écran */
+@container (min-width:961px) and (max-width:1240px){.mq-becker .b-hero{min-height:680px;padding-top:128px}}
 /* iPad vertical */
 @container (min-width:701px) and (max-width:960px){
   .mq-becker[data-niv]:not([data-niv="1"]) .b-nav{flex-wrap:wrap;gap:12px 20px;padding:18px 36px 10px}.b-logo{white-space:nowrap}
