@@ -37,4 +37,6 @@ Une boutique porte `data-niv="1|2|3"`. Un élément marqué `data-des="2"` n'exi
 - `python3 build.py` régénère `../index.html`.
 - `bash dev/tests.sh chromium` puis `bash dev/tests.sh webkit` (moteur de Safari) jouent toute la suite ; `BLOC=lenz node tests.js` n'en joue qu'une partie.
 - `node dev/vue.js becker 3 caveau ipad image.png` photographie une page d'une boutique ; `NET=1` redessine la 3D en pleine définition.
+- `node dev/debords.js` et `node dev/ecrin.js` cherchent les débords, les textes coupés et les boutons trop petits à toutes les largeurs.
+- `python3 dev/facade.py` redessine la façade des quatre étapes (`src/chantier.html`).
 - `node dev/commande.js lenz tel image.png` passe une commande et photographie le téléphone du commerçant.

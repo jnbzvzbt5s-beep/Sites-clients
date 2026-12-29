@@ -4,11 +4,11 @@ const [,,id,niv,page,app,out,att='2600',code='']=process.argv;
 const T={ordi:{width:1440,height:900},ipad:{width:1180,height:820},portrait:{width:834,height:1194},couche:{width:844,height:390},tel:{width:390,height:844}}[app];
 (async()=>{
   const mot=process.env.MOTEUR==='webkit'?webkit:chromium;
-  const b=await mot.launch(mot===chromium?{executablePath:'/opt/pw-browsers/chromium-1243/chrome-linux64/chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}:{});
+  const b=await mot.launch(mot===chromium?{executablePath:'/opt/pw-browsers/chromium',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}:{});
   const c=await b.newContext({viewport:T,deviceScaleFactor:+(process.env.DPR||1),hasTouch:app!=='ordi',isMobile:mot===chromium&&app!=='ordi',reducedMotion:process.env.REDUIT?'reduce':'no-preference'});
   const p=await c.newPage();const err=[];
   p.on('pageerror',e=>err.push('ERR '+e.message));p.on('console',m=>{if(['error','warning'].includes(m.type())&&!/GPU stall|GL Driver/.test(m.text()))err.push(m.type()+' '+m.text())});
-  await p.goto('file:///home/user/sm/out.html'+(process.env.Q||'')+(id!=='-'?'#boutiques':''));
+  await p.goto('file://'+require('path').resolve(__dirname,'../../index.html')+''+(process.env.Q||'')+(id!=='-'?'#boutiques':''));
   await p.evaluate(()=>{try{SM.finIntro&&SM.finIntro()}catch(e){}});
   await p.waitForTimeout(400);
   if(id!=='-'){

@@ -2,10 +2,10 @@
 const {chromium}=require('playwright');
 const L=[320,360,390,430,600,744,834,1024,1180,1366,1680];
 (async()=>{
-  const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium-1243/chrome-linux64/chrome'});let n=0;
+  const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium'});let n=0;
   for(const w of L){
     const c=await b.newContext({viewport:{width:w,height:w<700?844:820},reducedMotion:'reduce',hasTouch:true}),p=await c.newPage();
-    await p.goto('file:///home/user/sm/out.html?3d=non');await p.waitForTimeout(400);
+    await p.goto('file://'+require('path').resolve(__dirname,'../../index.html')+'?3d=non');await p.waitForTimeout(400);
     const r=await p.evaluate(()=>{
       const out=[],W=document.documentElement.clientWidth,vu=new Set();
       if(document.documentElement.scrollWidth>W+1)out.push('la page défile en largeur : '+document.documentElement.scrollWidth);

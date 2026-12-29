@@ -80,7 +80,7 @@ SM.module('configurateur',function(){
     neonBox.style.setProperty('--n',tb);neon.style.setProperty('--n',tb);
     $$('.neon span',neonBox).forEach(function(s){s.style.setProperty('--n',tb)});
     neonBox.style.setProperty('--tube',hexA(tb,.28));
-    $('[data-cam-nom]',cam).textContent=aff;
+    $('[data-cam-nom]',cam).textContent=aff;SM.nomFacade&&SM.nomFacade(n);
     $('[data-cam-sur]',cam).textContent=m.sur+' à '+v;
     $('[data-cam-titre]',cam).textContent=r(m.titre).replace('{ville}',v);
     $('[data-cam-intro]',cam).textContent=aff+' vous accueille à '+v+'. Horaires, adresse et nouveautés sont toujours à jour, sur téléphone comme sur ordinateur.';

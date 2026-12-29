@@ -287,6 +287,24 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
     await fin(p, 'prospect invalide');
   });
 
+  // la façade des quatre étapes se construit quand on descend, au nom du visiteur
+  for (const [nomA, w, h] of [['ordinateur', 1180, 820], ['téléphone', 390, 844], ['iPad vertical', 834, 1194]]) await bloc('façade ' + nomA, async () => {
+    const p = await page({ w, h, q: '?nom=Fleurs%20du%20Kirchberg', touch: true, attente: 900 });
+    const vus = [];
+    for (const i of [0, 1, 2, 3, 0]) {
+      await p.evaluate(i => { const e = document.querySelectorAll('.etape')[i]; scrollTo({ top: e.getBoundingClientRect().top + scrollY - innerHeight * (innerWidth >= 900 ? .45 : .62), behavior: 'instant' }); }, i);
+      await p.waitForTimeout(700);
+      vus.push(await p.evaluate(() => { const c = document.querySelector('[data-chantier]'), r = c.querySelector('.ch-svg').getBoundingClientRect(), e = [...document.querySelectorAll('.etape')], act = e.filter(x => x.classList.contains('fait')).pop().querySelector('.etape-t').getBoundingClientRect(); return { etat: +c.dataset.etat, faits: e.filter(x => x.classList.contains('fait')).length, vue: r.top > -40 && r.bottom < innerHeight + 60, libre: act.top > r.bottom - 60 || act.right <= r.left + 4 }; }));
+    }
+    ok('[façade] Elle suit les étapes, dans les deux sens, ' + nomA, vus.map(v => v.etat).join('') === '12341' && vus.map(v => v.faits).join('') === '12341', JSON.stringify(vus.map(v => v.etat)));
+    ok('[façade] Entière et jamais sur le texte, ' + nomA, vus.every(v => v.vue && v.libre), JSON.stringify(vus));
+    ok('[façade] Le nom du visiteur est sur l\'enseigne, ' + nomA, await p.evaluate(() => { const t = document.querySelector('.ch-t--peint'); return t.textContent === 'Fleurs du Kirchberg' && t.getBBox().width < 392; }));
+    await p.evaluate(() => { const i = document.querySelector('[name="nom"]'); i.value = 'Wwwwwwwwwwwwwwwwwwwwwwwwwwww'; i.dispatchEvent(new Event('input', { bubbles: true })); }); await p.waitForTimeout(600);
+    const l = await p.evaluate(() => { const t = document.querySelector('.ch-t--peint'); return { t: t.textContent.length, w: Math.round(t.getBBox().width) }; });
+    ok('[façade] Le nom le plus large tient sur le bandeau, ' + nomA, l.t === 28 && l.w <= 396, JSON.stringify(l));
+    await fin(p, 'façade ' + nomA);
+  });
+
   // 13 : avant / après
   await bloc('13 : avant / après', async () => {
     const p = await page({ touch: true });

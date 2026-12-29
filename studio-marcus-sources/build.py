@@ -152,15 +152,15 @@ def build(out=OUT):
     body = lire('body.html')
     for v in VT:
         body = body.replace('{{VT:%s}}' % v['id'], vitrine(v, mockup(v['id'])))
-    body = body.replace('{{CAMELEON}}', lire('cameleon.html')).replace('{{VIEUX}}', lire('vieux.html')).replace('{{FAQ}}', faq())
+    body = body.replace('{{CAMELEON}}', lire('cameleon.html')).replace('{{VIEUX}}', lire('vieux.html')).replace('{{FAQ}}', faq()).replace('{{CHANTIER}}', lire('chantier.html'))
     def uri(n): return 'data:image/png;base64,' + base64.b64encode(open(os.path.join(R, 'logo', n), 'rb').read()).decode()
     for k, n in [('LOGO_COMPLET', 'complet.png'), ('LOGO_MONO', 'mono.png'), ('LOGO_MOT', 'mot.png')]:
         body = body.replace('{{%s}}' % k, uri(n))
     body = typo_html(body)
-    css = '\n'.join(lire(n) for n in ['ecrin.css', 'mq.css', 'niveaux.css', 'film.css', 'recu.css', 'm1.css', 'm2.css', 'm3.css', 'm4.css', 'm5.css', 'm6.css', 'cameleon.css', 'vieux.css', 'print.css'])
+    css = '\n'.join(lire(n) for n in ['ecrin.css', 'mq.css', 'niveaux.css', 'film.css', 'recu.css', 'chantier.css', 'm1.css', 'm2.css', 'm3.css', 'm4.css', 'm5.css', 'm6.css', 'cameleon.css', 'vieux.css', 'print.css'])
     css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
     css = re.sub(r'\n\s*', '\n', css)
-    js = '\n'.join(shaders() if n == 'SHADERS' else lire(n) for n in ['app.js', 'gl.js', 'SHADERS', 'tailles.js', 'outils.js', 'pages.js', 'niveaux.js', 'audio.js', 'm1.js', 'm2.js', 'm3.js', 'm4.js', 'm5.js', 'm6.js', 'hero.js', 'conf.js', 'devis.js', 'visite.js', 'film.js', 'recu.js', 'fin.js'])
+    js = '\n'.join(shaders() if n == 'SHADERS' else lire(n) for n in ['app.js', 'gl.js', 'SHADERS', 'tailles.js', 'outils.js', 'pages.js', 'niveaux.js', 'audio.js', 'm1.js', 'm2.js', 'm3.js', 'm4.js', 'm5.js', 'm6.js', 'hero.js', 'chantier.js', 'conf.js', 'devis.js', 'visite.js', 'film.js', 'recu.js', 'fin.js'])
     js = re.sub(r'(?m)^[ \t]*(//.*|/\*(?:(?!\*/).)*\*/[ \t]*)$', '', js)
     js = re.sub(r'\n\s*', '\n', js)
     LOGO = 'data:image/png;base64,' + base64.b64encode(open(os.path.join(R, 'logo', 'complet.png'), 'rb').read()).decode()

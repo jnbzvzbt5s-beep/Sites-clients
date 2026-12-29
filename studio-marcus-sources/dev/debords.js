@@ -3,12 +3,12 @@ const {chromium,webkit}=require('playwright');
 const L=process.argv.slice(2).map(Number);if(!L.length)L.push(320,390,744,834,1024,1180,1366);
 const MIN={lenz:1,becker:1,minett:2,vinyl:2,forno:3,thill:3};
 (async()=>{
-  const wk=process.env.MOTEUR==='webkit',b=await(wk?webkit:chromium).launch(wk?{}:{executablePath:'/opt/pw-browsers/chromium-1243/chrome-linux64/chrome'});
+  const wk=process.env.MOTEUR==='webkit',b=await(wk?webkit:chromium).launch(wk?{}:{executablePath:'/opt/pw-browsers/chromium'});
   let total=0;
   await Promise.all(L.map(async w=>{
     const c=await b.newContext({viewport:{width:w,height:w<700?844:w<900?1100:820},reducedMotion:'reduce',hasTouch:true}),p=await c.newPage();
     p.on('pageerror',e=>console.log('ERR',e.message));
-    await p.goto('file:///home/user/sm/out.html?3d=non');await p.waitForTimeout(300);
+    await p.goto('file://'+require('path').resolve(__dirname,'../../index.html')+'?3d=non');await p.waitForTimeout(300);
     const r=await p.evaluate(async MIN=>{
       const out=[],att=ms=>new Promise(r=>setTimeout(r,ms)),calque=document.querySelector('[data-calque]');
       for(const id of Object.keys(MIN))for(let n=MIN[id];n<=3;n++){
