@@ -768,6 +768,14 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
   ok('[1] Zéro erreur ou avertissement dans la console', erreursGlobales.length === 0, erreursGlobales.join(' || ').slice(0, 800));
   ok('[1] Zéro requête réseau externe', externes.length === 0, externes.slice(0, 5).join(' '));
 
+  /* le bas d'une boutique est son pied de page : rien à faire défiler en dessous */
+  await bloc('fonds', async () => {
+    const p = await page({ w: 390, h: 844, touch: true });
+    const r = await p.evaluate(async () => { const o = [], t = ms => new Promise(k => setTimeout(k, ms)); for (const s of ['lenz', 'becker', 'minett', 'vinyl', 'forno', 'thill']) for (const n of [1, 2, 3]) { SM.poserNiveau(s, n); SM.ouvrir(s); await t(260); const c = document.querySelector('.calque-cadre'), v = c.scrollHeight - Math.max(c.clientHeight, Math.round(c.querySelector('.mq').getBoundingClientRect().height)); if (Math.abs(v) > 3) o.push(s + ' ' + n + ' : ' + v + ' px'); SM.fermer(); await t(60); } return o; });
+    ok('Aucun vide à faire défiler sous le pied de page des boutiques', r.length === 0, r.join(' | '));
+    await fin(p, 'fonds');
+  });
+
   // typographie
   await bloc('typographie', async () => {
     const html = fs.readFileSync(FILE, 'utf8');

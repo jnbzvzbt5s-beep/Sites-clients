@@ -63,3 +63,26 @@ Dans Safari, animer un élément à l'intérieur d'un grand `<svg>` fait repeind
 ## Archive
 
 `archive-3d/` garde l'ancien moteur 3D et ses scènes, remplacés par les dessins de `art/`. Rien dans la page ne s'en sert.
+
+## Les vidéos de présentation (dossier `video/`)
+
+Une vidéo verticale (1080 × 1920, 60 images par seconde) par boutique. Rien n'est simulé : la vraie page est ouverte dans un téléphone dessiné, un doigt appuie sur les vrais boutons, et la commande arrive vraiment sur l'écran du commerçant.
+
+- `camera.js` : un Chrome sans fenêtre dont l'horloge avance d'un soixantième de seconde par image. Le film est donc fluide quelle que soit la vitesse de la machine.
+- `scene.html`, `realisateur.js` : le téléphone, le doigt, la caméra, les légendes, la formule et son prix, la carte de fin. Chaque appui tombe sur un temps de la musique, chaque changement de formule sur le début d'une mesure.
+- `scenarios.js` : ce qui se passe dans chaque boutique. C'est le fichier à modifier pour changer un film.
+- `musiques.py` : cinq musiques originales, un instrument de plus à chaque formule, jouées par FluidSynth avec la banque FluidR3 (licence MIT). Pour le disquaire, c'est la platine du site : la position du diamant est notée à chaque image, puis le disque est relu à la même vitesse, scratch compris.
+- `bruits.py` : les bruitages, calculés de zéro (aucun enregistrement, aucun droit à payer).
+- `mixe.py` : pose tout sur le journal du tournage, baisse la musique sous les gestes, règle le niveau à -14 LUFS.
+
+Refaire un film après une modification du site :
+
+```
+apt-get install -y fluidsynth fluid-soundfont-gm && pip install numpy scipy pillow
+node video/fonds.js && python3 video/decor.py          # les décors (une fois)
+node video/sonvinyl.js && python3 video/bandes.py      # les morceaux du disquaire (une fois)
+node video/tourne.js lenz reperage 45 && python3 video/planche.py lenz 45   # répétition : une planche d'images
+bash video/film.sh lenz                                # tournage, son, montage : video/films/lenz.mp4
+```
+
+Le tournage prend trois à quatre minutes par film. Les fichiers MP4 ne sont pas dans le dépôt, ils sont lourds et se refont.

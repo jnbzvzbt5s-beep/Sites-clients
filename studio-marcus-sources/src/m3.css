@@ -12,10 +12,10 @@
 .m-onglets button[aria-selected="true"]{background:var(--ambre);color:var(--acier)}
 .m-appel{padding:10px 20px;border-radius:999px;background:var(--rouille);color:var(--mousse);font-weight:700;font-size:15px}
 .m-scene{position:relative;min-height:680px;overflow:hidden}
-.m-volet{position:absolute;inset:0;z-index:6;pointer-events:none;transform:translateY(calc(100% + 40px));background:linear-gradient(180deg,var(--mousse) 0 26px,var(--biere) 26px)}
+.m-volet{position:absolute;inset:0;z-index:6;pointer-events:none;visibility:hidden;transform:translateY(-110%);background:linear-gradient(180deg,var(--mousse) 0 26px,var(--biere) 26px)}
 .m-volet::before{content:"";position:absolute;left:0;right:0;top:-18px;height:36px;background:radial-gradient(circle at 20px 18px,var(--mousse) 17px,transparent 18px) 0 0/40px 36px repeat-x}
 .m-volet.balaye{animation:m-volet .62s cubic-bezier(.6,0,.3,1) both}
-@keyframes m-volet{0%{transform:translateY(calc(100% + 40px))}48%,55%{transform:translateY(0)}100%{transform:translateY(-110%)}}
+@keyframes m-volet{0%,99%{visibility:visible}0%{transform:translateY(calc(100% + 40px))}48%,55%{transform:translateY(0)}100%{transform:translateY(-110%)}}
 .m-page{padding:40px 48px 50px}
 html.js .mq-minett .m-c{opacity:0}
 html.js .mq-minett .m-page.vu .m-c{animation:mq-pose .6s cubic-bezier(.2,.7,.2,1) calc(var(--i,0) * 90ms + 80ms) both}

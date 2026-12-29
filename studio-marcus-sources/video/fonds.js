@@ -1,0 +1,9 @@
+/* Les décors : le dessin de chaque boutique, seul, sans texte ; et la rue du site. decor.py en fait les fonds de la vidéo. */
+const {chromium}=require('playwright'),I=__dirname+'/cap/',U='file://'+require('path').resolve(__dirname,'../../index.html')+'';require('fs').mkdirSync(I,{recursive:true});
+(async()=>{const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium'});
+const page=async(w,h,dsf,q)=>{const p=await (await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:dsf,hasTouch:w<900})).newPage();await p.goto(U+(q||''));await p.waitForFunction(()=>document.documentElement.classList.contains('pret'));return p};
+const boutique=async(s,n,k,w=540,h=960)=>{const p=await page(w,h,2);await p.evaluate(([s,n])=>{SM.poserNiveau(s,n);SM.ouvrir(s)},[s,n]);
+  await p.addStyleTag({content:'.calque-barre,.coin,.b-ciel::after{display:none!important}[data-calque-cadre] *{visibility:hidden!important}'+k.split(',').map(x=>'[data-calque] '+x+',[data-calque] '+x+' *').join(',')+'{visibility:visible!important}'});await p.waitForTimeout(3000);
+  if(s==='vinyl')await p.locator('[data-calque] '+k).first().screenshot({path:I+'art-vinyl.png'});else await p.screenshot({path:I+'art-'+(s==='minett'?'usine':s)+'.png'})};
+const rue=async()=>{const p=await page(540,960,2,'?heure=20:38');await p.waitForTimeout(2500);await p.addStyleTag({content:'.hero .cadre,.entete,.grain,.fil,.hero>*:not(.rue-decor){visibility:hidden!important}.rue-decor::after{display:none!important}'});await p.waitForTimeout(400);await p.screenshot({path:I+'rue.png'})};
+await Promise.all([rue(),boutique('becker',1,'.va'),boutique('forno',1,'.p-foyer'),boutique('lenz',1,'.l-nappe,.l-lustre')]);await Promise.all([boutique('vinyl',2,'[data-v-platine]'),boutique('minett',2,'.m-usine',1280,800)]);await b.close()})()

@@ -1,0 +1,48 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Plateau</title><link rel="stylesheet" href="/polices.css"><style>
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:#120D0A;font-family:'Instrument Sans',sans-serif;color:var(--encre,#FBF3E4);-webkit-font-smoothing:antialiased}
+.plateau{position:absolute;inset:0;overflow:hidden}
+.decor{position:absolute;left:-27px;top:-48px;width:594px;height:1056px;object-fit:cover}
+.lueur{position:absolute;left:50%;top:52%;width:900px;height:900px;margin:-450px;border-radius:50%;background:radial-gradient(closest-side,var(--halo),transparent);opacity:.55}
+.tel{position:absolute;left:0;top:0;transform-origin:0 0}
+.coque{position:absolute;left:-9px;top:-9px;width:377px;height:736px;border-radius:47px;background:linear-gradient(140deg,#5B524A,#1B1613 22%,#0F0C0A 70%,#4A423B);box-shadow:0 34px 70px rgba(0,0,0,.5),0 6px 18px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(255,240,215,.22)}
+.ecran{position:absolute;left:0;top:0;width:359px;height:718px;border-radius:39px;overflow:hidden;background:var(--barre,#000)}
+.interne{position:absolute;left:0;top:0;width:390px;height:780px;transform-origin:0 0;transform:scale(.920513)}
+.etat{position:absolute;left:0;right:0;top:0;height:44px;background:var(--barre);color:var(--barre-encre);font-weight:600;font-size:15px}
+.etat b{position:absolute;left:34px;top:13px;font-weight:600}
+.etat i{position:absolute;left:50%;top:11px;width:92px;height:25px;margin-left:-46px;border-radius:14px;background:#050404}
+.etat svg{position:absolute;right:28px;top:16px;width:46px;height:14px}
+iframe{position:absolute;left:0;top:44px;width:390px;height:736px;border:0;background:var(--barre)}
+.eclat{position:absolute;left:-60%;top:-10%;width:60%;height:120%;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,240,205,.0) 10%,rgba(255,238,200,.85) 50%,rgba(255,240,205,0) 90%,transparent);opacity:0}
+.doigt{position:absolute;left:0;top:0;width:46px;height:46px;margin:-23px;border-radius:50%;background:radial-gradient(circle at 38% 32%,rgba(255,255,255,.96),rgba(255,247,232,.72) 60%,rgba(255,240,215,.6));box-shadow:0 0 0 1.5px rgba(40,24,14,.4),0 5px 16px rgba(20,10,4,.45);opacity:0}
+.onde{position:absolute;left:0;top:0;width:46px;height:46px;margin:-23px;border-radius:50%;border:3px solid var(--accent);opacity:0}
+.voile-b{position:absolute;left:0;right:0;bottom:0;height:170px;background:linear-gradient(transparent,var(--fond) 48%);opacity:0}
+.leg{position:absolute;left:22px;right:22px;top:0;height:132px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;gap:3px}
+.leg div{overflow:hidden;padding:.14em .1em .16em;margin:-.1em 0}
+.leg h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:44px;line-height:1.02;letter-spacing:-.012em;white-space:nowrap}
+.leg p{font-size:20px;line-height:1.25;font-weight:500;opacity:.94;white-space:nowrap}
+.leg h1,.leg p{transform:translateY(130%)}
+.leg h1.enseigne{font:var(--police);letter-spacing:var(--espace,0);font-stretch:var(--chasse,100%);color:var(--nom)}
+.formule{position:absolute;left:50%;top:873px;transform:translateX(-50%);display:flex;align-items:center;gap:13px;height:46px;padding:0 20px 0 17px;border-radius:23px;background:rgba(18,12,9,.86);color:#FBF3E4;box-shadow:0 0 0 1px rgba(255,235,205,.2),0 8px 22px rgba(0,0,0,.3);font-weight:600;font-size:20px;white-space:nowrap}
+.amp{display:flex;gap:7px}.amp i{width:12px;height:12px;border-radius:50%;background:rgba(255,240,215,.2);box-shadow:inset 0 0 0 1.5px rgba(255,240,215,.4)}
+.formule em{font-style:normal;font-size:22px;font-weight:700;color:var(--accent-clair);font-variant-numeric:tabular-nums}
+.mention{position:absolute;left:0;right:0;top:928px;text-align:center;font-size:14.5px;font-weight:500;opacity:.86}
+.fin{position:absolute;inset:0;overflow:hidden;visibility:hidden;color:#FBF3E4}
+.fin img.rue{position:absolute;left:0;top:0;width:540px;height:960px;transform-origin:72% 47%}
+.fin::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(20,9,12,.0) 48%,rgba(20,9,12,.86) 70%,rgba(20,9,12,.97))}
+.fin section{position:absolute;left:28px;right:28px;bottom:58px;z-index:2;text-align:center}
+.fin h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:62px;line-height:1.04;letter-spacing:-.015em}
+.fin ul{list-style:none;padding:0;margin:14px 0 20px;display:flex;justify-content:center;gap:10px}
+.fin li{flex:1;padding:10px 4px 11px;border-radius:15px;background:rgba(255,238,210,.1);box-shadow:inset 0 0 0 1px rgba(255,236,205,.2);font-size:16.5px;font-weight:500}
+.fin li b{display:block;font-size:25px;font-weight:700;color:#F3C274}
+.fin .mel{font-size:24px;font-weight:600}
+.fin .logo{height:74px;margin-bottom:12px}
+.noir{position:absolute;inset:0;background:#0C0806;opacity:0}
+</style></head><body><div class="plateau">
+<img class="decor" alt=""><div class="lueur"></div>
+<div class="tel"><div class="coque"></div><div class="ecran"><div class="interne"><div class="etat"><b>20:38</b><i></i><svg viewBox="0 0 46 14" fill="currentColor"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="8" rx="1"/><rect x="10" y="2" width="3" height="11" rx="1"/><rect x="20" y="1.7" width="22" height="11.6" rx="3.4" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="22" y="3.7" width="16" height="7.6" rx="1.8"/><path d="M43.6 5.6v3.8c1-.3 1.5-1 1.5-1.9s-.5-1.6-1.5-1.9z"/></svg></div><iframe></iframe></div><div class="eclat"></div></div><div class="onde"></div><div class="doigt"></div></div>
+<div class="voile-b"></div>
+<div class="leg"><div><h1></h1></div><div><p></p></div></div>
+<div class="formule"><span class="amp"><i></i><i></i><i></i></span><span data-nom></span><em data-prix></em></div><p class="mention">Commerce imaginaire, démonstration</p></div>
+<div class="fin"><img class="rue" src="/decor/rue.png" alt=""><section><img class="logo" src="/logo/complet-q.png" alt=""><h2>Et votre vitrine&nbsp;?</h2><ul><li>Vitrine<b>299&nbsp;€</b></li><li>Vitrine Pro<b>499&nbsp;€</b></li><li>Sur-mesure<b>649&nbsp;€</b></li></ul><p class="mel">studio.marcus.web@gmail.com</p></section></div><div class="noir"></div>
+<script src="/scenarios.js"></script><script src="/realisateur.js"></script></body></html>

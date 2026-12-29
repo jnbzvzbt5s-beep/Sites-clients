@@ -60,6 +60,7 @@ SM.mq.thill={
       k=Math.min(280/q[2],312/q[3]);
       s='perspective(1350px) rotateX('+(-v.y*5).toFixed(2)+'deg) rotateY('+(v.x*8).toFixed(2)+'deg) translate('+((200-q[0]-q[2]/2)*k/4.2).toFixed(2)+'%,'+((214-q[1]-q[3]/2)*k/4.68).toFixed(2)+'%) scale('+(k/1.5).toFixed(4)+')';
       if(s!==vu){vu=s;b.style.transform=s}
+      i=k>1.12;if(i!==c.pres){c.pres=i;z.classList.toggle('pres',i)}
     },2);
     function vers(e){var r=z.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*2-1,y=(e.clientY-r.top)/r.height*2-1,a=Math.atan2(y+.25,x);c.libre=performance.now()+1600;while(a-c.a>Math.PI)a-=6.28319;while(a-c.a<-Math.PI)a+=6.28319;c.a=a;c.x=x;c.y=y;self.sc.demander()}
     z.addEventListener('pointermove',function(e){if(SM.niv('thill')>1&&e.pointerType==='mouse')vers(e)},{passive:true});

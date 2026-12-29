@@ -10,7 +10,7 @@
 .p-onglets button::after{content:"";position:absolute;left:14px;right:14px;bottom:3px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--or),var(--braise));transform:scaleX(0);transform-origin:0 50%;transition:transform .35s cubic-bezier(.3,.8,.3,1)}
 .mq .p-onglets button[aria-selected="true"]{color:var(--mozza)}.p-onglets button[aria-selected="true"]::after{transform:none}
 .mq .p-onglets .p-o-fort{color:var(--or)}
-.p-volet{position:absolute;inset:0 0 auto 0;height:1300px;max-height:100%;visibility:hidden;z-index:12;pointer-events:none;transform:translateY(125%);background:linear-gradient(0deg,#1C1917,#7A2314 30%,#D8432F 58%,#FF8A3D 80%,#FFD27A);border-radius:50% 50% 0 0/150px 120px 0 0}
+.p-volet{position:absolute;inset:0 0 auto 0;height:1300px;max-height:100%;visibility:hidden;z-index:12;pointer-events:none;transform:translateY(-125%);background:linear-gradient(0deg,#1C1917,#7A2314 30%,#D8432F 58%,#FF8A3D 80%,#FFD27A);border-radius:50% 50% 0 0/150px 120px 0 0}
 .p-volet.balaye{animation:p-volet .82s cubic-bezier(.6,0,.3,1)}
 @keyframes p-volet{0%,100%{visibility:visible}0%{transform:translateY(125%)}42%,52%{transform:none;border-radius:0}100%{transform:translateY(-125%);border-radius:0 0 50% 50%/0 0 150px 120px}}
 .p-chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:12px 48px 30px}
