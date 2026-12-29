@@ -4,7 +4,7 @@ import base64, os, re, sys, json
 
 R = os.path.dirname(os.path.abspath(__file__))
 S = os.path.join(R, 'src')
-OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(R, '..', 'index.html')
+OUT = os.path.join(R, '..', 'index.html')
 NB = ' '
 
 def lire(n, defaut=''):

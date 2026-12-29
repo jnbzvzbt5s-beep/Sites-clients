@@ -1,0 +1,2 @@
+function garnir(l){var a=new Float32Array(64*4),n=0,s=7;function r(){s=(s*16807)%2147483647;return s/2147483647}
+ l.forEach(function(t){var k={1:9,2:8,3:6,4:9,5:8,6:9,7:7,8:8,9:1,10:5}[t],pts=[];for(var i=0,e=0;i<k&&e<900;e++){var A=r()*6.283,q=Math.sqrt(r())*.66;var x=Math.cos(A)*q,y=Math.sin(A)*q;if(t==9){x=0;y=0}if(pts.some(function(p){return Math.hypot(p[0]-x,p[1]-y)<.27}))continue;pts.push([x,y]);a.set([x,y,r()*6.28,t],n*4);n++;i++}});a.mat=true;return a}

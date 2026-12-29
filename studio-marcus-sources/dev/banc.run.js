@@ -1,0 +1,4 @@
+const pw=require('playwright');(async()=>{const b=await pw['chromium'].launch('chromium'==='chromium'?{executablePath:'/opt/pw-browsers/chromium-1243/chrome-linux64/chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}:{});
+const p=await b.newPage({viewport:{width:1280,height:700}});p.on('console',m=>console.log(m.type(),m.text()));p.on('pageerror',e=>console.log('ERR',e.message));
+const t0=Date.now();await p.goto('file:///home/user/sm/dev/banc.html');await p.waitForFunction(()=>s.mort||s.images>0,null,{timeout:120000});await p.waitForTimeout(400);
+await p.screenshot({path:'shots/v3.png',timeout:120000});console.log(await p.evaluate(()=>s.mort?'MORT':'ok '+s.images),Date.now()-t0+'ms');await b.close()})()
