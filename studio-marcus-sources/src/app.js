@@ -230,6 +230,7 @@ SM.module('calque',function(){
     if(on){y=window.scrollY||pageYOffset;H.classList.add('calque-ouvert');D.body.style.position='fixed';D.body.style.top=-y+'px';D.body.style.left='0';D.body.style.right='0'}
     else{H.classList.remove('calque-ouvert');D.body.style.position='';D.body.style.top='';D.body.style.left='';D.body.style.right='';H.style.scrollBehavior='auto';window.scrollTo(0,y);H.style.scrollBehavior=''}
   }
+  function rien(){}
   function ouvrir(id,depuis){
     if(!mqDe(id))return;
     if(SM.calqueMq){monter(id);return}
@@ -245,7 +246,7 @@ SM.module('calque',function(){
     }
     if(D.startViewTransition&&!SM.reduit()&&vc){
       vc.style.viewTransitionName='boutique';
-      try{var t=D.startViewTransition(faire);t.finished.then(nettoie,nettoie)}catch(e){vc.style.viewTransitionName='';faire();nettoie()}
+      try{var t=D.startViewTransition(faire);t.finished.then(nettoie,nettoie);t.ready.catch(rien);t.updateCallbackDone.catch(rien)}catch(e){vc.style.viewTransitionName='';faire();nettoie()}
     }else{
       faire();nettoie();
       if(!SM.reduit()){c.classList.remove('entre');void c.offsetWidth;c.classList.add('entre')}

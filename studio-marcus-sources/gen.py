@@ -190,14 +190,13 @@ G['FORNO_BRIQUES'] = _forno_briques
 
 # ===== M6 Thill =====
 def _thill_pieces():
-    P = [('Pendentif Goutte', 'Or rose, morganite taille poire', '690 €',
-          '<path d="M60 20q40 40 40 80" stroke="#E3A68C" stroke-width="2" fill="none"/><path d="M140 20q-40 40-40 80" stroke="#E3A68C" stroke-width="2" fill="none"/><path d="M100 100q-22 30 0 56 22-26 0-56z" fill="#F2B5A8" stroke="#B5735A" stroke-width="3"/><path d="M94 118l6 18" stroke="#fff" stroke-width="2.5" opacity=".8"/>'),
-         ('Alliance Moselle', 'Or jaune martelé, gravure offerte', '540 €',
-          '<ellipse cx="100" cy="96" rx="56" ry="34" fill="none" stroke="#D9B25F" stroke-width="16"/><ellipse cx="100" cy="96" rx="56" ry="34" fill="none" stroke="#FBEDB5" stroke-width="3" stroke-dasharray="6 10" opacity=".8"/>'),
-         ('Boucles Vianden', 'Or blanc, deux diamants de 0,1 ct', '980 €',
-          '<g fill="none" stroke="#A9A49A" stroke-width="4"><path d="M70 40v30"/><path d="M130 40v30"/></g><g fill="#F4F1EA" stroke="#BDB6AA" stroke-width="2"><circle cx="70" cy="84" r="14"/><circle cx="130" cy="84" r="14"/></g><g fill="#fff"><circle cx="65" cy="80" r="3"/><circle cx="125" cy="80" r="3"/></g>')]
+    P = [('Alliance Moselle', 'Or jaune, gravée à l’intérieur', 930, 'jaune', 'aucune', 'rond', '0.5', 0, 'Pour toujours', '#D9B25F', None),
+         ('Solitaire Vianden', 'Or blanc, émeraude de 0,8 ct, anneau pavé', 2990, 'blanc', 'emeraude', 'emeraude', '0.8', 1, '', '#C9C4BA', '#1E8A5A'),
+         ('Aurore', 'Or rose, morganite de 1 ct', 1570, 'rose', 'morganite', 'rond', '1', 0, '', '#E3A68C', '#F2B5A8')]
     o = []
-    for i, (n, d, p, svg) in enumerate(P):
-        o.append(f'<li class="j-piece" style="--i:{i}"><svg viewBox="0 0 200 180" aria-hidden="true"><circle cx="100" cy="96" r="78" fill="#EFE6D8"/>{svg}</svg><b>{n}</b><span>{d}</span><em>{p}</em></li>')
+    for i, (n, d, p, me, pi, co, ct, pv, gr, cm, cp) in enumerate(P):
+        g = f'<path d="M78 58l22-18 22 18-22 26z" fill="{cp}"/><path d="M78 58h44l-22 26z" fill="#fff" opacity=".25"/>' if cp else ''
+        px = f'{p:,}'.replace(',', '\u202f')
+        o.append(f'<li class="j-piece" style="--i:{i}" data-modele="{me},{pi},{co},{ct},{pv}" data-grav="{gr}"><span class="j-photo"><canvas width="8" height="8" aria-hidden="true"></canvas><svg viewBox="0 0 200 180" aria-hidden="true"><circle cx="100" cy="96" r="78" fill="#EFE6D8"/><circle cx="100" cy="118" r="38" fill="none" stroke="{cm}" stroke-width="12"/>{g}</svg></span><b>{n}</b><span>{d}</span><em>{px} €</em><button type="button" class="j-partir" data-partir>Partir de celle-ci</button></li>')
     return '\n'.join(o)
 G['THILL_PIECES'] = _thill_pieces

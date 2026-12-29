@@ -1,4 +1,5 @@
-uniform vec4 uG[64]; uniform float uTai; uniform vec3 uSau; uniform float uCuit; uniform float uFour; uniform float uCoupe; uniform vec3 uFond; uniform float uVap; uniform vec2 uP;
+uniform vec4 uG[64]; uniform float uTai; uniform vec3 uSau; uniform float uCuit; uniform float uFour; uniform float uCoupe; uniform vec3 uFond; uniform float uVap; uniform vec4 uPa[2];
+float pr(float i){i=mod(i+8.,8.);vec4 v=i<3.5?uPa[0]:uPa[1];i=mod(i,4.);return i<.5?v.x:i<1.5?v.y:i<2.5?v.z:v.w;}
 mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
 float R;
 float bord(float an){return R*(1.+.018*sin(an*3.+1.)+.012*sin(an*7.)+.016*(vn(vec2(cos(an),sin(an))*3.+5.)-.5));}
@@ -46,7 +47,7 @@ vec3 planche(vec2 p){ /* ardoise farinée */
 vec4 image(vec2 f){
   R=uTai;vec2 p0=(f*2.-uR)/min(uR.x,uR.y)*1.16;vec2 p=p0;
   float se=1.;
-  if(uCoupe>.001){float w=6.28318/8.;float an=atan(p.y,p.x)+w*.5;for(int k=0;k<2;k++){float i=floor(an/w);float m=(i+.0)*w;vec2 d=vec2(cos(m),sin(m))*.075*uCoupe;vec2 q=p0-d;an=atan(q.y,q.x)+w*.5;p=q;float j=an-i*w;se=step(0.,j)*step(j,w);float mi=min(j,w-j)*length(q);se*=smoothstep(.0,.006,mi);}}
+  if(uCoupe>.001){float w=6.28318/8.;float i=floor((atan(p.y,p.x)+w*.5)/w),pa=pr(i);vec2 r=vec2(cos(i*w),sin(i*w));p-=r*(.055*uCoupe+.6*pa);float j=w*.5-abs(atan(dot(p,vec2(-r.y,r.x)),dot(p,r)));se=smoothstep(.0,.006,j*length(p))*(1.-pa*pa);}
   float l=length(p),B=bord(atan(p.y,p.x));
   vec3 L=normalize(vec3(-.55,.62,.72));
   /* sol et ombre portée */

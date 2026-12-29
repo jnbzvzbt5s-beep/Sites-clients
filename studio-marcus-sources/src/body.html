@@ -9,12 +9,14 @@
 <header class="entete">
   <a class="entete-logo" href="#haut" aria-label="Studio Marcus, retour en haut"><img class="entete-mono" src="{{LOGO_MONO}}" alt="" width="167" height="120"><img class="entete-mot" src="{{LOGO_MOT}}" alt="" width="422" height="70"></a>
   <nav class="entete-liens" aria-label="Navigation principale">
-    <a href="#rue">La rue</a><a href="#tarifs">Tarifs</a><a href="#devis">Devis</a><a href="#contact">Contact</a>
+    <a href="#rue">La rue</a><a href="#tarifs">Tarifs</a><a class="needs-js" href="#devis">Devis</a><a href="#contact">Contact</a>
   </nav>
   <a class="btn btn--plein" href="mailto:studio.marcus.web@gmail.com?subject=Parlons%20de%20mon%20site">Écrire à Marcus</a>
 </header>
 
 <main id="contenu">
+<div class="ouverture">
+<div class="rue-3d" data-rue-3d aria-hidden="true"><canvas></canvas></div>
 <section class="hero" id="haut" data-accent="#F0A344" aria-labelledby="hero-titre">
   <div class="cadre">
     <h1 class="hero-h1" id="hero-titre"><span class="hero-heure" data-heure>Vos clients vous cherchent.</span><span class="hero-suite" data-suite>Qu'est-ce qu'ils trouvent ?</span></h1>
@@ -24,7 +26,7 @@
     </ul>
     <div class="hero-actions">
       <a class="btn btn--plein" href="#rue" data-bouton-principal>Entrer dans la rue</a>
-      <a class="btn btn--trait" href="#vitrine">Mettre mon nom sur une vitrine</a>
+      <a class="btn btn--trait needs-js" href="#vitrine">Mettre mon nom sur une vitrine</a>
     </div>
   </div>
   <div class="rue-silhouette" aria-hidden="true">
@@ -52,6 +54,8 @@
     <p class="texte">Une fiche Google, une page Facebook, un site laissé de côté depuis dix ans : voilà ce que découvre quelqu'un qui entend parler de vous et tape votre nom.</p>
   </div>
 </section>
+</div>
+<div class="passage" data-passage aria-hidden="true"></div>
 
 <section class="bloc rue" id="rue" data-accent="#BE7668" data-rue aria-labelledby="rue-titre">
   <div class="cadre">
@@ -92,7 +96,7 @@
   </div>
 </section>
 
-<section class="bloc bloc--alt" id="vitrine" data-accent="#A07C8C" aria-labelledby="conf-titre">
+<section class="bloc bloc--alt needs-js" id="vitrine" data-accent="#A07C8C" aria-labelledby="conf-titre">
   <div class="cadre">
     <h2 class="titre" id="conf-titre">Mettez votre nom sur la vitrine.</h2>
     <p class="chapeau">Tapez le nom de votre commerce : la vitrine se refait pour vous, en direct.</p>
@@ -112,7 +116,10 @@
         </div>
       </form>
       <div class="conf-rendu needs-js">
-        <div class="conf-neon" data-conf-neon aria-label="Votre commerce" role="img"><span class="neon"></span></div>
+        <div class="conf-enseigne">
+          <div class="conf-neon" data-conf-neon aria-label="Votre commerce" role="img"><canvas aria-hidden="true"></canvas><span class="neon"></span></div>
+          <div class="conf-tubes"><div class="conf-pastilles" role="group" aria-label="Couleur du néon"><button type="button" data-tube="" aria-pressed="true" aria-label="Couleur du métier"><i style="--t:conic-gradient(#FF5A36,#F0A344,#6FD58A,#FF6FA3,#FF5A36)"></i></button><button type="button" data-tube="#FF9A2E" aria-pressed="false" aria-label="Ambre"><i style="--t:#FF9A2E"></i></button><button type="button" data-tube="#FF3B2A" aria-pressed="false" aria-label="Rouge"><i style="--t:#FF3B2A"></i></button><button type="button" data-tube="#FF4F9A" aria-pressed="false" aria-label="Rose"><i style="--t:#FF4F9A"></i></button><button type="button" data-tube="#46E08A" aria-pressed="false" aria-label="Vert"><i style="--t:#46E08A"></i></button><button type="button" data-tube="#FFE2B0" aria-pressed="false" aria-label="Blanc chaud"><i style="--t:#FFE2B0"></i></button></div><button type="button" class="conf-garder" data-garder hidden>Garder l'image de l'enseigne</button></div>
+        </div>
         <div class="conf-cam">
           <div class="vt-cadre" aria-hidden="true"><div class="vt-vitre"><div class="vt-ecran" data-ecran data-cam-ecran>{{CAMELEON}}</div></div></div>
         </div>
@@ -131,7 +138,7 @@
   </div>
 </section>
 
-<section class="bloc" data-accent="#A07C8C" aria-labelledby="aa-titre">
+<section class="bloc needs-js" data-accent="#A07C8C" aria-labelledby="aa-titre">
   <div class="cadre">
     <h2 class="titre" id="aa-titre">Même commerce, autre vitrine.</h2>
     <p class="chapeau needs-js">Glissez pour comparer.</p>
@@ -193,7 +200,7 @@
   </div>
 </section>
 
-<section class="bloc devis-bloc" id="devis" data-accent="#E08A5A" aria-labelledby="devis-titre">
+<section class="bloc devis-bloc needs-js" id="devis" data-accent="#E08A5A" aria-labelledby="devis-titre">
   <div class="cadre">
     <h2 class="titre" id="devis-titre">Votre devis en dix secondes.</h2>
     <p class="chapeau">Touchez ce dont votre commerce a besoin. La formule, le prix et le délai se calculent devant vous.</p>

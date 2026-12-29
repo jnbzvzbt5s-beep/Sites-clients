@@ -23,7 +23,7 @@ SM.mq.vinyl={
     this.toile=SM.toile(512,512);this.rond(0);
     var z=this.z=$('[data-v-platine]',root);
     this.sc=SM.sceneMq(root,z,'platine',{desNiv:2,pixels:4.4e5,pixelsPhoto:1.2e6,min:.42,textures:{uTxt:this.toile},uniformes:function(set,t,dt){self.uniformes(set,t,dt)}});
-    if(D.fonts&&D.fonts.ready)D.fonts.ready.then(function(){self.rond(self.n)});
+    SM.polices(function(){self.rond(self.n)});
     // en Sur-mesure le doigt freine le disque, en Pro il fait tourner la platine
     var angAv=0,tAv=0,arr=0;
     function angle(e){var r=z.getBoundingClientRect(),p=self.centre(r);return Math.atan2((e.clientY-p[1])/Math.sin(self.v.pit),e.clientX-p[0])}

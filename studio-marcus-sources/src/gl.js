@@ -4,12 +4,12 @@ SM.glOk=(function(){var r=null;return function(){if(r!==null)return r;try{var c=
 /* o : {uniformes(set,t,dt), pixels (plafond), dprMax, min (échelle mini), textures:{nom:canvas}, vie:bool} */
 SM.scene=function(cv,nom,o){
   o=o||{};
-  var gl,lx=null,prog,loc={},s={vit:false,pret:false,mort:false,vis:!('IntersectionObserver' in window),libre:false,jusqua:0,ech:1,t:0},tx={},derniere=0,ema=16,compte=0,plafond=1,rAF=0,demande=true,saut=0;
+  var gl,lx=null,prog,loc={},s={vit:false,pret:false,mort:false,vis:!('IntersectionObserver' in window),libre:false,jusqua:0,ech:1,t:0},tx={},derniere=0,ema=16,compte=0,plafond=1,rAF=0,demande=true,saut=0,bouge=false;
   var boite=cv.parentNode;s.boite=boite;
   function rate(){s.mort=true;boite&&boite.classList.add('sans-gl');boite&&boite.classList.remove('avec-gl')}
   s.sain=function(){return s.pret&&!s.mort};
   function vif(){return s.vis&&!D.hidden&&(s.vit||performance.now()<s.jusqua)}
-  if(!SM.glOk()||SM.sansGl){rate();s.demander=s.vivre=s.texture=s.demarrer=s.animer=s.liberer=function(){};return s}
+  if(!SM.glOk()||SM.sansGl){rate();s.demander=s.vivre=s.texture=s.demarrer=s.animer=s.liberer=s.photo=function(){};return s}
   function shader(type,src){var h=gl.createShader(type);gl.shaderSource(h,src);gl.compileShader(h);return h}
   var ext=null,vs,fs;
   function monter(){
@@ -32,7 +32,7 @@ SM.scene=function(cv,nom,o){
     var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
     var a=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
     loc={};s.pret=true;boite&&boite.classList.add('avec-gl');
-    if(o.textures)Object.keys(o.textures).forEach(function(k,i){tx[k]={u:i,t:null};s.texture(k,o.textures[k])});
+    if(o.textures)Object.keys(o.textures).forEach(function(k,i){var src=tx[k]&&tx[k].src||o.textures[k];tx[k]={u:i,t:null};s.texture(k,src)});
     if(o.pret)o.pret(s);
     demande=true;lancer();
   }
@@ -57,7 +57,7 @@ SM.scene=function(cv,nom,o){
   };
   function taille(){
     var r=cv.getBoundingClientRect(),w=r.width,h=r.height;if(w<2||h<2)return false;
-    var d=Math.min(window.devicePixelRatio||1,o.dprMax||1.75)*s.ech,max=(s.vit?(o.pixels||6e5):(o.pixelsPhoto||1.4e6));
+    var v=s.vit||performance.now()<s.jusqua,d=Math.min(window.devicePixelRatio||1,o.dprMax||1.75)*(v?s.ech:Math.sqrt(s.ech)),max=v?(o.pixels||6e5):(o.pixelsPhoto||1.4e6);
     var W=w*d,H=h*d,k=Math.sqrt(Math.min(1,max/(W*H)));W=Math.max(8,Math.round(W*k));H=Math.max(8,Math.round(H*k));
     if(Math.abs(cv.width-W)>1||Math.abs(cv.height-H)>1){cv.width=W;cv.height=H}
     return true;
@@ -80,8 +80,15 @@ SM.scene=function(cv,nom,o){
     if(o.uniformes)o.uniformes(set,s.t,dt/1000,s);
     gl.drawArrays(gl.TRIANGLES,0,3);
     s.images=(s.images||0)+1;if(o.apres)o.apres(s);
-    if(vif()||demande)lancer();
+    if(vif()){bouge=true;lancer()}else if(demande)lancer();else if(bouge){bouge=false;demande=true;lancer()}
   }
+  /* tire une image à part, dans une petite toile 2D : vignettes, récapitulatifs */
+  s.photo=function(cible,W,H,fn){
+    if(!s.pret||s.mort)return false;
+    cv.width=W;cv.height=H;gl.viewport(0,0,W,H);set('uR',[W,H]);set('uT',s.t);if(o.uniformes)o.uniformes(set,s.t,0,s);if(fn)fn(set);
+    gl.drawArrays(gl.TRIANGLES,0,3);cible.width=W;cible.height=H;var ok=true;try{cible.getContext('2d').drawImage(cv,0,0)}catch(e){ok=false}
+    s.demander();return ok;
+  };
   function lancer(){if(!rAF&&!s.mort)rAF=requestAnimationFrame(image)}
   s.demander=function(){demande=true;if(s.pret)lancer()};
   // quelques instants de mouvement, puis l'image se fige
@@ -128,6 +135,12 @@ SM.flou=function(d,w,h,r){
     for(x=0;x<w;x++){s=0;for(y=-r;y<=r;y++)s+=b[Math.min(h-1,Math.max(0,y))*w+x];for(y=0;y<h;y++){a[y*w+x]=s/n;s+=b[Math.min(h-1,y+r+1)*w+x]-b[Math.max(0,y-r)*w+x]}}
   }
   return a;
+};
+/* les polices des étiquettes : on les réclame, sinon la toile dessine avec une police de secours */
+SM.polices=function(fn){
+  if(!D.fonts||!D.fonts.load)return;
+  SM.policesP=SM.policesP||Promise.all(["italic 40px 'Instrument Serif'","400 40px 'Instrument Serif'","600 30px 'Instrument Sans'","600 40px 'Fraunces'"].map(function(f){return D.fonts.load(f,'Aé')}));
+  SM.policesP.then(fn,function(){});
 };
 SM.toile=function(w,h){var c=D.createElement('canvas');c.width=w;c.height=h;return c};
 /* petit bruit partagé, ajouté en tête des shaders qui le demandent */

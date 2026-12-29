@@ -13,7 +13,7 @@ vec3 nor(vec2 p,float e){return normalize(vec3(hb(p-vec2(e,0.))-hb(p+vec2(e,0.))
 vec3 ciel(vec3 d){
   float y=max(d.y,0.);vec3 c=mix(cB,cH,pow(clamp(y*2.1,0.,1.),.62));
   float s=max(dot(d,S),0.);
-  c+=cS*(pow(s,6.)*.32+pow(s,40.)*.45)*(1.-nuit);c=mix(c,vec3(1.,.95,.74)*1.25,smoothstep(.9992,.99965,s)*(1.-nuit));
+  c+=cS*(pow(s,6.)*.32+pow(s,40.)*.45)*(1.-nuit);c+=cS*pow(s,700.)*.7*(1.-nuit);c=mix(c,vec3(3.,2.1,1.2),smoothstep(.9992,.99965,s)*(1.-nuit));
   /* nuages étirés */
   vec2 q=d.xz/(d.y+.14)*.9;float n=fbm(vec2(q.x*.55+uT*.006,q.y*1.5));float m=smoothstep(.46,.86,n)*smoothstep(.0,.16,d.y);
   c=mix(c,mix(cB*1.05+cS*.25*pow(s,3.),cH*1.15,.25),m*.62);
@@ -51,7 +51,7 @@ vec3 coteau(vec3 p,vec3 d,float t){
   c=mix(c,uSol*1.12,chemin*.7);
   float foret=smoothstep(.95,1.35,p.y+.35*vn(q*1.7));c=mix(c,mix(uVert2,vec3(.10,.12,.07),.55)*(.6+.7*vn(q*14.)),foret*.85);
   c=mix(c,uVert*.8,smoothstep(.55,.38,dr));
-  c=mix(c,vec3(.93,.90,.87),uNeige*smoothstep(.55,.85,n.y)*(.55+.45*(1.-rang)));
+  c=mix(c,vec3(.93,.90,.87),uNeige*smoothstep(.45,.75,n.y)*(.72+.28*(1.-rang)));
   float nl=max(0.,dot(n,S));float ph=smoothstep(.0,.35,nl);
   /* relief des rangs éclairés à contre-jour */
   vec3 l=lumiere(p,n);c*=l*(1.-.30*(1.-rang)*fin*ph);
@@ -70,7 +70,7 @@ vec3 scene(vec3 o,vec3 d,int n,float tM,out float tt){
 vec4 image(vec2 f){
   vec2 u=(f*2.-uR)/uR.y;float as=uR.x/uR.y;
   nuit=smoothstep(2.15,3.,uH);
-  float el=f4(.10,.80,.085,-.10),az=f4(-.42,-.1,.26,.45);S=normalize(vec3(sin(az)*cos(el),sin(el),cos(az)*cos(el)));M=normalize(vec3(-.30,.30,.90));if(nuit>.5)S=normalize(vec3(-.55,.55,.62));
+  float el=f4(.10,.80,.085,-.10),az=f4(-.42,-.1,.26,.45)+(as>1.1?.17:-.05);S=normalize(vec3(sin(az)*cos(el),sin(el),cos(az)*cos(el)));M=normalize(vec3(-.30,.30,.90));if(nuit>.5)S=normalize(vec3(-.55,.55,.62));
   cH=q4(vec3(.52,.44,.46),vec3(.80,.79,.62),vec3(.30,.14,.22),vec3(.085,.046,.070));
   cB=q4(vec3(.98,.76,.62),vec3(1.0,.95,.79),vec3(.98,.60,.36),vec3(.30,.155,.165));
   cS=q4(vec3(1.35,.86,.56),vec3(1.32,1.18,.90),vec3(1.75,.86,.36),vec3(.62,.50,.44));

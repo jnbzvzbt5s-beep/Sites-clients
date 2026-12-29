@@ -1,4 +1,4 @@
-uniform vec3 uC; uniform float uFeu; uniform vec3 uFond; uniform vec2 uP; uniform float uOuv;
+uniform vec3 uC; uniform float uFeu; uniform vec3 uFond;
 /* four à bois : voûte de briques, braises, flammes et étincelles */
 float arche(vec2 p,float r,float h){vec2 q=vec2(p.x,p.y-h);return p.y>h?length(q)-r:max(abs(p.x)-r,-p.y);}
 vec3 brique(vec2 p,float L){

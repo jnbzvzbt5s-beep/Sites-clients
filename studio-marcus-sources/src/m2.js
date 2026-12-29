@@ -61,7 +61,7 @@ SM.mq.becker={
       set('uA',[v.yaw,v.pit]);set('uF',v.f);set('uAbs',v.g);set('uVin',v.v);set('uCap',v.c);set('uNiv',v.niv);set('uBul',v.b);
     }});
     SM.glisser(z,{debut:function(){self.bc.libre=1e12},bouge:function(x,y){self.bc.yaw-=x*5;self.bc.pit=Math.max(.0,Math.min(.5,self.bc.pit+y*.8));if(SM.reduit()&&self.bo)self.bo.demander()},fin:function(){self.bc.libre=performance.now()+2400}});
-    if(D.fonts&&D.fonts.ready)D.fonts.ready.then(function(){self.etiquette(self.bc.k)});
+    SM.polices(function(){self.etiquette(self.bc.k)});
     this.pages=SM.pages(root,{defaut:'domaine',volet:'.b-volet',mi:320,surPage:function(p,multi){
       if(multi&&p==='domaine')$$('[data-b-compte]',root).forEach(function(e){SM.compter(e,+e.getAttribute('data-b-compte'),1400)});
       if(p!=='table'&&multi)self.raz(root,true);

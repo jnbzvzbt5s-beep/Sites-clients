@@ -1,4 +1,4 @@
-uniform float uZ; uniform vec2 uP; uniform float uHaut; uniform sampler2D uTxt; uniform vec3 uCo[8]; uniform float uOnde; uniform vec2 uOp; uniform float uLum; uniform float uPluie; uniform float uAllume;
+uniform float uZ; uniform vec2 uP; uniform float uHaut; uniform sampler2D uTxt; uniform vec3 uCo[8]; uniform float uOnde; uniform vec2 uOp; uniform float uLum; uniform float uPluie; uniform float uAllume; uniform float uDec;
 const float W=3.3; const float PAS=5.2; /* une boutique tous les PAS mètres, un côté sur deux */
 vec3 coul(float i){i=mod(i,8.);vec3 c=uCo[0];for(int k=1;k<8;k++)if(abs(float(k)-i)<.5)c=uCo[k];return c;}
 vec3 nuitC(vec3 d){ /* ciel, brume, haut-fourneau au bout de la rue */
@@ -103,7 +103,7 @@ vec3 monde(vec3 o,vec3 d){float t;vec3 c=facade(o,d,t);return enseignes(o,d,t,c)
 float pave(vec2 p,out float j){ /* pavés en arcs */
   vec2 q=vec2(p.x,p.y+.32*sin(p.x*1.9));vec2 g=q*vec2(4.6,4.6);g.x+=.5*mod(floor(g.y),2.);vec2 f=fract(g)-.5;float r=length(max(abs(f)-.27,0.));j=smoothstep(.20,.12,r);return h2(floor(g))*.5+.5*vn(p*9.);}
 vec4 image(vec2 f){
-  vec2 u=(f*2.-uR)/uR.y;float as=uR.x/uR.y;
+  vec2 u=(f*2.-uR)/uR.y;float as=uR.x/uR.y;vec2 u0=u;u.x-=uDec;
   vec3 o=vec3(.30*sin(uZ*.10)+uP.x*.35,1.72+uP.y*.12+.018*sin(uZ*5.),uZ);
   float ya=-.02+uP.x*.10;vec3 d=normalize(vec3(u.x,u.y+uHaut,as<.8?1.65:1.42));d.xz=mat2(cos(ya),sin(ya),-sin(ya),cos(ya))*d.xz;
   vec3 c;float ts=d.y<-1e-4?-o.y/d.y:1e5;float tf;
@@ -127,6 +127,6 @@ vec4 image(vec2 f){
   }else c=monde(o,d);
   /* pluie */
   if(uPluie>.01){for(int i=0;i<3;i++){float k=float(i);vec2 q=u*vec2(9.+7.*k,1.15+.4*k);q.x+=q.y*.32+k*3.;q.y+=uT*(3.2-.5*k);vec2 id=floor(q);vec2 e=fract(q);float h=h2(id);float x=smoothstep(.055,.0,abs(e.x-.2-.6*h2(id+3.)))*smoothstep(.0,.35,e.y)*smoothstep(1.,.75,e.y)*step(.62,h);c+=vec3(1.,.82,.62)*x*uPluie*(.050-.010*k);}}
-  c*=uLum;c*=1.-.28*pow(length(u*vec2(.62/max(as,.8),.72)),2.4);
+  c*=uLum;c*=1.-.28*pow(length(u0*vec2(.62/max(as,.8),.72)),2.4);
   c=mix(c,1.-exp(-(c-.7)*1.3)*.30,step(.7,c));
   return vec4(c,1.);}

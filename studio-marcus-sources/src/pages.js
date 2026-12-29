@@ -24,10 +24,15 @@ SM.pages=function(root,o){
 /* ---------- Dates du Luxembourg et agenda de réservation ---------- */
 /* jours fériés fixes du Luxembourg */
 var FERIES=['1-1','5-1','5-9','6-23','8-15','11-1','12-25','12-26'];
-SM.jours=function(ouverts,nb){
-  var b=new Date(),l=[];
+SM.aujourdhui=function(){
+  var b=new Date();
   try{var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Luxembourg',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(b).forEach(function(x){p[x.type]=x.value});b=new Date(Date.UTC(+p.year,+p.month-1,+p.day,12))}catch(e){b=new Date(Date.UTC(b.getFullYear(),b.getMonth(),b.getDate(),12))}
-  for(var i=1;l.length<nb&&i<40;i++){var d=new Date(b.getTime()+i*864e5);if(ouverts.indexOf(d.getUTCDay())>-1&&FERIES.indexOf((d.getUTCMonth()+1)+'-'+d.getUTCDate())<0)l.push(d)}
+  return b;
+};
+SM.ferie=function(d){return FERIES.indexOf((d.getUTCMonth()+1)+'-'+d.getUTCDate())>-1};
+SM.jours=function(ouverts,nb){
+  var b=SM.aujourdhui(),l=[];
+  for(var i=1;l.length<nb&&i<40;i++){var d=new Date(b.getTime()+i*864e5);if(ouverts.indexOf(d.getUTCDay())>-1&&!SM.ferie(d))l.push(d)}
   return l;
 };
 SM.dateLongue=function(d){return new Intl.DateTimeFormat('fr-FR',{weekday:'long',timeZone:'UTC'}).format(d)+' '+(d.getUTCDate()===1?'1er':d.getUTCDate())+' '+new Intl.DateTimeFormat('fr-FR',{month:'long',timeZone:'UTC'}).format(d)};

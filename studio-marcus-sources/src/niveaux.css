@@ -44,8 +44,9 @@ html.js .mq .pg-vu .pc{animation:mq-pose .6s cubic-bezier(.2,.7,.2,1) calc(var(-
 .travaux-prix{font-family:var(--serif);font-size:clamp(30px,16cqmin,128px);line-height:1;font-variant-numeric:tabular-nums;color:#A8432C}
 .travaux-quoi{font-size:clamp(12px,3.2cqmin,19px);color:#5A5046;min-height:1.5em}
 .travaux .ampoules i{width:clamp(9px,2.6cqmin,18px);height:clamp(9px,2.6cqmin,18px);background:#CFC4B2}
+.travaux .ampoules i.on{background:radial-gradient(circle at 40% 35%,#FFE9BE,#F7B45A 45%,#D9801E);box-shadow:0 0 12px rgba(227,143,42,.8)}
 .travaux .ampoules i.on{animation:tr-ampoule .3s ease-out}
-@keyframes tr-ampoule{0%{transform:scale(.4)}60%{transform:scale(1.5)}100%{transform:none}}
+@keyframes tr-ampoule{0%{transform:scale(.6)}55%{transform:scale(1.35)}100%{transform:none}}
 
 /* choix du niveau */
 .niveaux{display:inline-flex;padding:3px;border-radius:999px;background:rgba(243,236,225,.08);max-width:100%}

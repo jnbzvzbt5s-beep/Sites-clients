@@ -11,8 +11,9 @@
       <h1 class="j-titre">Une bague à votre image, dessinée devant vous.</h1>
     </div>
     <div class="j-grille">
-      <div class="j-scene ch" style="--d:120ms" data-scene-bague data-pas-fleches>
-        <svg class="j-bague" viewBox="0 0 400 400" aria-hidden="true">
+      <div class="j-scene sc3d ch" style="--d:120ms" data-scene-bague data-pas-fleches>
+        <canvas aria-hidden="true"></canvas>
+        <svg class="j-bague repli" viewBox="0 0 400 400" aria-hidden="true">
           <defs>
             <linearGradient id="j-m-jaune" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#FBEDB5"/><stop offset=".45" stop-color="#D9B25F"/><stop offset="1" stop-color="#A8822F"/></linearGradient>
             <linearGradient id="j-m-rose" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#FBE0D2"/><stop offset=".45" stop-color="#E3A68C"/><stop offset="1" stop-color="#B5735A"/></linearGradient>
@@ -39,6 +40,7 @@
           <g class="j-eclats" fill="#fff"><path d="M150 70l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path d="M262 92l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M240 40l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z"/><path d="M128 140l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
         </svg>
         <p class="j-aide">Faites tourner la bague du doigt.</p>
+        <div class="j-lumiere" role="group" aria-label="Lumière"><button type="button" data-lum="jour" aria-pressed="true">En plein jour</button><button type="button" data-lum="soir" aria-pressed="false">À la bougie</button></div>
       </div>
 
       <div class="j-panneau ch" style="--d:220ms">
@@ -56,13 +58,29 @@
           <button type="button" data-pierre-btn="morganite" aria-pressed="false"><i style="--g:radial-gradient(circle at 35% 30%,#FDE3DA,#F2B5A8 55%,#C98577)"></i>Morganite</button>
           <button type="button" data-pierre-btn="aucune" aria-pressed="false"><i style="--g:repeating-linear-gradient(45deg,#E9DFCF 0 4px,#F7F3EC 4px 8px)"></i>Sans pierre</button>
         </div>
+        <div data-si-pierre>
+        <p class="j-lib">Taille de la pierre</p>
+        <div class="j-choix" role="group" aria-label="Taille de la pierre">
+          <button type="button" data-coupe="rond" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l4 5 5 4-5 4-4 5-4-5-5-4 5-4z"/></svg>Brillant</button>
+          <button type="button" data-coupe="emeraude" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8l3 3v14l-3 3H8l-3-3V5z"/><path d="M10 6h4l1 1v10l-1 1h-4l-1-1V7z"/></svg>Émeraude</button>
+          <button type="button" data-coupe="princesse" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 3.500h17v17h-17z"/><path d="M3.500 3.500l17 17M20.500 3.500l-17 17M12 7l5 5-5 5-5-5z"/></svg>Princesse</button>
+        </div>
         <p class="j-lib">Carats</p>
         <div class="j-choix j-choix--serre" role="group" aria-label="Carats" data-carats>
           <button type="button" data-carat-btn="0.3" aria-pressed="false">0,3 ct</button><button type="button" data-carat-btn="0.5" aria-pressed="true">0,5 ct</button><button type="button" data-carat-btn="0.8" aria-pressed="false">0,8 ct</button><button type="button" data-carat-btn="1" aria-pressed="false">1 ct</button>
         </div>
+        </div>
+        <button type="button" class="j-pave" data-pave aria-pressed="false"><i></i><span>Anneau pavé de diamants<small>+420 €</small></span></button>
         <div class="j-ligne">
           <label class="j-champ"><span class="j-lib">Tour de doigt</span><select data-tour><option>48</option><option>50</option><option>52</option><option selected>54</option><option>56</option><option>58</option><option>60</option><option>62</option></select></label>
           <label class="j-champ j-champ--large"><span class="j-lib">Gravure intérieure</span><input type="text" maxlength="18" data-gravure placeholder="Léa et Tom, 2026" autocomplete="off"></label>
+        </div>
+        <button type="button" class="j-savoir" data-mesurer aria-expanded="false">Je ne connais pas ma taille</button>
+        <div class="j-mesure" data-mesure hidden>
+          <p data-mes-txt>Posez une pièce de 1 € sur le cercle et réglez-le pour qu'il la touche tout autour.</p>
+          <div class="j-mes-zone"><i data-mes-rond></i></div>
+          <input type="range" data-mes-curseur min="66" max="190" step="0.5" value="96" aria-label="Taille du cercle">
+          <button type="button" class="j-btn" data-mes-suite>C'est la bonne taille</button>
         </div>
         <div class="j-caisse">
           <p class="j-prix"><span>Votre bague</span><b data-j-prix>2 320 €</b></p>
@@ -83,8 +101,9 @@
       <p class="j-msg" data-j-msg aria-live="polite"></p>
       <button type="button" class="j-btn j-btn--plein" data-confirmer>Confirmer le rendez-vous</button>
     </div>
-    <div class="j-ecrin" aria-hidden="true">
-      <svg viewBox="0 0 300 260">
+    <div class="j-ecrin" data-ecrin>
+      <figure class="j-dessin" data-dessin><canvas width="8" height="8" aria-hidden="true"></canvas><figcaption><b>Votre dessin</b><dl><div><dt>Métal</dt><dd data-d-metal></dd></div><div><dt>Pierre</dt><dd data-d-pierre></dd></div><div><dt>Doigt</dt><dd data-d-tour></dd></div><div><dt>Gravure</dt><dd data-d-grav></dd></div><div><dt>Prix</dt><dd data-d-prix></dd></div></dl></figcaption><span class="j-cachet" aria-hidden="true">Réservé</span></figure>
+      <svg class="j-boite" viewBox="0 0 300 260" aria-hidden="true">
         <ellipse cx="150" cy="238" rx="120" ry="10" fill="#000" opacity=".25"/>
         <rect x="40" y="130" width="220" height="100" rx="14" fill="#6E1F2E"/>
         <rect x="56" y="140" width="188" height="40" rx="10" fill="#4A1420"/>
