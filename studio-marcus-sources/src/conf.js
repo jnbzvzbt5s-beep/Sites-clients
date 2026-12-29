@@ -90,10 +90,10 @@ SM.module('configurateur',function(){
 SM.module('avantApres',function(){
   var aa=$('[data-aa]');if(!aa)return;
   var sc=$('[data-aa-scene]',aa),ap=$('[data-aa-apres]',aa),rg=$('[data-aa-range]',aa),vx=$('.vieux',aa);
-  var k=$('.mq[data-mq="kremer"]');
+  var k=$('.mq[data-mq="lenz"]');
   if(k){
     var c=k.cloneNode(true);
-    c.removeAttribute('data-mq');c.setAttribute('data-mq-clone','kremer');
+    c.removeAttribute('data-mq');c.setAttribute('data-mq-clone','lenz');
     [c].concat($$('[id]',c)).forEach(function(e){e.removeAttribute('id')});
     $$('button,input,select,textarea,a',c).forEach(function(e){e.setAttribute('tabindex','-1')});
     c.setAttribute('inert','');c.classList.add('joue');c.setAttribute('data-actif','false');

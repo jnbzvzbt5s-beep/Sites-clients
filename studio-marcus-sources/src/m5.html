@@ -1,71 +1,78 @@
-<div class="mq mq-comptoir" data-mq="comptoir" data-actif="false" lang="fr">
-  <header class="c-nav">
-    <span class="c-logo"><span data-nom-commerce>Le Comptoir</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6.2L19 8l-5 4.3 1.6 6.7L10 15.4 4.4 19 6 12.3 1 8l6.4-.8z"/></svg></span>
-    <nav class="c-liens"><button type="button" data-aller="salle" data-t="nav_salle">La salle</button><button type="button" data-aller="salle" data-t="nav_reserver">Réserver</button><button type="button" data-aller="soir" data-t="nav_soir">Ce soir</button></nav>
-    <div class="c-langues" role="group" aria-label="Langue" data-ta="langue"><button type="button" aria-pressed="true" data-langue="fr">FR</button><button type="button" aria-pressed="false" data-langue="de">DE</button><button type="button" aria-pressed="false" data-langue="en">EN</button><button type="button" aria-pressed="false" data-langue="pt">PT</button></div>
-    <button type="button" class="c-appel" data-demo="appel" data-t="appeler">Appeler</button>
+<div class="mq mq-forno" data-mq="forno" data-actif="false" lang="fr" data-base="tomate" data-taille="31" data-etat="cru">
+  <header class="p-nav">
+    <span class="p-logo"><svg viewBox="0 0 32 40" aria-hidden="true"><path d="M16 2c6 9 13 14 13 24a13 13 0 0 1-26 0c0-6 3-9 6-13 1 4 3 6 5 6-2-6 0-12 2-17z" fill="#FF8A3D"/><path d="M16 18c3 4 6 7 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3-1-3 0-5 0-7z" fill="#FFD27A"/></svg><span data-nom-commerce>Forno Nero</span></span>
+    <nav class="p-liens"><button type="button" data-aller="carte" data-t="nav_carte">La carte</button><button type="button" data-aller="atelier" data-t="nav_composer">Composer</button></nav>
+    <div class="p-langues" role="group" aria-label="Langue" data-ta="langue"><button type="button" aria-pressed="true" data-langue="fr">FR</button><button type="button" aria-pressed="false" data-langue="de">DE</button><button type="button" aria-pressed="false" data-langue="en">EN</button><button type="button" aria-pressed="false" data-langue="pt">PT</button></div>
+    <button type="button" class="p-appel" data-demo="appel" data-t="appeler">Appeler</button>
   </header>
 
-  <section class="c-hero">
-    <div class="c-bougies" aria-hidden="true">
-      <span class="c-halo c-halo--1"></span><span class="c-halo c-halo--2"></span><span class="c-halo c-halo--3"></span>
-      <svg class="c-bougie c-bougie--1" viewBox="0 0 40 140"><path class="c-flamme" d="M20 4c6 10 8 16 8 22a8 8 0 0 1-16 0c0-6 2-12 8-22z" fill="#F8C66A"/><path d="M20 16c3 5 4 8 4 11a4 4 0 0 1-8 0c0-3 1-6 4-11z" fill="#FFF3D0"/><path d="M20 34v6" stroke="#2A1A12" stroke-width="2"/><rect x="11" y="40" width="18" height="100" rx="2" fill="#F4E8DF"/><rect x="11" y="40" width="6" height="100" fill="#fff" opacity=".35"/></svg>
-      <svg class="c-bougie c-bougie--2" viewBox="0 0 40 140"><path class="c-flamme" d="M20 4c6 10 8 16 8 22a8 8 0 0 1-16 0c0-6 2-12 8-22z" fill="#F8C66A"/><path d="M20 16c3 5 4 8 4 11a4 4 0 0 1-8 0c0-3 1-6 4-11z" fill="#FFF3D0"/><path d="M20 34v6" stroke="#2A1A12" stroke-width="2"/><rect x="11" y="40" width="18" height="100" rx="2" fill="#F4E8DF"/><rect x="11" y="40" width="6" height="100" fill="#fff" opacity=".35"/></svg>
-      <svg class="c-bougie c-bougie--3" viewBox="0 0 40 140"><path class="c-flamme" d="M20 4c6 10 8 16 8 22a8 8 0 0 1-16 0c0-6 2-12 8-22z" fill="#F8C66A"/><path d="M20 16c3 5 4 8 4 11a4 4 0 0 1-8 0c0-3 1-6 4-11z" fill="#FFF3D0"/><path d="M20 34v6" stroke="#2A1A12" stroke-width="2"/><rect x="11" y="40" width="18" height="100" rx="2" fill="#F4E8DF"/><rect x="11" y="40" width="6" height="100" fill="#fff" opacity=".35"/></svg>
+  <section class="p-hero">
+    <div class="p-four" aria-hidden="true">
+      <svg viewBox="0 0 420 380">
+        <path d="M20 380V190a190 170 0 0 1 380 0v190z" fill="#3A2420"/>
+        <g fill="none" stroke="#2A1814" stroke-width="3">{{FORNO_BRIQUES}}</g>
+        <path d="M80 380V220a130 120 0 0 1 260 0v160z" fill="#120B09"/>
+        <g class="p-flammes"><path class="p-fl p-fl--1" d="M140 380c-10-60 30-80 20-140 40 40 60 90 40 140z" fill="#FF6A2A"/><path class="p-fl p-fl--2" d="M190 380c-14-70 40-110 30-170 50 60 70 120 40 170z" fill="#FF8A3D"/><path class="p-fl p-fl--3" d="M240 380c-6-50 24-70 18-120 34 36 46 80 30 120z" fill="#FFB347"/><path class="p-fl p-fl--4" d="M200 380c-4-40 16-56 12-90 24 26 32 60 20 90z" fill="#FFE08A"/></g>
+        <g class="p-braises" fill="#FFB347"><circle cx="170" cy="300" r="3"/><circle cx="230" cy="280" r="2"/><circle cx="260" cy="310" r="2.5"/><circle cx="150" cy="320" r="2"/></g>
+      </svg>
     </div>
-    <p class="c-sur ch" data-t="hero_sur">Bistrot de marché, Esch-sur-Alzette</p>
-    <h1 class="c-titre ch" style="--d:80ms" data-t="hero_titre">Votre table vous attend.</h1>
-    <p class="c-intro ch" style="--d:160ms" data-t="hero_sous">Cuisine de marché, vins du Luxembourg et du Portugal. Rue Zénon Bernard, à deux pas de la place de l'Hôtel de Ville.</p>
-    <div class="ch" style="--d:240ms"><button type="button" class="c-btn" data-aller="salle" data-t="hero_btn">Réserver une table</button></div>
-  </section>
-
-  <section class="c-resa" data-section="salle">
-    <div class="c-salle-bloc">
-      <h2 class="c-h2" data-t="salle_titre">Choisissez votre table.</h2>
-      <p class="c-aide" data-t="salle_aide">Faites pivoter la salle du doigt, puis touchez une table.</p>
-      <div class="c-scene" data-scene-salle data-pas-fleches>
-        <div class="c-plan" data-plan>
-          <span class="c-bar"><span data-t="bar">Bar</span></span>
-          {{TABLES}}
-        </div>
-      </div>
-      <div class="c-outils">
-        <button type="button" class="c-rond" data-tourner="-30" aria-label="Tourner à gauche" data-ta="tourner_g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg></button>
-        <button type="button" class="c-rond" data-tourner="30" aria-label="Tourner à droite" data-ta="tourner_d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg></button>
-        <button type="button" class="c-face" data-face data-t="vue_face">Vue de face</button>
-        <p class="c-etat" data-table-etat aria-live="polite"></p>
-      </div>
-    </div>
-
-    <div class="c-panneau">
-      <h2 class="c-h3" data-t="res_titre">Votre réservation</h2>
-      <p class="c-lib" data-t="jour">Jour</p>
-      <div class="c-jours" data-jours></div>
-      <p class="c-lib" data-t="heure">Heure</p>
-      <div class="c-creneaux" data-creneaux></div>
-      <p class="c-lib" data-t="couverts">Couverts</p>
-      <div class="c-couverts"><button type="button" class="c-rond" data-cv="-1" aria-label="Un couvert de moins" data-ta="moins">−</button><output class="c-cv" data-cv-val aria-live="polite">2</output><button type="button" class="c-rond" data-cv="1" aria-label="Un couvert de plus" data-ta="plus">+</button></div>
-      <p class="c-proposition" data-proposition aria-live="polite"></p>
-      <dl class="c-recap">
-        <div><dt data-t="jour">Jour</dt><dd data-r="jour">Ce soir</dd></div>
-        <div><dt data-t="heure">Heure</dt><dd data-r="heure">À choisir</dd></div>
-        <div><dt data-t="couverts">Couverts</dt><dd data-r="couverts">2 couverts</dd></div>
-        <div><dt data-t="table">Table</dt><dd data-r="table">Attribuée à l'arrivée</dd></div>
-      </dl>
-      <p class="c-manque" data-manque aria-live="assertive"></p>
-      <button type="button" class="c-confirmer" data-confirmer><svg class="c-coche" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 12.5l5 5L20 6.5"/></svg><span data-t="confirmer">Confirmer</span></button>
+    <div class="p-hero-txt">
+      <p class="p-sur ch" data-t="hero_sur">Pizzeria au feu de bois, Dudelange</p>
+      <h1 class="p-titre ch" style="--d:100ms" data-t="hero_titre">Votre pizza, au feu de bois.</h1>
+      <p class="p-intro ch" style="--d:200ms" data-t="hero_intro">Une pâte qui lève quarante-huit heures, un four à 450 °C, quatre-vingt-dix secondes de cuisson. Composez la vôtre, on l'enfourne.</p>
+      <div class="ch" style="--d:280ms"><button type="button" class="p-btn" data-aller="atelier" data-t="hero_btn">Composer ma pizza</button></div>
     </div>
   </section>
 
-  <section class="c-soir" data-section="soir">
-    <h2 class="c-h2" data-t="soir_titre">Ce soir en cuisine</h2>
-    <ul class="c-plats">
-      {{PLATS}}
+  <section class="p-atelier" data-section="atelier">
+    <div class="p-plan">
+      <div class="p-pelle" aria-hidden="true">
+        <span class="p-lueur"></span>
+        <svg class="p-pizza" viewBox="0 0 300 300">
+          <ellipse cx="150" cy="292" rx="120" ry="7" fill="#000" opacity=".3"/>
+          <circle class="p-croute" cx="150" cy="150" r="142"/>
+          <circle class="p-sauce" cx="150" cy="150" r="124"/>
+          <g class="p-gratine" fill="#B8752E"><circle cx="110" cy="100" r="7"/><circle cx="190" cy="120" r="5"/><circle cx="150" cy="200" r="8"/><circle cx="90" cy="170" r="5"/><circle cx="210" cy="190" r="6"/></g>
+          {{FORNO_GARNITURES}}
+          <g class="p-bulles-croute" fill="#8A4A1E"><circle cx="40" cy="120" r="4"/><circle cx="250" cy="70" r="5"/><circle cx="268" cy="190" r="4"/><circle cx="80" cy="262" r="5"/></g>
+        </svg>
+      </div>
+      <p class="p-minuteur" data-minuteur aria-live="polite"></p>
+    </div>
+    <div class="p-reglages">
+      <h2 class="p-h2" data-t="compo_titre">Composez votre pizza.</h2>
+      <p class="p-lib" data-t="taille">Taille</p>
+      <div class="p-seg" role="group" data-ta="taille"><button type="button" data-taille-btn="26" aria-pressed="false">26 cm</button><button type="button" data-taille-btn="31" aria-pressed="true">31 cm</button><button type="button" data-taille-btn="36" aria-pressed="false">36 cm</button></div>
+      <p class="p-lib" data-t="base">Base</p>
+      <div class="p-seg" role="group" data-ta="base"><button type="button" data-base-btn="tomate" aria-pressed="true" data-t="tomate">Tomate San Marzano</button><button type="button" data-base-btn="creme" aria-pressed="false" data-t="creme">Crème fraîche</button></div>
+      <p class="p-lib" data-t="ingredients">Ingrédients</p>
+      <div class="p-chips">{{FORNO_CHIPS}}</div>
+      <div class="p-caisse">
+        <p class="p-total"><span data-t="total">Total</span><b data-total>11 €</b></p>
+        <button type="button" class="p-four-btn" data-enfourner data-t="enfourner">Enfourner</button>
+      </div>
+      <div class="p-commande" data-commande>
+        <div class="p-seg" role="group" data-ta="mode"><button type="button" data-mode-btn="emporter" aria-pressed="true" data-t="emporter">À emporter</button><button type="button" data-mode-btn="livraison" aria-pressed="false" data-t="livraison">Livraison (+3 €)</button></div>
+        <p class="p-lib" data-t="creneau">Créneau</p>
+        <div class="p-creneaux" data-creneaux></div>
+        <p class="p-msg" data-p-msg aria-live="polite"></p>
+        <button type="button" class="p-commander" data-commander><svg class="p-coche" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 12.5l5 5L20 6.5"/></svg><span data-t="commander">Commander</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="p-carte" data-section="carte">
+    <h2 class="p-h2" data-t="carte_titre">Les classiques</h2>
+    <ul class="p-classiques">
+      <li><b data-t="c1">Margherita</b><span data-t="c1_d">Tomate, mozzarella fior di latte, basilic.</span><em>10 €</em></li>
+      <li><b data-t="c2">Diavola</b><span data-t="c2_d">Tomate, mozzarella, salami piquant, piment.</span><em>13 €</em></li>
+      <li><b data-t="c3">Quattro formaggi</b><span data-t="c3_d">Crème, mozzarella, gorgonzola, parmesan, chèvre.</span><em>14 €</em></li>
+      <li><b data-t="c4">La Minett</b><span data-t="c4_d">Tomate, jambon, champignons, oignons rouges.</span><em>14 €</em></li>
     </ul>
   </section>
 
-  <footer class="c-pied">
-    <p><b data-nom-commerce>Le Comptoir</b><span>Rue Zénon Bernard, Esch-sur-Alzette</span></p>
-    <p data-t="horaires">Du mardi au samedi, de 12 h à 14 h et de 19 h à 22 h 30</p>
+  <footer class="p-pied">
+    <p><b data-nom-commerce>Forno Nero</b><span>Avenue Grande-Duchesse Charlotte, Dudelange</span></p>
+    <p data-t="horaires">Du mardi au dimanche, de 11 h 30 à 14 h et de 18 h à 22 h</p>
   </footer>
 </div>

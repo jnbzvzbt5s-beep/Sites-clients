@@ -24,7 +24,7 @@ SM.p={};
   var nom=lire('nom');if(nom)SM.p.nom=nom;
   var m=lire('metier');if(m&&/^(boulangerie|restaurant|cafe|coiffure|fleuriste|garage|cabinet|boutique|artisan)$/.test(m))SM.p.metier=m;
   var v=lire('ville');if(v)SM.p.ville=v;
-  var vt=lire('vitrine');if(vt&&/^(kremer|reuter|schmit|nova|comptoir|fleurs)$/.test(vt))SM.p.vitrine=vt;
+  var vt=lire('vitrine');if(vt&&/^(lenz|becker|minett|vinyl|forno|thill)$/.test(vt))SM.p.vitrine=vt;
   try{var h=q.get('heure');var mm=h&&/^([01]?\d|2[0-3]):([0-5]\d)$/.exec(h);if(mm)SM.p.heure=[+mm[1],+mm[2]]}catch(e){}
 })();
 
@@ -184,9 +184,9 @@ SM.module('demo',function(){
 SM.module('calque',function(){
   var c=$('[data-calque]');if(!c)return;
   var cadre=$('[data-calque-cadre]',c),nomE=$('[data-calque-nom]',c),menE=$('[data-calque-mention]',c);
-  var ordre=['kremer','reuter','schmit','nova','comptoir','fleurs'];
-  var infos={kremer:['Boulangerie Kremer','Vitrine'],reuter:['Reuter & Associés','Vitrine'],schmit:['Garage Schmit','Vitrine Pro'],nova:['Studio Nova','Vitrine Pro'],comptoir:['Le Comptoir','Sur-mesure'],fleurs:['Fleurs & Cie','Sur-mesure']};
-  var courant=null,hote=null,origine=null,mode='ordi',y=0,tel=null,telEcran=null;
+  var ordre=['lenz','becker','minett','vinyl','forno','thill'];
+  var infos={lenz:['Chocolaterie Lenz','Vitrine'],becker:['Cave Becker','Vitrine'],minett:['Brasserie Minett','Vitrine Pro'],vinyl:['Vinyl Galerie','Vitrine Pro'],forno:['Forno Nero','Sur-mesure'],thill:['Maison Thill','Sur-mesure']};
+  var courant=null,hote=null,origine=null,mode='ordi',y=0,tel=null,telEcran=null,enCours=false,fermerApres=false;
   function mqDe(id){return $('.mq[data-mq="'+id+'"]')}
   function vtDe(id){return $('.vt[data-vt="'+id+'"]')}
   function placer(){
@@ -232,10 +232,13 @@ SM.module('calque',function(){
     if(SM.calqueMq){monter(id);return}
     origine=depuis||$('.vt-cadre',vtDe(id));
     var vc=$('.vt-cadre',vtDe(id));
+    enCours=true;fermerApres=false;
     function faire(){
+      enCours=false;
       if(vc)vc.style.viewTransitionName='';
       verrou(true);c.hidden=false;monter(id);cadre.style.viewTransitionName='boutique';
       var s=$('[data-sortir]',c);s&&s.focus({preventScroll:true});
+      if(fermerApres){fermerApres=false;setTimeout(fermer,0)}
     }
     if(D.startViewTransition&&!SM.reduit()&&vc){
       vc.style.viewTransitionName='boutique';
@@ -261,6 +264,7 @@ SM.module('calque',function(){
   $('[data-suiv]',c).addEventListener('click',function(){voisin(1)});
   $$('.bascule button',c).forEach(function(b){b.addEventListener('click',function(){mode=b.getAttribute('data-mode');placer();SM.rejouer(SM.calqueMq)})});
   D.addEventListener('keydown',function(e){
+    if(enCours&&e.key==='Escape'){fermerApres=true;return}
     if(c.hidden)return;
     if(e.key==='Escape'){e.preventDefault();fermer();return}
     var tg=e.target,tag=tg&&tg.tagName;

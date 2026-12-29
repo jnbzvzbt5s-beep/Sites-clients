@@ -1,100 +1,98 @@
-/* ---------- M5 : Le Comptoir ---------- */
+/* ---------- M5 : Forno Nero ---------- */
 (function(){
 var T={
-fr:{nav_salle:'La salle',nav_reserver:'Réserver',nav_soir:'Ce soir',appeler:'Appeler',langue:'Langue',hero_sur:'Bistrot de marché, Esch-sur-Alzette',hero_titre:'Votre table vous attend.',hero_sous:"Cuisine de marché, vins du Luxembourg et du Portugal. Rue Zénon Bernard, à deux pas de la place de l'Hôtel de Ville.",hero_btn:'Réserver une table',salle_titre:'Choisissez votre table.',salle_aide:'Faites pivoter la salle du doigt, puis touchez une table.',bar:'Bar',tourner_g:'Tourner à gauche',tourner_d:'Tourner à droite',vue_face:'Vue de face',res_titre:'Votre réservation',jour:'Jour',heure:'Heure',couverts:'Couverts',table:'Table',moins:'Un couvert de moins',plus:'Un couvert de plus',confirmer:'Confirmer',confirmee:'Réservation confirmée',soir_titre:'Ce soir en cuisine',
- plat1:'Filet de sandre, beurre au riesling',plat1_d:'Sandre de la Moselle, pommes de terre fondantes, riesling de Remich.',plat2:'Bacalhau à Brás, oignons confits',plat2_d:'Morue effilochée, pommes paille, œuf coulant et olives noires.',plat3:'Judd mat Gaardebounen',plat3_d:'Collet de porc fumé, fèves des marais à la crème, pommes de terre sautées.',
- horaires:'Du mardi au samedi, de 12 h à 14 h et de 19 h à 22 h 30',tableN:'Table {n}, {p} places',salon:'Table 11, salon privé, 8 à 10 places',prise:'déjà réservée',trop:'trop petite',complet:'complet',libre:"Attribuée à l'arrivée",choisir:'À choisir',cv1:'1 couvert',cvN:'{n} couverts',grande:'Pour {n} couverts, le salon privé vous est proposé.',grandePrise:'Pour {n} couverts, seul le salon privé convient.',manque:"Il reste à choisir : l'heure.",loc:'fr-FR'},
-de:{nav_salle:'Der Saal',nav_reserver:'Reservieren',nav_soir:'Heute Abend',appeler:'Anrufen',langue:'Sprache',hero_sur:'Marktbistro in Esch-sur-Alzette',hero_titre:'Ihr Tisch wartet auf Sie.',hero_sous:'Marktküche, Weine aus Luxemburg und Portugal. In der Rue Zénon Bernard, nur wenige Schritte vom Rathausplatz.',hero_btn:'Tisch reservieren',salle_titre:'Wählen Sie Ihren Tisch.',salle_aide:'Drehen Sie den Saal mit dem Finger und tippen Sie dann auf einen Tisch.',bar:'Bar',tourner_g:'Nach links drehen',tourner_d:'Nach rechts drehen',vue_face:'Frontansicht',res_titre:'Ihre Reservierung',jour:'Tag',heure:'Uhrzeit',couverts:'Personen',table:'Tisch',moins:'Eine Person weniger',plus:'Eine Person mehr',confirmer:'Bestätigen',confirmee:'Reservierung bestätigt',soir_titre:'Heute Abend in der Küche',
- plat1:'Zanderfilet mit Rieslingbutter',plat1_d:'Zander von der Mosel, zarte Kartoffeln, Riesling aus Remich.',plat2:'Bacalhau à Brás mit geschmorten Zwiebeln',plat2_d:'Gezupfter Stockfisch, Strohkartoffeln, weiches Ei und schwarze Oliven.',plat3:'Judd mat Gaardebounen',plat3_d:'Geräucherter Schweinekamm, dicke Bohnen in Rahmsauce, Bratkartoffeln.',
- horaires:'Dienstag bis Samstag, 12 bis 14 Uhr und 19 bis 22:30 Uhr',tableN:'Tisch {n}, {p} Plätze',salon:'Tisch 11, Separee, 8 bis 10 Plätze',prise:'bereits reserviert',trop:'zu klein',complet:'ausgebucht',libre:'Wird bei Ankunft zugewiesen',choisir:'Bitte wählen',cv1:'1 Person',cvN:'{n} Personen',grande:'Für {n} Personen bieten wir Ihnen das Separee an.',grandePrise:'Für {n} Personen passt nur das Separee.',manque:'Bitte wählen Sie noch eine Uhrzeit.',loc:'de-DE'},
-en:{nav_salle:'The room',nav_reserver:'Book',nav_soir:'Tonight',appeler:'Call',langue:'Language',hero_sur:'Market bistro in Esch-sur-Alzette',hero_titre:'Your table is waiting.',hero_sous:'Market cooking, wines from Luxembourg and Portugal. On Rue Zénon Bernard, a short walk from the town hall square.',hero_btn:'Book a table',salle_titre:'Choose your table.',salle_aide:'Turn the room with your finger, then tap a table.',bar:'Bar',tourner_g:'Rotate left',tourner_d:'Rotate right',vue_face:'Front view',res_titre:'Your booking',jour:'Day',heure:'Time',couverts:'Guests',table:'Table',moins:'One guest fewer',plus:'One more guest',confirmer:'Confirm',confirmee:'Booking confirmed',soir_titre:'Tonight in the kitchen',
- plat1:'Pike-perch fillet, Riesling butter',plat1_d:'Pike-perch from the Moselle, melting potatoes, Riesling from Remich.',plat2:'Bacalhau à Brás, slow-cooked onions',plat2_d:'Shredded salt cod, straw potatoes, soft egg and black olives.',plat3:'Judd mat Gaardebounen',plat3_d:'Smoked pork collar, creamed broad beans, sautéed potatoes.',
- horaires:'Tuesday to Saturday, 12 to 2 pm and 7 to 10.30 pm',tableN:'Table {n}, {p} seats',salon:'Table 11, private room, 8 to 10 seats',prise:'already booked',trop:'too small',complet:'fully booked',libre:'Assigned on arrival',choisir:'To be chosen',cv1:'1 guest',cvN:'{n} guests',grande:'For {n} guests, we suggest the private room.',grandePrise:'For {n} guests, only the private room fits.',manque:'Please choose a time.',loc:'en-GB'},
-pt:{nav_salle:'A sala',nav_reserver:'Reservar',nav_soir:'Esta noite',appeler:'Ligar',langue:'Idioma',hero_sur:'Bistrô de mercado em Esch-sur-Alzette',hero_titre:'A sua mesa está à sua espera.',hero_sous:'Cozinha de mercado, vinhos do Luxemburgo e de Portugal. Na Rue Zénon Bernard, a dois passos da praça da Câmara Municipal.',hero_btn:'Reservar mesa',salle_titre:'Escolha a sua mesa.',salle_aide:'Rode a sala com o dedo e depois toque numa mesa.',bar:'Bar',tourner_g:'Rodar para a esquerda',tourner_d:'Rodar para a direita',vue_face:'Vista de frente',res_titre:'A sua reserva',jour:'Dia',heure:'Hora',couverts:'Pessoas',table:'Mesa',moins:'Menos uma pessoa',plus:'Mais uma pessoa',confirmer:'Confirmar',confirmee:'Reserva confirmada',soir_titre:'Esta noite na cozinha',
- plat1:'Filete de lúcio-perca, manteiga de Riesling',plat1_d:'Lúcio-perca do Mosela, batatas estufadas, Riesling de Remich.',plat2:'Bacalhau à Brás, cebola confitada',plat2_d:'Bacalhau desfiado, batata palha, ovo cremoso e azeitonas pretas.',plat3:'Judd mat Gaardebounen',plat3_d:'Cachaço de porco fumado, favas com natas, batatas salteadas.',
- horaires:'De terça a sábado, das 12h às 14h e das 19h às 22h30',tableN:'Mesa {n}, {p} lugares',salon:'Mesa 11, sala privada, 8 a 10 lugares',prise:'já reservada',trop:'demasiado pequena',complet:'esgotado',libre:'Atribuída à chegada',choisir:'Por escolher',cv1:'1 pessoa',cvN:'{n} pessoas',grande:'Para {n} pessoas, propomos-lhe a sala privada.',grandePrise:'Para {n} pessoas, só a sala privada serve.',manque:'Falta escolher a hora.',loc:'pt-PT'}
+fr:{loc:'fr-FR',nav_carte:'La carte',nav_composer:'Composer',appeler:'Appeler',langue:'Langue',hero_sur:'Pizzeria au feu de bois, Dudelange',hero_titre:'Votre pizza, au feu de bois.',hero_intro:"Une pâte qui lève quarante-huit heures, un four à 450 °C, quatre-vingt-dix secondes de cuisson. Composez la vôtre, on l'enfourne.",hero_btn:'Composer ma pizza',compo_titre:'Composez votre pizza.',taille:'Taille',base:'Base',tomate:'Tomate San Marzano',creme:'Crème fraîche',ingredients:'Ingrédients',
+ i_mozza:'Mozzarella',i_champi:'Champignons',i_jambon:'Jambon cuit',i_olives:'Olives noires',i_poivrons:'Poivrons',i_oignons:'Oignons rouges',i_salami:'Salami piquant',i_roquette:'Roquette',i_burrata:'Burrata',
+ total:'Total',enfourner:'Enfourner',cuisson:'Au four…',prete:'Prête ! Choisissez votre créneau.',emporter:'À emporter',livraison:'Livraison (+3 €)',mode:'Retrait',creneau:'Créneau',commander:'Commander',confirme:'Commande confirmée',manque_four:"Enfournez d'abord votre pizza.",manque_creneau:'Choisissez un créneau.',
+ recap:'Pizza de {taille} cm, {n}, {mode}, à {heure}. Total : {total}.',ing1:'1 ingrédient',ingN:'{n} ingrédients',ing0:'sans ingrédient',m_emporter:'à emporter',m_livraison:'livrée',
+ carte_titre:'Les classiques',c1:'Margherita',c1_d:'Tomate, mozzarella fior di latte, basilic.',c2:'Diavola',c2_d:'Tomate, mozzarella, salami piquant, piment.',c3:'Quattro formaggi',c3_d:'Crème, mozzarella, gorgonzola, parmesan, chèvre.',c4:'La Minett',c4_d:'Tomate, jambon, champignons, oignons rouges.',horaires:'Du mardi au dimanche, de 11 h 30 à 14 h et de 18 h à 22 h'},
+de:{loc:'de-DE',nav_carte:'Speisekarte',nav_composer:'Selbst zusammenstellen',appeler:'Anrufen',langue:'Sprache',hero_sur:'Holzofenpizzeria in Düdelingen',hero_titre:'Ihre Pizza, aus dem Holzofen.',hero_intro:'Ein Teig, der achtundvierzig Stunden reift, ein Ofen mit 450 °C, neunzig Sekunden Backzeit. Stellen Sie Ihre Pizza zusammen, wir schieben sie ein.',hero_btn:'Meine Pizza zusammenstellen',compo_titre:'Stellen Sie Ihre Pizza zusammen.',taille:'Größe',base:'Grundlage',tomate:'Tomate San Marzano',creme:'Sahne',ingredients:'Zutaten',
+ i_mozza:'Mozzarella',i_champi:'Pilze',i_jambon:'Kochschinken',i_olives:'Schwarze Oliven',i_poivrons:'Paprika',i_oignons:'Rote Zwiebeln',i_salami:'Scharfe Salami',i_roquette:'Rucola',i_burrata:'Burrata',
+ total:'Gesamt',enfourner:'In den Ofen',cuisson:'Im Ofen …',prete:'Fertig! Wählen Sie Ihre Uhrzeit.',emporter:'Zum Mitnehmen',livraison:'Lieferung (+3 €)',mode:'Abholung',creneau:'Uhrzeit',commander:'Bestellen',confirme:'Bestellung bestätigt',manque_four:'Schieben Sie Ihre Pizza zuerst in den Ofen.',manque_creneau:'Bitte wählen Sie eine Uhrzeit.',
+ recap:'Pizza mit {taille} cm, {n}, {mode}, um {heure} Uhr. Gesamt: {total}.',ing1:'1 Zutat',ingN:'{n} Zutaten',ing0:'ohne Zutaten',m_emporter:'zum Mitnehmen',m_livraison:'geliefert',
+ carte_titre:'Die Klassiker',c1:'Margherita',c1_d:'Tomate, Mozzarella fior di latte, Basilikum.',c2:'Diavola',c2_d:'Tomate, Mozzarella, scharfe Salami, Chili.',c3:'Quattro formaggi',c3_d:'Sahne, Mozzarella, Gorgonzola, Parmesan, Ziegenkäse.',c4:'La Minett',c4_d:'Tomate, Schinken, Pilze, rote Zwiebeln.',horaires:'Dienstag bis Sonntag, 11:30 bis 14 Uhr und 18 bis 22 Uhr'},
+en:{loc:'en-GB',nav_carte:'Menu',nav_composer:'Build your own',appeler:'Call',langue:'Language',hero_sur:'Wood-fired pizzeria in Dudelange',hero_titre:'Your pizza, wood-fired.',hero_intro:"Dough that proves for forty-eight hours, an oven at 450 °C, ninety seconds of baking. Build yours and we'll fire it.",hero_btn:'Build my pizza',compo_titre:'Build your pizza.',taille:'Size',base:'Base',tomate:'San Marzano tomato',creme:'Fresh cream',ingredients:'Toppings',
+ i_mozza:'Mozzarella',i_champi:'Mushrooms',i_jambon:'Cooked ham',i_olives:'Black olives',i_poivrons:'Peppers',i_oignons:'Red onions',i_salami:'Spicy salami',i_roquette:'Rocket',i_burrata:'Burrata',
+ total:'Total',enfourner:'Into the oven',cuisson:'In the oven…',prete:'Ready! Pick your time slot.',emporter:'Takeaway',livraison:'Delivery (+€3)',mode:'Collection',creneau:'Time slot',commander:'Order',confirme:'Order confirmed',manque_four:'Put your pizza in the oven first.',manque_creneau:'Please pick a time slot.',
+ recap:'{taille} cm pizza, {n}, {mode}, at {heure}. Total: {total}.',ing1:'1 topping',ingN:'{n} toppings',ing0:'no toppings',m_emporter:'takeaway',m_livraison:'delivered',
+ carte_titre:'The classics',c1:'Margherita',c1_d:'Tomato, fior di latte mozzarella, basil.',c2:'Diavola',c2_d:'Tomato, mozzarella, spicy salami, chilli.',c3:'Quattro formaggi',c3_d:"Cream, mozzarella, gorgonzola, parmesan, goat's cheese.",c4:'La Minett',c4_d:'Tomato, ham, mushrooms, red onions.',horaires:'Tuesday to Sunday, 11.30 am to 2 pm and 6 pm to 10 pm'},
+pt:{loc:'pt-PT',nav_carte:'Ementa',nav_composer:'Compor',appeler:'Ligar',langue:'Idioma',hero_sur:'Pizzaria a lenha em Dudelange',hero_titre:'A sua pizza, em forno a lenha.',hero_intro:'Uma massa que leveda quarenta e oito horas, um forno a 450 °C, noventa segundos de cozedura. Componha a sua, nós levamo-la ao forno.',hero_btn:'Compor a minha pizza',compo_titre:'Componha a sua pizza.',taille:'Tamanho',base:'Base',tomate:'Tomate San Marzano',creme:'Natas frescas',ingredients:'Ingredientes',
+ i_mozza:'Mozzarella',i_champi:'Cogumelos',i_jambon:'Fiambre',i_olives:'Azeitonas pretas',i_poivrons:'Pimentos',i_oignons:'Cebola roxa',i_salami:'Salame picante',i_roquette:'Rúcula',i_burrata:'Burrata',
+ total:'Total',enfourner:'Ao forno',cuisson:'No forno…',prete:'Pronta! Escolha o seu horário.',emporter:'Para levar',livraison:'Entrega (+3 €)',mode:'Levantamento',creneau:'Horário',commander:'Encomendar',confirme:'Encomenda confirmada',manque_four:'Leve primeiro a sua pizza ao forno.',manque_creneau:'Escolha um horário.',
+ recap:'Pizza de {taille} cm, {n}, {mode}, às {heure}. Total: {total}.',ing1:'1 ingrediente',ingN:'{n} ingredientes',ing0:'sem ingredientes',m_emporter:'para levar',m_livraison:'entregue',
+ carte_titre:'Os clássicos',c1:'Margherita',c1_d:'Tomate, mozzarella fior di latte, manjericão.',c2:'Diavola',c2_d:'Tomate, mozzarella, salame picante, malagueta.',c3:'Quattro formaggi',c3_d:'Natas, mozzarella, gorgonzola, parmesão, queijo de cabra.',c4:'La Minett',c4_d:'Tomate, fiambre, cogumelos, cebola roxa.',horaires:'De terça a domingo, das 11h30 às 14h e das 18h às 22h'}
 };
-var CRENEAUX=[[12,0],[12,30],[13,0],[13,30],[19,0],[19,30],[20,0],[20,30],[21,0]];
-function jourLux(){
-  try{var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Luxembourg',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});return new Date(Date.UTC(+p.year,+p.month-1,+p.day,12))}
-  catch(e){var d=new Date();return new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),12))}
-}
-function complet(d,i){var k=d.getUTCFullYear()*400+d.getUTCMonth()*32+d.getUTCDate();var h=(k*31+i*17+(k%7)*i)%9;return h===2||h===5}
-SM.mq.comptoir={
+var BASE={26:9,31:11,36:13};
+SM.mq.forno={
+  T:T,
   init:function(root){
-    var s=this.s={langue:'fr',jour:0,heure:null,cv:2,table:null,angle:-30,ok:false};
-    var self=this,base=jourLux();
-    this.jours=[];for(var i=0;i<7;i++)this.jours.push(new Date(base.getTime()+i*864e5));
-    this.root=root;
-    var jb=$('[data-jours]',root),cb=$('[data-creneaux]',root);
-    this.jours.forEach(function(d,i){var b=D.createElement('button');b.type='button';b.className='c-jour';b.setAttribute('data-j',i);jb.appendChild(b)});
-    CRENEAUX.forEach(function(c,i){var b=D.createElement('button');b.type='button';b.className='c-cren';b.setAttribute('data-c',i);cb.appendChild(b)});
+    var self=this;this.root=root;
+    this.s={langue:'fr',taille:31,base:'tomate',ing:{},etat:'cru',mode:'emporter',creneau:null,ok:false};
     root.addEventListener('click',function(e){
       var t=e.target.closest('button');if(!t||!root.contains(t))return;
+      var s=self.s;
       if(t.hasAttribute('data-langue')){s.langue=t.getAttribute('data-langue');self.maj();return}
-      if(t.hasAttribute('data-j')){s.jour=+t.getAttribute('data-j');if(s.heure!=null&&complet(self.jours[s.jour],s.heure))s.heure=null;s.ok=false;self.maj();return}
-      if(t.hasAttribute('data-c')){if(t.disabled)return;s.heure=+t.getAttribute('data-c');s.ok=false;self.maj();return}
-      if(t.hasAttribute('data-cv')){var n=Math.max(1,Math.min(10,s.cv+(+t.getAttribute('data-cv'))));if(n===s.cv)return;s.cv=n;self.couverts();s.ok=false;self.maj();return}
-      if(t.hasAttribute('data-table')){if(self.glisse)return;self.choisir(+t.getAttribute('data-table'));return}
-      if(t.hasAttribute('data-tourner')){s.angle+=+t.getAttribute('data-tourner');self.tourne();return}
-      if(t.hasAttribute('data-face')){s.angle=0;self.tourne();return}
-      if(t.hasAttribute('data-confirmer')){self.confirmer();return}
+      if(t.hasAttribute('data-taille-btn')){s.taille=+t.getAttribute('data-taille-btn');self.change();return}
+      if(t.hasAttribute('data-base-btn')){s.base=t.getAttribute('data-base-btn');self.change();return}
+      if(t.hasAttribute('data-ing-btn')){var k=t.getAttribute('data-ing-btn');if(s.ing[k])delete s.ing[k];else s.ing[k]=+t.getAttribute('data-prix');self.change(k);return}
+      if(t.hasAttribute('data-enfourner')){self.enfourner();return}
+      if(t.hasAttribute('data-mode-btn')){s.mode=t.getAttribute('data-mode-btn');s.ok=false;self.maj(true);return}
+      if(t.hasAttribute('data-creneau')){s.creneau=t.getAttribute('data-creneau');s.ok=false;self.maj();return}
+      if(t.hasAttribute('data-commander')){self.commander();return}
     });
-    // rotation au doigt ou à la souris
-    var sc=$('[data-scene-salle]',root),x0=0,a0=0,appui=false;
-    sc.addEventListener('pointerdown',function(e){appui=true;self.glisse=false;x0=e.clientX;a0=s.angle});
-    sc.addEventListener('pointermove',function(e){if(!appui)return;var dx=e.clientX-x0;if(!self.glisse&&Math.abs(dx)>6){self.glisse=true;sc.classList.add('glisse');try{sc.setPointerCapture(e.pointerId)}catch(_){}}if(self.glisse){s.angle=a0+dx*.4;self.tourne()}});
-    function fin(){appui=false;sc.classList.remove('glisse');setTimeout(function(){self.glisse=false},0)}
-    sc.addEventListener('pointerup',fin);sc.addEventListener('pointercancel',fin);
-    this.tourne();this.maj();
+    this.creneaux();this.maj();
   },
-  tourne:function(){var p=$('[data-plan]',this.root);p.style.setProperty('--angle',this.s.angle+'deg')},
-  t:function(k){var v=T[this.s.langue][k];return this.s.langue==='fr'?SM.fr(v):v},
-  places:function(el){return +el.getAttribute('data-places')},
-  couverts:function(){
-    var s=this.s,self=this,tb=s.table&&$('[data-table="'+s.table+'"]',this.root);
-    if(tb&&this.places(tb)<s.cv)s.table=null;
-    if(s.cv>=7){var g=$('[data-table="11"]',this.root);if(g&&!g.classList.contains('c-table--prise'))s.table=11}
+  L:function(){var L=T[this.s.langue];if(this.s.langue!=='fr')return L;var o={};for(var k in L)o[k]=k==='loc'?L[k]:SM.fr(L[k]);return o},
+  prix:function(v){var L=T[this.s.langue];try{return new Intl.NumberFormat(L.loc,{style:'currency',currency:'EUR',minimumFractionDigits:v%1?2:0,maximumFractionDigits:2}).format(v).replace(/\u202f/g,'\u00a0')}catch(e){return SM.euros(v)}},
+  total:function(){var s=this.s,t=BASE[s.taille]+(s.mode==='livraison'?3:0);for(var k in s.ing)t+=s.ing[k];return Math.round(t*100)/100},
+  heure:function(h,m){var l=this.s.langue,mm=(m<10?'0':'')+m;return l==='fr'?h+'\u00a0h\u00a0'+mm:l==='pt'?h+'h'+mm:h+':'+mm},
+  creneaux:function(){
+    var d=new Date(),h=d.getHours(),m=d.getMinutes();
+    try{var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Luxembourg',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d).forEach(function(x){p[x.type]=+x.value});h=p.hour%24;m=p.minute}catch(e){}
+    var t=h*60+m+25;t=Math.ceil(t/15)*15;this.slots=[];
+    for(var i=0;i<6;i++){var v=(t+i*15)%(24*60);this.slots.push([Math.floor(v/60),v%60])}
   },
-  choisir:function(n){
-    var el=$('[data-table="'+n+'"]',this.root);if(!el||el.classList.contains('c-table--prise')||this.places(el)<this.s.cv)return;
-    this.s.table=(this.s.table===n?null:n);this.s.ok=false;this.maj();
+  change:function(k){var s=this.s;if(s.etat!=='cru'){s.etat='cru';clearInterval(this.minu)}s.ok=false;s.creneau=null;this.maj(true,k)},
+  enfourner:function(){
+    var s=this.s,self=this,r=this.root,m=$('[data-minuteur]',r),L=this.L();
+    if(s.etat==='four')return;
+    s.etat='four';s.ok=false;this.maj();
+    if(SM.reduit()){s.etat='cuit';m.textContent=L.prete;this.maj();return}
+    var t0=Date.now();clearInterval(this.minu);
+    this.minu=setInterval(function(){var e=Math.min(1,(Date.now()-t0)/3000),sec=Math.round(90*(1-e));m.textContent=Math.floor(sec/60)+':'+(sec%60<10?'0':'')+sec%60;if(e>=1){clearInterval(self.minu);s.etat='cuit';m.textContent=self.L().prete;self.maj()}},80);
   },
-  nomTable:function(n){if(n===11)return this.t('salon');var el=$('[data-table="'+n+'"]',this.root);return this.t('tableN').replace('{n}',n).replace('{p}',el?el.getAttribute('data-places'):'')},
-  heureTxt:function(i){var c=CRENEAUX[i],h=c[0],m=c[1];var l=this.s.langue;if(l==='fr')return h+' h'+(m?' '+m:'');if(l==='pt')return h+'h'+(m?m:'');return h+':'+(m<10?'0':'')+m},
-  maj:function(){
-    var s=this.s,r=this.root,self=this,L=T[s.langue];if(s.langue==='fr'){var L2={};for(var k0 in L)L2[k0]=k0==='loc'?L[k0]:SM.fr(L[k0]);L=L2}
-    r.setAttribute('lang',s.langue);
+  commander:function(){
+    var s=this.s,L=this.L(),r=this.root,msg=$('[data-p-msg]',r);
+    if(s.etat!=='cuit'){msg.textContent=L.manque_four;return}
+    if(!s.creneau){msg.textContent=L.manque_creneau;return}
+    s.ok=true;this.maj();
+  },
+  recap:function(){
+    var s=this.s,L=this.L(),n=Object.keys(s.ing).length,sl=s.creneau.split(':');
+    return L.recap.replace('{taille}',s.taille).replace('{n}',n===0?L.ing0:n===1?L.ing1:L.ingN.replace('{n}',n)).replace('{mode}',s.mode==='livraison'?L.m_livraison:L.m_emporter).replace('{heure}',this.heure(+sl[0],+sl[1])).replace('{total}',this.prix(this.total()));
+  },
+  maj:function(anim,nouveau){
+    var s=this.s,r=this.root,L=this.L(),self=this;
+    r.setAttribute('lang',s.langue);r.setAttribute('data-taille',s.taille);r.setAttribute('data-base',s.base);r.setAttribute('data-etat',s.etat);
     $$('[data-t]',r).forEach(function(e){var k=e.getAttribute('data-t');if(L[k]!=null)e.textContent=L[k]});
     $$('[data-ta]',r).forEach(function(e){var k=e.getAttribute('data-ta');if(L[k]!=null)e.setAttribute('aria-label',L[k])});
     $$('[data-langue]',r).forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-langue')===s.langue?'true':'false')});
-    var fj=new Intl.DateTimeFormat(L.loc,{weekday:'short',timeZone:'UTC'}),fl=new Intl.DateTimeFormat(L.loc,{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
-    $$('[data-j]',r).forEach(function(b){var i=+b.getAttribute('data-j'),d=self.jours[i];b.textContent='';b.appendChild(D.createTextNode(fj.format(d).replace('.','')));var n=D.createElement('b');n.textContent=d.getUTCDate();b.appendChild(n);b.setAttribute('aria-pressed',i===s.jour?'true':'false');b.setAttribute('aria-label',fl.format(d))});
-    var dj=this.jours[s.jour];
-    $$('[data-c]',r).forEach(function(b){var i=+b.getAttribute('data-c'),full=complet(dj,i);b.textContent=self.heureTxt(i);b.disabled=full;b.setAttribute('aria-pressed',i===s.heure?'true':'false');b.setAttribute('aria-label',self.heureTxt(i)+(full?', '+L.complet:''))});
-    $('[data-cv-val]',r).textContent=s.cv;
-    $$('[data-table]',r).forEach(function(b){
-      var n=+b.getAttribute('data-table'),prise=b.classList.contains('c-table--prise'),trop=!prise&&self.places(b)<s.cv;
-      b.classList.toggle('trop',trop);b.classList.toggle('choisie',n===s.table);
-      b.setAttribute('aria-pressed',n===s.table?'true':'false');
-      b.setAttribute('aria-disabled',prise||trop?'true':'false');
-      b.setAttribute('aria-label',self.nomTable(n)+(prise?', '+L.prise:trop?', '+L.trop:''));
-    });
-    $('[data-table-etat]',r).textContent=s.table?self.nomTable(s.table):'';
-    var pr=$('[data-proposition]',r);
-    pr.textContent=s.cv>=7?(s.table===11?L.grande:L.grandePrise).replace('{n}',s.cv):'';
-    $('[data-r="jour"]',r).textContent=fl.format(dj);
-    $('[data-r="heure"]',r).textContent=s.heure==null?L.choisir:self.heureTxt(s.heure);
-    $('[data-r="couverts"]',r).textContent=s.cv===1?L.cv1:L.cvN.replace('{n}',s.cv);
-    $('[data-r="table"]',r).textContent=s.table?self.nomTable(s.table):L.libre;
-    var c=$('[data-confirmer]',r);c.classList.toggle('ok',s.ok);$('span',c).textContent=s.ok?L.confirmee:L.confirmer;
-    if(s.heure!=null)$('[data-manque]',r).textContent='';
+    $$('[data-taille-btn]',r).forEach(function(b){b.setAttribute('aria-pressed',+b.getAttribute('data-taille-btn')===s.taille?'true':'false')});
+    $$('[data-base-btn]',r).forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-base-btn')===s.base?'true':'false')});
+    $$('[data-mode-btn]',r).forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-mode-btn')===s.mode?'true':'false')});
+    $$('[data-ing-btn]',r).forEach(function(b){var k=b.getAttribute('data-ing-btn');b.setAttribute('aria-pressed',s.ing[k]?'true':'false');$('small',b).textContent='+'+self.prix(+b.getAttribute('data-prix'))});
+    $$('.p-ing',r).forEach(function(g){var k=g.getAttribute('data-ing'),on=!!s.ing[k];if(on&&k===nouveau){g.classList.remove('on');void g.getBoundingClientRect()}g.classList.toggle('on',on)});
+    var cb=$('[data-creneaux]',r);cb.textContent='';
+    this.slots.forEach(function(sl){var b=D.createElement('button');b.type='button';var v=sl[0]+':'+sl[1];b.setAttribute('data-creneau',v);b.setAttribute('aria-pressed',s.creneau===v?'true':'false');b.textContent=self.heure(sl[0],sl[1]);cb.appendChild(b)});
+    var tot=$('[data-total]',r);tot.textContent=this.prix(this.total());
+    if(anim&&!SM.reduit()){tot.classList.remove('tressaille');void tot.offsetWidth;tot.classList.add('tressaille')}
+    var m=$('[data-minuteur]',r);if(s.etat==='cru')m.textContent='';else if(s.etat==='cuit')m.textContent=L.prete;
+    var c=$('[data-commander]',r);c.classList.toggle('ok',s.ok);$('span',c).textContent=s.ok?L.confirme:L.commander;
+    var msg=$('[data-p-msg]',r);if(s.ok)msg.textContent=this.recap();else if(s.etat==='cuit'&&s.creneau)msg.textContent='';
+    if(s.etat==='cru'&&!s.ok)msg.textContent='';
+    var fb=$('[data-enfourner]',r);fb.textContent=s.etat==='four'?L.cuisson:L.enfourner;
   },
-  confirmer:function(){
-    var s=this.s,r=this.root;
-    if(s.heure==null){var cb=$('[data-creneaux]',r);cb.classList.remove('tremble');void cb.offsetWidth;cb.classList.add('tremble');$('[data-manque]',r).textContent=this.t('manque');return}
-    s.ok=true;this.maj();
-  },
+  raz:function(){if(!this.s)return;clearInterval(this.minu);var l=this.s.langue;this.s={langue:l,taille:31,base:'tomate',ing:{},etat:'cru',mode:'emporter',creneau:null,ok:false};this.maj()},
   rejouer:function(){}
 };
 })();

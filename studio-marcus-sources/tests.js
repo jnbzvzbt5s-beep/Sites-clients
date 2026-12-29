@@ -1,9 +1,10 @@
 // Tests d'acceptation Studio Marcus — node tests.js [fichier]
-const { chromium } = require('playwright');
+const { chromium, webkit } = require('playwright');
+const MOTEUR = process.env.MOTEUR === 'webkit' ? webkit : chromium;
 const fs = require('fs');
 const FILE = process.argv[2] || require('path').join(__dirname, '..', 'index.html');
 const URL = 'file://' + FILE;
-const EXE = '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
+const EXE = process.env.MOTEUR === 'webkit' ? undefined : '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
 const res = []; const erreursGlobales = []; const externes = [];
 function ok(n, c, d = '') { res.push([n, !!c, d]); console.log((c ? 'OK   ' : 'ÉCHEC ') + n + (d ? '  — ' + d : '')); }
 const pause = ms => new Promise(r => setTimeout(r, ms));
@@ -24,10 +25,10 @@ async function page(opt = {}) {
 }
 async function fin(p, nom) { if (p._errs.length) erreursGlobales.push(nom + ' : ' + p._errs.join(' | ')); await p._ctx.close(); }
 const hscroll = p => p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('.vt[data-vt="' + id + '"]').scrollIntoView({ block: 'center', behavior: 'instant' }) }, id); await p.waitForTimeout(300); await p.click('.vt[data-vt="' + id + '"] .vt-cadre'); await p.waitForTimeout(700); }
+async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('.vt[data-vt="' + id + '"]').scrollIntoView({ block: 'center', behavior: 'instant' }) }, id); await p.waitForTimeout(300); await p.click('.vt[data-vt="' + id + '"] .vt-cadre'); await p.waitForFunction(id => { const m = document.querySelector('[data-calque-cadre] .mq, .telephone-ecran .mq'); return m && m.dataset.mq === id; }, id, { timeout: 4000 }).catch(() => {}); await p.waitForTimeout(400); }
 
 (async () => {
-  browser = await chromium.launch({ executablePath: EXE });
+  browser = await MOTEUR.launch({ executablePath: EXE });
 
   // 1-2, 5 : largeurs, défilement horizontal, vitrines qui s'allument
   for (const [w, h] of [[1440, 900], [1180, 820], [834, 1194], [390, 844], [320, 640]]) {
@@ -37,10 +38,10 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
     for (let y = 0; y < H; y += h * 0.8) { await p.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), y); await p.waitForTimeout(120); maxH = Math.max(maxH, await hscroll(p)); }
     ok(`[2] Aucun défilement horizontal à ${w}px`, maxH <= 0, 'dépassement ' + maxH + 'px');
     const allumees = [];
-    for (const id of ['kremer', 'reuter', 'schmit', 'nova', 'comptoir', 'fleurs']) {
+    for (const id of ['lenz', 'becker', 'minett', 'vinyl', 'forno', 'thill']) {
       await p.evaluate(id => document.querySelector('.vt[data-vt="' + id + '"]').scrollIntoView({ block: 'center', behavior: 'instant' }), id);
-      await p.waitForTimeout(250);
-      if (await p.evaluate(id => document.querySelector('.vt[data-vt="' + id + '"]').classList.contains('allumee'), id)) allumees.push(id);
+      const lu = await p.waitForFunction(id => document.querySelector('.vt[data-vt="' + id + '"]').classList.contains('allumee'), id, { timeout: 2000 }).then(() => true, () => false);
+      if (lu) allumees.push(id);
     }
     ok(`[5] Les six vitrines s'allument à ${w}px`, allumees.length === 6, allumees.join(','));
     const actifsMax = await p.evaluate(async () => { let m = 0; for (let y = 0; y < document.documentElement.scrollHeight; y += 300) { scrollTo({ top: y, behavior: 'instant' }); await new Promise(r => setTimeout(r, 60)); m = Math.max(m, document.querySelectorAll('.vt .mq[data-actif="true"]').length); } return m; });
@@ -85,32 +86,35 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
   // 6 : ouvrir / fermer, clavier, Échap, focus, boucle
   {
     const p = await page();
-    const ids = ['kremer', 'reuter', 'schmit', 'nova', 'comptoir', 'fleurs'];
+    const ids = ['lenz', 'becker', 'minett', 'vinyl', 'forno', 'thill'];
     for (const id of ids) {
       await ouvrir(p, id);
       const o = await p.evaluate(id => { const c = document.querySelector('[data-calque]'); return !c.hidden && !!c.querySelector('.mq[data-mq="' + id + '"]') && document.querySelector('main').inert && c.getAttribute('role') === 'dialog' && c.getAttribute('aria-modal') === 'true'; }, id);
-      await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+      await p.keyboard.press('Escape'); await p.waitForFunction(() => document.querySelector('[data-calque]').hidden, null, { timeout: 3000 }).catch(() => {}); await p.waitForTimeout(150);
       const f = await p.evaluate(id => document.querySelector('[data-calque]').hidden && document.activeElement === document.querySelector('.vt[data-vt="' + id + '"] .vt-cadre') && !!document.querySelector('.vt[data-vt="' + id + '"] .mq'), id);
       ok(`[6] ${id} : clic, Échap, focus rendu`, o && f);
-      await p.focus('.vt[data-vt="' + id + '"] .vt-cadre'); await p.keyboard.press('Enter'); await p.waitForTimeout(600);
+      await p.focus('.vt[data-vt="' + id + '"] .vt-cadre'); await p.keyboard.press('Enter'); await p.waitForFunction(() => !document.querySelector('[data-calque]').hidden && !!document.querySelector('[data-calque-cadre] .mq'), null, { timeout: 4000 }).catch(() => {}); await p.waitForTimeout(300);
       const k = await p.evaluate(() => !document.querySelector('[data-calque]').hidden);
       await p.click('[data-sortir]'); await p.waitForTimeout(300);
       ok(`[6] ${id} : ouverture à la touche Entrée, bouton Sortir`, k && await p.evaluate(() => document.querySelector('[data-calque]').hidden));
     }
-    await p.click('.vt[data-vt="kremer"] .vt-plaque [data-ouvrir]'); await p.waitForTimeout(600);
+    await p.evaluate(() => document.querySelector('.vt[data-vt="becker"]').scrollIntoView({ block: 'center', behavior: 'instant' })); await p.waitForTimeout(300);
+    await p.click('.vt[data-vt="becker"] .vt-cadre'); await p.keyboard.press('Escape'); await p.waitForTimeout(2500);
+    ok('[6] Échap pendant la transition d\'ouverture : la boutique se referme', await p.evaluate(() => document.querySelector('[data-calque]').hidden && !document.documentElement.classList.contains('calque-ouvert')));
+    await p.click('.vt[data-vt="lenz"] .vt-plaque [data-ouvrir]'); await p.waitForTimeout(600);
     await p.click('[data-prec]'); await p.waitForTimeout(200);
     const a = await p.evaluate(() => document.querySelector('[data-calque-cadre] .mq').getAttribute('data-mq'));
     await p.click('[data-suiv]'); await p.waitForTimeout(200);
     const b = await p.evaluate(() => document.querySelector('[data-calque-cadre] .mq').getAttribute('data-mq'));
     await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(200);
     const c = await p.evaluate(() => document.querySelector('[data-calque-cadre] .mq').getAttribute('data-mq'));
-    ok('[6] Précédent / suivant bouclent (bouton et flèches)', a === 'fleurs' && b === 'kremer' && c === 'fleurs', [a, b, c].join(' → '));
+    ok('[6] Précédent / suivant bouclent (bouton et flèches)', a === 'thill' && b === 'lenz' && c === 'thill', [a, b, c].join(' → '));
     const y0 = await p.evaluate(() => document.body.style.top);
     await p.keyboard.press('Escape'); await p.waitForTimeout(300);
     const y1 = await p.evaluate(() => Math.round(scrollY));
     ok('[6] Défilement bloqué puis position restaurée', y0 && Math.abs(-parseInt(y0) - y1) < 3, y0 + ' → ' + y1);
     // 7 : mode téléphone
-    const sel = { kremer: '.k-liens', reuter: '.r-liens', schmit: '.s-onglets', nova: '.n-onglets', comptoir: '.c-liens', fleurs: '.f-liens' };
+    const sel = { lenz: '.l-liens', becker: '.b-liens', minett: '.m-onglets', vinyl: '.v-onglets', forno: '.p-liens', thill: '.j-liens' };
     for (const id of ids) {
       await ouvrir(p, id); await p.click('[data-mode="tel"]'); await p.waitForTimeout(300);
       const r = await p.evaluate(([id, s]) => { const m = document.querySelector('.telephone-ecran .mq[data-mq="' + id + '"]'); if (!m) return 'absente'; const e = m.querySelector(s), cs = getComputedStyle(e); return m.getBoundingClientRect().width + ' ' + (cs.display === 'none' || cs.order === '3'); }, [id, sel[id]]);
@@ -120,124 +124,107 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
     await fin(p, 'calque');
   }
 
-  // 8 : Garage et Nova
+  // 8 : Minett et Vinyl (Vitrine Pro)
   {
     const p = await page();
-    await ouvrir(p, 'schmit');
-    await p.waitForTimeout(2600);
-    const cpt = await p.evaluate(() => [...document.querySelectorAll('[data-calque] [data-compte]')].map(e => e.textContent).join(','));
-    const aig = await p.evaluate(() => { const a = document.querySelector('[data-calque] .s-aiguille'); return a.getAnimations().length > 0 || getComputedStyle(a).transform !== 'none'; });
-    ok('[8] Garage : compteurs 9 et 24, aiguille animée', cpt === '9,24' && aig, cpt);
+    await ouvrir(p, 'minett');
     const pages = [];
-    for (const o of ['services', 'occasions', 'avis', 'atelier']) { await p.click(`[data-calque] [data-onglet="${o}"]`); await p.waitForTimeout(650); pages.push(await p.evaluate(o => !document.querySelector(`[data-calque] [data-page="${o}"]`).hidden, o)); }
-    ok('[8] Garage : quatre pages', pages.every(Boolean), pages.join(','));
-    await p.click('[data-calque] [data-onglet="avis"]'); await p.waitForTimeout(700);
-    const i0 = await p.evaluate(() => [...document.querySelectorAll('[data-calque] .s-temoin')].findIndex(e => e.classList.contains('actif')));
-    await p.waitForTimeout(5300);
-    const i1 = await p.evaluate(() => [...document.querySelectorAll('[data-calque] .s-temoin')].findIndex(e => e.classList.contains('actif')));
-    ok('[8] Garage : les avis tournent', i0 !== i1, i0 + ' → ' + i1);
+    for (const o of ['brasserie', 'agenda', 'taproom', 'bieres']) { await p.click(`[data-calque] [data-onglet="${o}"]`); await p.waitForTimeout(800); pages.push(await p.evaluate(o => !document.querySelector(`[data-calque] [data-page="${o}"]`).hidden, o)); }
+    ok('[8] Minett : quatre pages', pages.every(Boolean), pages.join(','));
+    await p.click('[data-calque] [data-biere-btn="stout"]'); await p.waitForTimeout(300);
+    const b = await p.evaluate(() => { const r = document.querySelector('[data-calque] .mq-minett'); return [r.dataset.biere, r.querySelector('[data-v="ibu"]').textContent, r.querySelector('.m-liquide').classList.contains('verse'), getComputedStyle(r.querySelector('.m-biere-fond')).fill]; });
+    ok('[8] Minett : la bière choisie remplit le verre et met la fiche à jour', b[0] === 'stout' && b[1] === '40' && b[2], b.join(' / '));
+    await p.click('[data-calque] [data-onglet="brasserie"]'); await p.waitForTimeout(2600);
+    const cpt = await p.evaluate(() => [...document.querySelectorAll('[data-calque] [data-compte]')].map(e => e.textContent.replace(/\s/g, '')).join(','));
+    ok('[8] Minett : les chiffres se comptent', cpt === '12000,4,21', cpt);
     await p.keyboard.press('Escape'); await p.waitForTimeout(200);
-    await ouvrir(p, 'nova');
-    const np = [];
-    for (const o of ['prestations', 'galerie', 'equipe', 'salon']) { await p.click(`[data-calque] [data-onglet="${o}"]`); await p.waitForTimeout(500); np.push(await p.evaluate(o => !document.querySelector(`[data-calque] [data-page="${o}"]`).hidden, o)); }
-    ok('[8] Nova : quatre pages', np.every(Boolean), np.join(','));
-    await p.click('[data-calque] [data-onglet="galerie"]'); await p.waitForTimeout(600);
-    const s0 = await p.evaluate(() => document.querySelector('[data-calque] .n-ruban').scrollLeft);
-    await p.click('[data-calque] [data-gal="1"]'); await p.waitForTimeout(900);
-    const s1 = await p.evaluate(() => document.querySelector('[data-calque] .n-ruban').scrollLeft);
-    ok('[8] Nova : la galerie défile', s1 > s0, s0 + ' → ' + s1);
-    await fin(p, 'garage nova');
+    await ouvrir(p, 'vinyl');
+    const vp = [];
+    for (const o of ['bacs', 'concerts', 'atelier', 'platine']) { await p.click(`[data-calque] [data-onglet="${o}"]`); await p.waitForTimeout(700); vp.push(await p.evaluate(o => !document.querySelector(`[data-calque] [data-page="${o}"]`).hidden, o)); }
+    ok('[8] Vinyl : quatre pages', vp.every(Boolean), vp.join(','));
+    const tourne = await p.evaluate(() => getComputedStyle(document.querySelector('[data-calque] .v-disque')).animationName);
+    await p.click('[data-calque] [data-lecture]'); await p.waitForTimeout(200);
+    const pause = await p.evaluate(() => [document.querySelector('[data-calque] .mq-vinyl').dataset.joue, getComputedStyle(document.querySelector('[data-calque] .v-disque')).animationPlayState]);
+    await p.click('[data-calque] [data-suivant]'); await p.waitForTimeout(200);
+    const piste = await p.evaluate(() => [document.querySelector('[data-calque] [data-titre]').textContent, document.querySelector('[data-calque] .mq-vinyl').dataset.joue]);
+    ok('[8] Vinyl : le disque tourne, pause, morceau suivant', tourne === 'v-tourne' && pause.join() === 'non,paused' && piste[0] === 'Minuit à Esch' && piste[1] === 'oui', tourne + ' ' + pause + ' ' + piste);
+    await p.click('[data-calque] [data-onglet="bacs"]'); await p.waitForTimeout(700);
+    await p.click('[data-calque] .v-poch:nth-child(2) .v-carte'); await p.waitForTimeout(800);
+    const flip = await p.evaluate(() => getComputedStyle(document.querySelector('[data-calque] .v-poch:nth-child(2) .v-carte')).transform);
+    await p.click('[data-calque] [data-genre="jazz"]'); await p.waitForTimeout(300);
+    const vis = await p.evaluate(() => [...document.querySelectorAll('[data-calque] .v-poch')].filter(l => getComputedStyle(l).display !== 'none').map(l => l.dataset.g));
+    ok('[8] Vinyl : pochette retournée et tri par genre', flip !== 'none' && vis.length === 2 && vis.every(g => g === 'jazz'), flip + ' / ' + vis.join(','));
+    await fin(p, 'minett vinyl');
   }
-
-  // 9 : Comptoir
+  // 9 : Forno Nero (Sur-mesure, quatre langues)
   {
     const p = await page();
-    await ouvrir(p, 'comptoir');
-    const C = '[data-calque] .mq-comptoir ';
-    const txt = s => p.evaluate(s => document.querySelector(s).textContent.replace(/ /g, ' '), s);
-    await p.click(C + '[data-table="7"]'); await p.waitForTimeout(200);
-    const r1 = await txt(C + '[data-r="table"]');
-    const lev = await p.evaluate(C => document.querySelector(C + '[data-table="7"]').classList.contains('choisie'), C);
-    ok('[9] Table choisie → récapitulatif', r1 === 'Table 7, 4 places' && lev, r1);
-    await p.click(C + '[data-table="6"]', { force: true }); await p.waitForTimeout(150);
-    ok('[9] Table réservée non sélectionnable', (await txt(C + '[data-r="table"]')) === 'Table 7, 4 places');
-    const pleins = await p.evaluate(C => [...document.querySelectorAll(C + '.c-cren')].filter(b => b.disabled).map(b => +b.dataset.c), C);
-    if (pleins.length) { await p.click(C + `[data-c="${pleins[0]}"]`, { force: true }); }
-    ok('[9] Créneaux complets non cliquables', pleins.length > 0 && (await txt(C + '[data-r="heure"]')) === 'À choisir', 'complets : ' + pleins.join(','));
-    // les créneaux diffèrent selon le jour
-    for (let i = 0; i < 12; i++) await p.click(C + '[data-cv="-1"]');
-    const c1 = await txt(C + '[data-r="couverts"]');
-    for (let i = 0; i < 12; i++) await p.click(C + '[data-cv="1"]');
-    const c10 = await txt(C + '[data-r="couverts"]');
-    ok('[9] Couverts de 1 à 10', c1 === '1 couvert' && c10 === '10 couverts', c1 + ' / ' + c10);
-    for (let i = 0; i < 3; i++) await p.click(C + '[data-cv="-1"]');
-    const t7 = await txt(C + '[data-r="table"]'), prop = await txt(C + '[data-proposition]');
-    ok('[9] À 7 couverts, la grande table est proposée et sélectionnée', t7.includes('salon privé') && prop.includes('salon privé'), t7);
-    await p.click(C + '[data-confirmer]'); await p.waitForTimeout(200);
-    const manque = await txt(C + '[data-manque]'), tremble = await p.evaluate(C => document.querySelector(C + '[data-creneaux]').classList.contains('tremble'), C);
-    ok('[9] Sans heure : message et créneaux qui tremblent', manque.includes('l’heure') && tremble, manque);
-    const libre = await p.evaluate(C => [...document.querySelectorAll(C + '.c-cren')].find(b => !b.disabled).dataset.c, C);
-    await p.click(C + `[data-c="${libre}"]`); await p.click(C + '[data-confirmer]'); await p.waitForTimeout(300);
-    ok('[9] Confirmation', (await txt(C + '[data-confirmer]')).trim() === 'Réservation confirmée');
-    await p.click(C + '[data-j="3"]'); await p.waitForTimeout(100);
-    ok('[9] Jour choisi → récapitulatif', (await txt(C + '[data-r="jour"]')).length > 5);
-    const FR = /\b(Votre|votre|Choisissez|couverts?|Confirmer|Réserv|Ce soir|Appeler|places|Heure|Jour|Vue de face|salon privé|fèves|oignons|beurre|mardi|lundi|jeudi|vendredi|samedi|dimanche|mercredi|Faites|À choisir|Attribuée|Bistrot|Tourner|Cuisine|complet)\b/;
+    await ouvrir(p, 'forno');
+    const F = '[data-calque] .mq-forno ';
+    const txt = s => p.evaluate(s => document.querySelector(s).textContent.replace(/[\u00a0\u202f]/g, ' '), s);
+    await p.click(F + '[data-commander]'); await p.waitForTimeout(150);
+    const m1 = await txt(F + '[data-p-msg]');
+    ok('[9] Forno : impossible de commander une pizza crue', m1.includes('Enfournez'), m1);
+    await p.click(F + '[data-taille-btn="36"]');
+    for (const k of ['mozza', 'salami', 'burrata', 'roquette']) await p.click(F + `[data-ing-btn="${k}"]`);
+    await p.click(F + '[data-ing-btn="roquette"]');
+    await p.waitForTimeout(300);
+    const garn = await p.evaluate(F => [...document.querySelectorAll(F + '.p-ing.on')].map(g => g.dataset.ing).join(','), F);
+    const tot = await txt(F + '[data-total]');
+    ok('[9] Forno : ingrédients ajoutés et retirés, total exact', garn === 'mozza,salami,burrata' && tot === '20 €', garn + ' / ' + tot);
+    await p.click(F + '[data-base-btn="creme"]'); await p.waitForTimeout(700);
+    const sauce = await p.evaluate(F => getComputedStyle(document.querySelector(F + '.p-sauce')).fill, F);
+    await p.click(F + '[data-enfourner]'); await p.waitForTimeout(400);
+    const four = await p.evaluate(F => document.querySelector(F.trim()).dataset.etat, F);
+    await p.waitForTimeout(3300);
+    const cuit = await p.evaluate(F => document.querySelector(F.trim()).dataset.etat, F);
+    ok('[9] Forno : base crème, cuisson au four puis pizza prête', sauce === 'rgb(243, 230, 200)' && four === 'four' && cuit === 'cuit', sauce + ' ' + four + ' → ' + cuit);
+    await p.click(F + '[data-commander]'); await p.waitForTimeout(150);
+    const m2 = await txt(F + '[data-p-msg]');
+    await p.click(F + '[data-mode-btn="livraison"]');
+    await p.click(F + '[data-creneau]'); await p.click(F + '[data-commander]'); await p.waitForTimeout(300);
+    const conf = [await txt(F + '[data-commander]'), await txt(F + '[data-p-msg]'), await txt(F + '[data-total]')];
+    ok('[9] Forno : créneau requis, livraison, commande confirmée', m2.includes('créneau') && conf[0].trim() === 'Commande confirmée' && conf[1].includes('livrée') && conf[2] === '23 €' && conf[1].includes('23 €'), conf.join(' | '));
+    const FR = /\b(Votre|votre|Composez|Commander|Enfourner|Ingrédients|Taille|Créneau|emporter|Livraison|Jambon|Oignons|Poivrons|Roquette|Crème|mardi|dimanche|Pizzeria au feu|La carte|Les classiques|Appeler|Prête|livrée|Olives noires|Salami piquant)\b/;
     for (const l of ['de', 'en', 'pt']) {
-      await p.click(C + `[data-langue="${l}"]`); await p.waitForTimeout(150);
-      const t = await p.evaluate(C => { const r = document.querySelector(C.trim()); return r.innerText + ' ' + [...r.querySelectorAll('[aria-label]')].map(e => e.getAttribute('aria-label')).join(' '); }, C);
+      await p.click(F + `[data-langue="${l}"]`); await p.waitForTimeout(150);
+      const t = await p.evaluate(F => { const r = document.querySelector(F.trim()); return r.innerText + ' ' + [...r.querySelectorAll('[aria-label]')].map(e => e.getAttribute('aria-label')).join(' '); }, F);
       const m = t.match(FR);
-      ok(`[9] Comptoir en ${l.toUpperCase()} : aucun texte français`, !m, m ? 'trouvé : ' + m[0] : '');
+      ok(`[9] Forno en ${l.toUpperCase()} : aucun texte français`, !m, m ? 'trouvé : ' + m[0] : '');
     }
-    await p.click(C + '[data-langue="fr"]');
-    // rotation
-    const a0 = await p.evaluate(C => document.querySelector(C + '[data-plan]').style.getPropertyValue('--angle'), C);
-    await p.click(C + '[data-tourner="30"]');
-    const a1 = await p.evaluate(C => document.querySelector(C + '[data-plan]').style.getPropertyValue('--angle'), C);
-    const box = await p.locator(C + '[data-scene-salle]').boundingBox();
-    await p.mouse.move(box.x + 30, box.y + box.height - 20); await p.mouse.down(); await p.mouse.move(box.x + 230, box.y + box.height - 20, { steps: 8 }); await p.mouse.up();
-    const a2 = await p.evaluate(C => document.querySelector(C + '[data-plan]').style.getPropertyValue('--angle'), C);
-    ok('[9] La salle pivote (bouton et glisser)', a0 !== a1 && a1 !== a2, [a0, a1, a2].join(' → '));
-    await fin(p, 'comptoir');
+    await p.click(F + '[data-langue="fr"]');
+    await fin(p, 'forno');
   }
-
-  // 10 : Fleurs
+  // 10 : Maison Thill (Sur-mesure)
   {
     const p = await page();
-    await ouvrir(p, 'fleurs');
-    const F = '[data-calque] .mq-fleurs ';
-    const PR = { pivoine: 6, rose: 4, renoncule: 3.5, tulipe: 3, eucalyptus: 2.5, gypsophile: 2 };
-    await p.click(F + '[data-recommencer]', { force: true }).catch(() => { });
-    await p.evaluate(F => SM.mq.fleurs.recommencer(), F);
-    const n0 = await p.evaluate(F => document.querySelectorAll(F + '.f-tige').length, F);
-    const ordre = ['pivoine', 'rose', 'renoncule', 'tulipe', 'eucalyptus', 'gypsophile', 'pivoine', 'rose', 'tulipe', 'renoncule', 'pivoine', 'eucalyptus', 'gypsophile'];
-    let attendu = 0;
-    for (let i = 0; i < ordre.length; i++) { await p.click(F + `.f-choix[data-fleur="${ordre[i]}"]`); if (i < 12) attendu += PR[ordre[i]]; }
-    await p.waitForTimeout(400);
-    const n12 = await p.evaluate(F => document.querySelectorAll(F + '.f-tige').length, F);
-    const compl = await p.evaluate(F => document.querySelector(F + '[data-complet]').textContent, F);
-    ok('[10] Ajout jusqu\'à 12 tiges, puis « complet »', n0 === 0 && n12 === 12 && compl.includes('complet'), `${n0} → ${n12}, ${compl}`);
-    await p.click(F + '.f-tige:first-child .f-tige-fleur'); await p.waitForTimeout(400); attendu -= PR['pivoine'];
-    const n11 = await p.evaluate(F => document.querySelectorAll(F + '.f-tige').length, F);
-    ok('[10] Retrait d\'une tige', n11 === 11, n11);
-    await p.click(F + 'input[value="vase"]', { force: true }); attendu += 12;
-    const emb = await p.evaluate(F => document.querySelector(F + '[data-scene-bouquet]').dataset.emballage, F);
-    await p.click(F + 'input[value="lin"]', { force: true }); attendu += 3 - 12;
-    await p.click(F + '[data-livraison]', { force: true }); attendu += 8;
-    await p.fill(F + '[data-mot]', 'Bon anniversaire, Lina');
-    const etiq = await p.evaluate(F => { const e = document.querySelector(F + '[data-etiquette]'); return !e.hidden && e.textContent; }, F);
-    const tot = await p.evaluate(F => document.querySelector(F + '[data-total]').textContent.replace(/ /g, ' '), F);
-    const att = (Math.round(attendu * 100) / 100).toLocaleString('fr-FR', { minimumFractionDigits: attendu % 1 ? 2 : 0 }) + ' €';
-    ok('[10] Emballages, livraison, total exact', emb === 'vase' && tot === att, `${tot} (attendu ${att})`);
-    ok('[10] Mot doux sur l\'étiquette', etiq === 'Bon anniversaire, Lina', etiq);
-    await p.click(F + '[data-commander]'); await p.waitForTimeout(400);
-    const rec = await p.evaluate(F => { const r = document.querySelector(F + '[data-recap]'); return !r.hidden && r.textContent.replace(/ /g, ' '); }, F);
-    ok('[10] Commande : récapitulatif', rec && rec.includes(att) && rec.includes('11 tiges') && await p.evaluate(F => document.querySelector(F + '[data-scene-bouquet]').classList.contains('commande'), F), rec);
-    await p.click(F + '[data-recommencer]'); await p.waitForTimeout(300);
-    const z = await p.evaluate(F => [document.querySelectorAll(F + '.f-tige').length, document.querySelector(F + '[data-total]').textContent.replace(/ /g, ' ')], F);
-    ok('[10] Recommencer', z[0] === 0 && z[1] === '0 €', z.join(' / '));
-    await fin(p, 'fleurs');
+    await ouvrir(p, 'thill');
+    const J = '[data-calque] .mq-thill ';
+    const txt = s => p.evaluate(s => document.querySelector(s).textContent.replace(/[\u00a0\u202f]/g, ' '), s);
+    const p0 = await txt(J + '[data-j-prix]');
+    await p.click(J + '[data-metal-btn="blanc"]'); await p.click(J + '[data-pierre-btn="rubis"]'); await p.click(J + '[data-carat-btn="1"]');
+    const p1 = await txt(J + '[data-j-prix]');
+    await p.click(J + '[data-pierre-btn="aucune"]'); await p.waitForFunction(J => getComputedStyle(document.querySelector(J + '.j-pierre')).opacity === '0', J, { timeout: 3000 }).catch(() => {});
+    const sans = await p.evaluate(J => [document.querySelector(J + '[data-carat-btn="1"]').disabled, getComputedStyle(document.querySelector(J + '.j-pierre')).opacity], J);
+    const p2 = await txt(J + '[data-j-prix]');
+    await p.click(J + '[data-pierre-btn="emeraude"]');
+    await p.fill(J + '[data-gravure]', 'Léa et Tom');
+    const grav = await p.evaluate(J => document.querySelector(J + '[data-gravure-svg]').textContent, J);
+    const p3 = await txt(J + '[data-j-prix]');
+    ok('[10] Thill : prix exacts selon métal, pierre, carats, gravure', p0 === '2 320 €' && p1 === '2 900 €' && p2 === '950 €' && sans[0] && sans[1] === '0' && p3 === (Math.round((950 + 1700 * 1.3 + 40) / 10) * 10).toLocaleString('fr-FR').replace(/\s/g, ' ') + ' €', [p0, p1, p2, p3].join(' / '));
+    ok('[10] Thill : la gravure s\'inscrit dans l\'anneau', grav === 'Léa et Tom', grav);
+    const sc = await p.locator(J + '[data-scene-bague]').boundingBox();
+    const d0 = await p.evaluate(J => document.querySelector(J + '.j-face').getAttribute('d'), J);
+    await p.mouse.move(sc.x + sc.width / 2, sc.y + sc.height / 2); await p.mouse.down(); await p.mouse.move(sc.x + sc.width / 2 + 120, sc.y + sc.height / 2, { steps: 6 }); await p.mouse.up();
+    const d1 = await p.evaluate(J => document.querySelector(J + '.j-face').getAttribute('d'), J);
+    ok('[10] Thill : la bague pivote au glisser', d0 !== d1, d0 + ' → ' + d1);
+    await p.click(J + '[data-confirmer]'); await p.waitForTimeout(150);
+    const m = await txt(J + '[data-j-msg]');
+    await p.click(J + '[data-jour="0"]'); await p.click(J + '[data-heure="15:30"]'); await p.click(J + '[data-confirmer]'); await p.waitForTimeout(300);
+    const r = [await txt(J + '[data-confirmer]'), await txt(J + '[data-j-recap]'), await p.evaluate(J => document.querySelector(J.trim()).classList.contains('reserve'), J)];
+    ok('[10] Thill : rendez-vous incomplet signalé, puis confirmé avec récapitulatif', m.includes('le jour et l’heure') && r[0] === 'Rendez-vous confirmé' && r[1].includes('15 h 30') && r[1].includes('émeraude de 1 ct') && r[1].includes('« Léa et Tom »') && r[2], m + ' | ' + r[1]);
+    await fin(p, 'thill');
   }
-
   // 11 : configurateur
   {
     const p = await page();
@@ -275,9 +262,9 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
     const r = await p.evaluate(() => ({ s: document.querySelector('[data-suite]').textContent, b: document.querySelector('[data-bouton-principal]').textContent, nom: document.querySelector('[name="nom"]').value, met: document.querySelector('[name="metier"]').value, v: document.querySelector('[name="ville"]').value, neon: document.querySelector('[data-conf-neon]').getAttribute('aria-label'), on: document.querySelectorAll('[data-conf-neon] .neon span.on').length }));
     ok('[12] ?nom=&metier=&ville= : hero et configurateur', r.s === 'Chez Amado, votre vitrine est allumée plus bas.' && r.b === 'Voir la vitrine de Chez Amado' && r.nom === 'Chez Amado' && r.met === 'restaurant' && r.v === 'Differdange' && r.neon.includes('Chez Amado') && r.on === 10, JSON.stringify(r));
     await fin(p, 'prospect 1');
-    p = await page({ q: '?vitrine=comptoir&nom=Chez%20Amado', attente: 2600 });
-    const v = await p.evaluate(() => ({ ouvert: !document.querySelector('[data-calque]').hidden, mq: document.querySelector('[data-calque-cadre] .mq') && document.querySelector('[data-calque-cadre] .mq').dataset.mq, nom: document.querySelector('[data-calque-nom]').textContent, men: document.querySelector('[data-calque-mention]').textContent, logo: document.querySelector('.mq-comptoir [data-nom-commerce]').textContent, autres: document.querySelector('.mq-kremer [data-nom-commerce]').textContent }));
-    ok('[12] ?vitrine=comptoir&nom= : Le Comptoir à ce nom', v.ouvert && v.mq === 'comptoir' && v.nom.startsWith('Chez Amado') && v.men === 'Démonstration préparée pour Chez Amado' && v.logo === 'Chez Amado' && v.autres === 'Boulangerie Kremer', JSON.stringify(v));
+    p = await page({ q: '?vitrine=forno&nom=Chez%20Amado', attente: 2600 });
+    const v = await p.evaluate(() => ({ ouvert: !document.querySelector('[data-calque]').hidden, mq: document.querySelector('[data-calque-cadre] .mq') && document.querySelector('[data-calque-cadre] .mq').dataset.mq, nom: document.querySelector('[data-calque-nom]').textContent, men: document.querySelector('[data-calque-mention]').textContent, logo: document.querySelector('.mq-forno [data-nom-commerce]').textContent, autres: document.querySelector('.mq-lenz [data-nom-commerce]').textContent }));
+    ok('[12] ?vitrine=forno&nom= : Forno Nero à ce nom', v.ouvert && v.mq === 'forno' && v.nom.startsWith('Chez Amado') && v.men === 'Démonstration préparée pour Chez Amado' && v.logo === 'Chez Amado' && v.autres === 'Chocolaterie Lenz', JSON.stringify(v));
     await fin(p, 'prospect 2');
     p = await page({ q: '?nom=%3Cscript%3Ealert(1)%3C%2Fscript%3E&metier=pirate&vitrine=inconnue&ville=' + 'x'.repeat(40) + '&heure=99:99', attente: 2400 });
     const w = await p.evaluate(() => ({ s: document.querySelector('[data-suite]').textContent, c: document.querySelector('[data-calque]').hidden, n: document.querySelector('[name="nom"]').value, v: document.querySelector('[name="ville"]').value }));
@@ -301,9 +288,9 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
     ok('[13] Avant/après : souris', m > 15 && m < 25, m);
     ok('[13] Avant/après : doigt', t > 70 && t < 90, t);
     ok('[13] Avant/après : clavier et clip-path', k[0] === v0 - 2 && k[1] === (v0 - 2) + '%' && k[2].includes('inset'), k.join(' / '));
-    const clone = await p.evaluate(() => { const c = document.querySelector('.aa-apres .mq'); return c && c.querySelectorAll('[id]').length === 0 && !c.id && document.querySelectorAll('.mq[data-mq="kremer"]').length === 1; });
+    const clone = await p.evaluate(() => { const c = document.querySelector('.aa-apres .mq'); return c && c.querySelectorAll('[id]').length === 0 && !c.id && document.querySelectorAll('.mq[data-mq="lenz"]').length === 1; });
     const ids = await p.evaluate(() => { const a = [...document.querySelectorAll('[id]')].map(e => e.id); return a.length - new Set(a).size; });
-    ok('[13] Clone de Kremer sans id, aucun id en double', clone && ids === 0, 'doublons : ' + ids);
+    ok('[13] Clone de Lenz sans id, aucun id en double', clone && ids === 0, 'doublons : ' + ids);
     await fin(p, 'avant après');
   }
 
@@ -327,16 +314,16 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
     await p.evaluate(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += 500) { scrollTo({ top: y, behavior: 'instant' }); await new Promise(r => setTimeout(r, 50)); } });
     await p.waitForTimeout(300);
     const inf = await p.evaluate(() => document.getAnimations().filter(a => a.playState === 'running' && a.effect && a.effect.getComputedTiming().iterations === Infinity).map(a => a.animationName || 'x'));
-    const caches = await p.evaluate(() => [...document.querySelectorAll('.vt .mq .ch, .vt .mq .s-page:not([hidden]) .s-c')].filter(e => parseFloat(getComputedStyle(e).opacity) < 0.99).length);
+    const caches = await p.evaluate(() => [...document.querySelectorAll('.vt .mq .ch, .vt .mq .m-page:not([hidden]) .m-c, .vt .mq .v-page:not([hidden]) .v-c')].filter(e => parseFloat(getComputedStyle(e).opacity) < 0.99).length);
     ok('[15] Mouvement réduit : pas d\'intro', intro);
     ok('[15] Mouvement réduit : aucune animation continue', inf.length === 0, inf.join(','));
     ok('[15] Mouvement réduit : tout visible', caches === 0, caches + ' éléments masqués');
-    await ouvrir(p, 'comptoir');
-    await p.click('[data-calque] [data-table="5"]'); const t = await p.evaluate(() => document.querySelector('[data-calque] [data-r="table"]').textContent);
-    await p.keyboard.press('Escape'); await ouvrir(p, 'fleurs');
-    const n = await p.evaluate(() => document.querySelectorAll('[data-calque] .f-tige').length);
-    await p.click('[data-calque] .f-choix[data-fleur="rose"]'); const n2 = await p.evaluate(() => document.querySelectorAll('[data-calque] .f-tige').length);
-    ok('[15] Mouvement réduit : outils utilisables', t.includes('Table 5') && n2 === n + 1, t);
+    await ouvrir(p, 'forno');
+    await p.click('[data-calque] [data-ing-btn="olives"]'); await p.click('[data-calque] [data-enfourner]'); await p.waitForTimeout(200);
+    const t = await p.evaluate(() => [document.querySelector('[data-calque] .mq-forno').dataset.etat, document.querySelectorAll('[data-calque] .p-ing.on').length].join());
+    await p.keyboard.press('Escape'); await ouvrir(p, 'thill');
+    await p.click('[data-calque] [data-metal-btn="jaune"]'); const n2 = await p.evaluate(() => document.querySelector('[data-calque] .mq-thill').dataset.metal);
+    ok('[15] Mouvement réduit : outils utilisables', t === 'cuit,1' && n2 === 'jaune', t + ' ' + n2);
     await fin(p, 'réduit');
   }
 
@@ -347,7 +334,7 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
     const r = await p.evaluate(() => ({ bg: getComputedStyle(document.body).backgroundColor, col: getComputedStyle(document.querySelector('.titre')).color, calque: getComputedStyle(document.querySelector('.calque')).display, halo: getComputedStyle(document.querySelector('.halo')).display, faq: document.querySelector('.faq-r').getBoundingClientRect().height, anim: document.getAnimations().filter(a => a.playState === 'running').length, mq: [...document.querySelectorAll('.vt .mq .ch')].filter(e => getComputedStyle(e).opacity !== '1').length }));
     ok('[16] Impression : fond blanc, texte sombre', r.bg === 'rgb(255, 255, 255)' && /rgb\(2[0-9], 2[0-9], 1[0-9]\)/.test(r.col), r.bg + ' ' + r.col);
     ok('[16] Impression : pas de calque, pas d\'animation, contenu visible', r.calque === 'none' && r.halo === 'none' && r.faq > 10 && r.anim === 0 && r.mq === 0, JSON.stringify(r));
-    await p.pdf({ path: require('path').join(require('os').tmpdir(), 'impression.pdf'), format: 'A4', printBackground: true });
+    if (MOTEUR === chromium) await p.pdf({ path: require('path').join(require('os').tmpdir(), 'impression.pdf'), format: 'A4', printBackground: true });
     await fin(p, 'impression');
   }
 
@@ -371,13 +358,13 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
   }
 
   // sans script, sur téléphone : on entre dans chaque boutique par le lien
-  for (const id of ['kremer', 'reuter', 'schmit', 'nova', 'comptoir', 'fleurs']) {
+  for (const id of ['lenz', 'becker', 'minett', 'vinyl', 'forno', 'thill']) {
     const p = await page({ js: false, w: 390, h: 844, attente: 300 });
     await p.evaluate(id => document.querySelector('.vt[data-vt="' + id + '"]').scrollIntoView({ block: 'center' }), id);
     await p.click('.vt[data-vt="' + id + '"] .vt-plaque [data-ouvrir]'); await p.waitForTimeout(300);
     const r = await p.evaluate(id => { const e = document.querySelector('.vt[data-vt="' + id + '"] .vt-ecran'), cs = getComputedStyle(e), m = e.querySelector('.mq'), rc = e.getBoundingClientRect(); return { pos: cs.position, w: Math.round(rc.width), haut: e.scrollHeight > e.clientHeight + 200, pages: m.querySelectorAll('[data-page]:not([hidden])').length, total: m.querySelectorAll('[data-page]').length, sortir: getComputedStyle(document.querySelector('.vt[data-vt="' + id + '"] .vt-sortir')).display }; }, id);
     const avant = await p.evaluate(id => document.querySelector('.vt[data-vt="' + id + '"] .vt-ecran').scrollTop, id);
-    await p.mouse.wheel(0, 900); await p.waitForTimeout(300);
+    await p.mouse.move(195, 500); await p.mouse.wheel(0, 900); await p.waitForTimeout(300);
     const apres = await p.evaluate(id => document.querySelector('.vt[data-vt="' + id + '"] .vt-ecran').scrollTop, id);
     await p.click('.vt[data-vt="' + id + '"] .vt-sortir a'); await p.waitForTimeout(200);
     const ferme = await p.evaluate(id => getComputedStyle(document.querySelector('.vt[data-vt="' + id + '"] .vt-ecran')).position !== 'fixed', id);
@@ -389,23 +376,23 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
   {
     const p = await page({ init: () => { delete Document.prototype.startViewTransition; } });
     const sans = await p.evaluate(() => typeof document.startViewTransition);
-    await ouvrir(p, 'nova');
+    await ouvrir(p, 'vinyl');
     const o = await p.evaluate(() => !document.querySelector('[data-calque]').hidden);
     await p.keyboard.press('Escape'); await p.waitForTimeout(300);
     ok('[18] Sans startViewTransition : repli sans erreur', sans === 'undefined' && o && p._errs.length === 0, p._errs.join('|'));
     await fin(p, 'sans vt');
     const q = await page();
     ok('[18] Avec View Transitions : API présente', await q.evaluate(() => typeof document.startViewTransition === 'function'));
-    await ouvrir(q, 'nova'); await q.keyboard.press('Escape'); await fin(q, 'avec vt');
+    await ouvrir(q, 'vinyl'); await q.keyboard.press('Escape'); await fin(q, 'avec vt');
   }
 
   // 19 : pause hors écran
   {
     const p = await page();
     await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await p.waitForTimeout(400);
-    const r = await p.evaluate(() => { const m = document.querySelector('.mq[data-mq="schmit"]'); return [m.dataset.actif, getComputedStyle(m.querySelector('.s-defile')).animationPlayState, getComputedStyle(document.querySelector('.mq-nova .n-nappe--a')).animationPlayState]; });
-    await p.evaluate(() => document.querySelector('.vt[data-vt="schmit"]').scrollIntoView({ block: 'center', behavior: 'instant' })); await p.waitForTimeout(500);
-    const s = await p.evaluate(() => { const m = document.querySelector('.mq[data-mq="schmit"]'); return [m.dataset.actif, getComputedStyle(m.querySelector('.s-defile')).animationPlayState]; });
+    const r = await p.evaluate(() => { const m = document.querySelector('.mq[data-mq="vinyl"]'); return [m.dataset.actif, getComputedStyle(m.querySelector('.v-disque')).animationPlayState, getComputedStyle(document.querySelector('.mq-minett .m-bulles circle')).animationPlayState]; });
+    await p.evaluate(() => document.querySelector('.vt[data-vt="vinyl"]').scrollIntoView({ block: 'center', behavior: 'instant' })); await p.waitForTimeout(800);
+    const s = await p.evaluate(() => { const m = document.querySelector('.mq[data-mq="vinyl"]'); return [m.dataset.actif, getComputedStyle(m.querySelector('.v-disque')).animationPlayState]; });
     ok('[19] Maquette hors écran en pause, reprise à l\'écran', r.join() === 'false,paused,paused' && s.join() === 'true,running', r.join() + ' / ' + s.join());
     await fin(p, 'pause');
   }
@@ -439,18 +426,27 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
     const ctx = await browser.newContext({ ...require('playwright').devices[dev] });
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.goto(URL); await p.waitForTimeout(2000);
-    await p.evaluate(() => document.querySelector('.vt[data-vt="comptoir"]').scrollIntoView({ block: 'center', behavior: 'instant' })); await p.waitForTimeout(300);
-    await p.locator('.vt[data-vt="comptoir"] .vt-cadre').tap(); await p.waitForTimeout(900);
-    const t = p.locator('[data-calque] [data-table="7"]'); await t.scrollIntoViewIfNeeded(); await t.tap(); await p.waitForTimeout(300);
-    const tab = await p.evaluate(() => document.querySelector('[data-calque] [data-r="table"]').textContent.replace(/\u00a0/g, ' '));
-    const rates = [];
-    await p.evaluate(() => document.querySelector('[data-calque] [data-scene-salle]').scrollIntoView({ block: 'center', behavior: 'instant' })); await p.waitForTimeout(200);
-    for (const a of [-30, 0, 60, 135, 210]) {
-      await p.evaluate(a => { SM.mq.comptoir.s.angle = a; SM.mq.comptoir.tourne() }, a); await p.waitForTimeout(700);
-      rates.push(...await p.evaluate(() => [...document.querySelectorAll('[data-calque] .c-plateau')].filter(pl => { const r = pl.getBoundingClientRect(); const e = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); const c = document.querySelector('[data-calque-cadre]').getBoundingClientRect(); return r.top >= c.top && r.bottom <= c.bottom && !(e && e.closest('[data-table]') === pl.parentNode) }).map(pl => pl.parentNode.dataset.table)));
+    await p.evaluate(() => document.querySelector('.vt[data-vt="forno"]').scrollIntoView({ block: 'center', behavior: 'instant' })); await p.waitForTimeout(300);
+    await p.locator('.vt[data-vt="forno"] .vt-cadre').tap(); await p.waitForTimeout(900);
+    const c = p.locator('[data-calque] [data-ing-btn="champi"]'); await c.scrollIntoViewIfNeeded(); await c.tap(); await p.waitForTimeout(200);
+    const e = p.locator('[data-calque] [data-enfourner]'); await e.scrollIntoViewIfNeeded(); await e.tap(); await p.waitForTimeout(3600);
+    const etat = await p.evaluate(() => [document.querySelector('[data-calque] [data-ing-btn="champi"]').getAttribute('aria-pressed'), document.querySelector('[data-calque] .mq-forno').dataset.etat].join());
+    await p.locator('[data-suiv]').tap(); await p.waitForTimeout(500);
+    const sc = p.locator('[data-calque] [data-scene-bague]'); await sc.scrollIntoViewIfNeeded(); const box = await sc.boundingBox();
+    const d0 = await p.evaluate(() => document.querySelector('[data-calque] .j-face').getAttribute('d'));
+    const y = box.y + box.height / 2;
+    if (MOTEUR === chromium) {
+      const cdp = await ctx.newCDPSession(p);
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: box.x + 60, y }] });
+      for (let i = 1; i <= 8; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: box.x + 60 + i * 18, y }] });
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    } else {
+      await p.evaluate(([x, y]) => { const sc = document.querySelector('[data-calque] [data-scene-bague]'); const ev = (t, dx) => sc.dispatchEvent(new PointerEvent(t, { bubbles: true, pointerId: 7, pointerType: 'touch', clientX: x + dx, clientY: y })); ev('pointerdown', 0); for (let i = 1; i <= 8; i++) ev('pointermove', i * 18); ev('pointerup', 144); }, [box.x + 60, y]);
     }
+    await p.waitForTimeout(900);
+    const d1 = await p.evaluate(() => document.querySelector('[data-calque] .j-face').getAttribute('d'));
     await p.locator('[data-sortir]').tap(); await p.waitForTimeout(300);
-    ok(`[tactile] ${dev} : ouverture au toucher, table touchée, tables atteignables à tout angle`, tab === 'Table 7, 4 places' && rates.length === 0 && await p.evaluate(() => document.querySelector('[data-calque]').hidden) && !errs.length, tab + ' / ratées : ' + rates.join(','));
+    ok(`[tactile] ${dev} : pizza garnie et cuite au toucher, bague qui pivote au doigt`, etat === 'true,cuit' && d0 !== d1 && await p.evaluate(() => document.querySelector('[data-calque]').hidden) && !errs.length, etat + ' / ' + (d0 !== d1));
     await ctx.close();
   }
 
@@ -462,31 +458,51 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
   }
   {
     const p = await page({ js: false, attente: 300 });
-    const n = await p.evaluate(() => [...document.querySelectorAll('.mq-fleurs .f-tige')].filter(t => t.getBoundingClientRect().height > 50).length);
-    ok('[client] Bouquet de Fleurs & Cie garni sans JS', n === 5, n + ' tiges'); await fin(p, 'bouquet sans js');
+    const n = await p.evaluate(() => [document.querySelector('.mq-thill .j-face').getAttribute('d').length > 10, document.querySelectorAll('.mq-minett [data-page]:not([hidden])').length, document.querySelectorAll('.mq-vinyl [data-page]:not([hidden])').length]);
+    ok('[client] Sans JS : bague dessinée, toutes les pages des maquettes Pro visibles', n.join() === 'true,4,4', n.join()); await fin(p, 'maquettes sans js');
     const q = await page({ attente: 300 });
-    const lh = await q.evaluate(() => { const t = document.querySelector('.mq-schmit .s-titre'), cs = getComputedStyle(t); return parseFloat(cs.lineHeight) / parseFloat(cs.fontSize) });
     const et = await q.evaluate(() => document.querySelectorAll('.etape')[2].textContent);
-    ok('[client] Garage : interligne ≥ 1,05 (accents dégagés)', lh >= 1.05, lh.toFixed(2));
     ok('[client] Méthode : plus de « lien privé »', !/lien privé/.test(await q.evaluate(() => document.body.textContent)) && et.includes('soumets'), et);
     // visites automatiques
-    await q.evaluate(() => document.querySelector('.vt[data-vt="schmit"]').scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await q.evaluate(() => document.querySelector('.vt[data-vt="minett"]').scrollIntoView({ block: 'center', behavior: 'instant' }));
     const pages = new Set();
-    for (let i = 0; i < 20; i++) { await q.waitForTimeout(600); pages.add(await q.evaluate(() => [...document.querySelectorAll('.mq-schmit [data-page]')].find(p => !p.hidden).dataset.page)); }
-    ok('[client] La vitrine du garage fait défiler ses pages seule', pages.size >= 3, [...pages].join(','));
-    await q.evaluate(() => document.querySelector('.vt[data-vt="kremer"]').scrollIntoView({ block: 'center', behavior: 'instant' }));
-    let pans = new Set(); for (let i = 0; i < 16; i++) { await q.waitForTimeout(600); pans.add(await q.evaluate(() => document.querySelector('.mq-kremer').style.getPropertyValue('--pan'))); }
-    ok('[client] La vitrine Kremer fait défiler sa page seule', pans.size >= 3, [...pans].join(','));
-    await q.evaluate(() => document.querySelector('.vt[data-vt="fleurs"]').scrollIntoView({ block: 'center', behavior: 'instant' }));
-    let tg = new Set(); for (let i = 0; i < 16; i++) { await q.waitForTimeout(600); tg.add(await q.evaluate(() => document.querySelectorAll('.mq-fleurs .f-tige').length)); }
-    await q.click('.vt[data-vt="fleurs"] .vt-cadre'); await q.waitForTimeout(700);
-    const apres = await q.evaluate(() => [document.querySelectorAll('[data-calque] .f-tige').length, document.querySelector('[data-calque] .mq-fleurs').style.getPropertyValue('--pan')]);
-    ok('[client] Fleurs : le bouquet se compose seul, puis se remet à zéro à l\'ouverture', tg.size >= 3 && apres[0] === 5 && apres[1] === '0px', [...tg].join(',') + ' → ' + apres.join(' '));
+    for (let i = 0; i < 28; i++) { await q.waitForTimeout(600); pages.add(await q.evaluate(() => [...document.querySelectorAll('.mq-minett [data-page]')].find(p => !p.hidden).dataset.page)); }
+    ok('[client] La vitrine Minett fait défiler ses pages seule', pages.size >= 3, [...pages].join(','));
+    await q.evaluate(() => document.querySelector('.vt[data-vt="lenz"]').scrollIntoView({ block: 'center', behavior: 'instant' }));
+    let pans = new Set(); for (let i = 0; i < 20; i++) { await q.waitForTimeout(600); pans.add(await q.evaluate(() => document.querySelector('.mq-lenz').style.getPropertyValue('--pan') + '|' + document.querySelector('.mq-lenz').dataset.couche)); }
+    ok('[client] La vitrine Lenz explore son bonbon et fait défiler sa page seule', pans.size >= 4, [...pans].join(','));
+    await q.evaluate(() => document.querySelector('.vt[data-vt="forno"]').scrollIntoView({ block: 'center', behavior: 'instant' }));
+    let tg = new Set(); for (let i = 0; i < 18; i++) { await q.waitForTimeout(600); tg.add(await q.evaluate(() => document.querySelectorAll('.mq-forno .p-ing.on').length + document.querySelector('.mq-forno').dataset.etat)); }
+    await q.click('.vt[data-vt="forno"] .vt-cadre'); await q.waitForTimeout(700);
+    const apres = await q.evaluate(() => [document.querySelectorAll('[data-calque] .p-ing.on').length, document.querySelector('[data-calque] .mq-forno').dataset.etat, document.querySelector('[data-calque] .mq-forno').style.getPropertyValue('--pan')]);
+    ok('[client] Forno : la pizza se compose seule, puis se remet à zéro à l\'ouverture', tg.size >= 3 && apres.join() === '0,cru,0px', [...tg].join(',') + ' → ' + apres.join(' '));
     await fin(q, 'visites');
     const rm = await page({ reduit: true });
-    await rm.evaluate(() => document.querySelector('.vt[data-vt="schmit"]').scrollIntoView({ block: 'center', behavior: 'instant' })); await rm.waitForTimeout(6000);
-    ok('[client] Pas de visite automatique en mouvement réduit', await rm.evaluate(() => [...document.querySelectorAll('.mq-schmit [data-page]')].find(p => !p.hidden).dataset.page === 'atelier'));
+    await rm.evaluate(() => document.querySelector('.vt[data-vt="minett"]').scrollIntoView({ block: 'center', behavior: 'instant' })); await rm.waitForTimeout(7000);
+    ok('[client] Pas de visite automatique en mouvement réduit', await rm.evaluate(() => [...document.querySelectorAll('.mq-minett [data-page]')].find(p => !p.hidden).dataset.page === 'bieres'));
     await fin(rm, 'visites réduit');
+  }
+
+  // devis en dix secondes, prix du Pro
+  {
+    const p = await page();
+    await p.evaluate(() => document.querySelector('#devis').scrollIntoView({ behavior: 'instant' }));
+    const lire = () => p.evaluate(() => [document.querySelector('[data-devis-formule]').textContent, document.querySelector('[data-devis-amp]').getAttribute('aria-label')]);
+    const r0 = await lire();
+    await p.click('[data-besoin="pages"]'); await p.waitForTimeout(800);
+    const r1 = await lire(); const px1 = await p.evaluate(() => document.querySelector('[data-devis-prix]').textContent.replace(/\s/g, ' '));
+    await p.click('[data-besoin="resa"]'); await p.click('[data-besoin="maintenance"]'); await p.waitForTimeout(800);
+    const r2 = await lire(); const px2 = await p.evaluate(() => [document.querySelector('[data-devis-prix]').textContent.replace(/\s/g, ' '), document.querySelector('[data-devis-maint]').textContent.replace(/\s/g, ' '), document.querySelector('[data-devis-ex]').dataset.ouvrir]);
+    await p.click('[data-besoin="langues2"]'); await p.click('[data-besoin="langues4"]');
+    const excl = await p.evaluate(() => [document.querySelector('[data-besoin="langues2"]').getAttribute('aria-pressed'), document.querySelector('[data-besoin="langues4"]').getAttribute('aria-pressed')].join());
+    const mail = await p.evaluate(() => decodeURIComponent(document.querySelector('[data-devis-mail]').getAttribute('href')).replace(/[\u00a0\u202f]/g, ' '));
+    ok('[devis] Formule, ampoules et prix suivent les besoins', r0[0] === 'Vitrine' && r1[0] === 'Vitrine Pro' && px1 === '549 €' && r2[0] === 'Sur-mesure' && px2[0] === '599 €' && px2[1] === '+ 19 € par mois' && r2[1] === 'Niveau 3 sur 3' && px2[2] === 'forno', [r0, r1, px1, r2, px2].join(' | '));
+    ok('[devis] Deux langues et quatre langues s\'excluent, mailto complet', excl === 'false,true' && mail.includes('Formule proposée : Sur-mesure') && mail.includes('Réservations ou rendez-vous'), excl);
+    await p.click('[data-devis-ex]'); await p.waitForTimeout(800);
+    ok('[devis] L\'exemple ouvre la boutique correspondante', await p.evaluate(() => !document.querySelector('[data-calque]').hidden && document.querySelector('[data-calque-cadre] .mq').dataset.mq === 'forno'));
+    const prix = await p.evaluate(() => [...document.querySelectorAll('.tarif-prix, .plaque-prix')].map(e => e.textContent.replace(/\s/g, ' ')));
+    ok('[prix] Vitrine Pro à 549 €, partout', prix.filter(x => x === '549 €').length === 2 && !prix.includes('449 €'), prix.join(','));
+    await fin(p, 'devis');
   }
 
   // 21 : poids
@@ -511,7 +527,7 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
     ok('[règle 9] Typographie française (texte sans JS)', fautes.length === 0, fautes.slice(0, 5).join(' | '));
     await fin(p, 'typo');
     const q = await page({ q: '?heure=15:47' });
-    await q.evaluate(()=>SM.ouvrir('comptoir'));await q.waitForTimeout(800);await q.evaluate(()=>document.querySelector('[data-calque] [data-confirmer]').click());
+    await q.evaluate(()=>SM.ouvrir('thill'));await q.waitForTimeout(800);await q.evaluate(()=>document.querySelector('[data-calque] [data-jour="0"]').click());await q.evaluate(()=>document.querySelector('[data-calque] [data-heure="10:00"]').click());await q.evaluate(()=>document.querySelector('[data-calque] [data-confirmer]').click());
     const t2 = await q.evaluate(() => document.body.innerText + document.querySelector('[data-calque]').innerText);
     const f2 = [];
     for (const m of t2.matchAll(/[^\s\u00a0\u202f]( )([;:!?»])/g)) f2.push(t2.slice(Math.max(0, m.index - 20), m.index + 3));

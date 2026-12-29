@@ -1,96 +1,100 @@
-<div class="mq mq-schmit" data-mq="schmit" data-actif="false">
-  <header class="s-nav">
-    <span class="s-logo"><span class="s-logo-barre" aria-hidden="true"></span><span data-nom-commerce>Garage Schmit</span></span>
-    <div class="s-onglets" role="tablist" aria-label="Pages du site">
-      <button type="button" role="tab" aria-selected="true" data-onglet="atelier">Atelier</button>
-      <button type="button" role="tab" aria-selected="false" data-onglet="services">Services</button>
-      <button type="button" role="tab" aria-selected="false" data-onglet="occasions">Occasions</button>
-      <button type="button" role="tab" aria-selected="false" data-onglet="avis">Avis</button>
+<div class="mq mq-minett" data-mq="minett" data-actif="false" data-biere="ambree">
+  <header class="m-nav">
+    <span class="m-logo"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#C2562B"/><path d="M12 34V20h5l2-8h6l2 8h5v14z" fill="#1A1614"/><rect x="20" y="16" width="4" height="6" fill="#E39B2D"/></svg><span data-nom-commerce>Brasserie Minett</span></span>
+    <div class="m-onglets" role="tablist" aria-label="Pages du site">
+      <button type="button" role="tab" aria-selected="true" data-onglet="bieres">Bières</button>
+      <button type="button" role="tab" aria-selected="false" data-onglet="brasserie">Brasserie</button>
+      <button type="button" role="tab" aria-selected="false" data-onglet="agenda">Agenda</button>
+      <button type="button" role="tab" aria-selected="false" data-onglet="taproom">Taproom</button>
     </div>
-    <button type="button" class="s-appel" data-demo="appel">Appeler</button>
+    <button type="button" class="m-appel" data-demo="appel">Appeler</button>
   </header>
-  <div class="s-scene">
-    <span class="s-volet" aria-hidden="true"></span>
+  <div class="m-scene">
+    <span class="m-volet" aria-hidden="true"></span>
 
-    <section class="s-page" data-page="atelier" role="tabpanel">
-      <div class="s-hero">
-        <div class="s-hero-txt">
-          <p class="s-sur s-c" style="--i:0">Atelier toutes marques, Differdange</p>
-          <h1 class="s-titre s-c" style="--i:1">Réparé juste. Rendu à l'heure.</h1>
-          <p class="s-intro s-c" style="--i:2">Diagnostic, entretien et carrosserie. Le devis est signé avant le premier boulon, et le prix annoncé est le prix payé.</p>
-          <div class="s-actions s-c" style="--i:3"><button type="button" class="s-btn" data-demo="rdv">Demander un devis</button><button type="button" class="s-btn s-btn--trait" data-onglet-lien="occasions">Voir les occasions</button></div>
+    <section class="m-page" data-page="bieres" role="tabpanel">
+      <div class="m-hero">
+        <div class="m-usine" aria-hidden="true">{{MINETT_USINE}}</div>
+        <div class="m-braises" aria-hidden="true"><i style="--x:12%;--d:0s"></i><i style="--x:30%;--d:1.4s"></i><i style="--x:58%;--d:.7s"></i><i style="--x:74%;--d:2.1s"></i><i style="--x:90%;--d:1s"></i></div>
+        <div class="m-hero-txt">
+          <p class="m-sur m-c" style="--i:0">Microbrasserie, Esch-sur-Alzette</p>
+          <h1 class="m-titre m-c" style="--i:1">Brassée au pays du fer.</h1>
+          <p class="m-intro m-c" style="--i:2">Quatre bières brassées à cinq cents mètres des hauts-fourneaux de Belval. Choisissez la vôtre : on vous la sert.</p>
+          <ul class="m-bieres m-c" style="--i:3">
+            <li><button type="button" data-biere-btn="blonde" aria-pressed="false"><i style="--c:#E9A93A"></i><b>Belval</b><span>Blonde, 5,2 %</span></button></li>
+            <li><button type="button" data-biere-btn="ambree" aria-pressed="true"><i style="--c:#B8561E"></i><b>Rout Äerd</b><span>Ambrée, 6,1 %</span></button></li>
+            <li><button type="button" data-biere-btn="ipa" aria-pressed="false"><i style="--c:#D98A26"></i><b>Hauts-Fourneaux</b><span>IPA, 6,8 %</span></button></li>
+            <li><button type="button" data-biere-btn="stout" aria-pressed="false"><i style="--c:#2B140C"></i><b>Schmelz</b><span>Stout, 7,4 %</span></button></li>
+          </ul>
         </div>
-        <div class="s-voiture" aria-hidden="true">
-          <svg viewBox="0 0 600 260">
-            <defs><clipPath id="s-carrosserie"><path d="M40 196V176q2-16 30-20l98-10q46-42 122-48h90q50 2 94 44l66 10q32 6 34 28v16z"/></clipPath></defs>
-            <ellipse class="s-phare-halo" cx="610" cy="168" rx="50" ry="20" fill="#F2A33A"/>
-            <g class="s-reflet-g" clip-path="url(#s-carrosserie)"><rect class="s-reflet" x="-120" y="80" width="60" height="140" fill="#fff" transform="skewX(-20)"/></g>
-            <g fill="none" stroke="#EEF0F2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path class="s-trait" pathLength="1" d="M40 196V176q2-16 30-20l98-10q46-42 122-48h90q50 2 94 44l66 10q32 6 34 28v16"/>
-              <path class="s-trait" pathLength="1" style="--t:.3s" d="M190 146q36-32 100-36h82q40 2 74 34z"/>
-              <path class="s-trait" pathLength="1" style="--t:.5s" d="M318 110l-3 36M200 152v36M446 150v38"/>
-              <path class="s-trait" pathLength="1" style="--t:.7s" d="M226 166h16M354 166h16"/>
-              <circle class="s-trait" pathLength="1" style="--t:.9s" cx="150" cy="196" r="34"/><circle class="s-trait" pathLength="1" style="--t:1s" cx="462" cy="196" r="34"/>
-              <circle class="s-trait" pathLength="1" style="--t:1.2s" cx="150" cy="196" r="14"/><circle class="s-trait" pathLength="1" style="--t:1.3s" cx="462" cy="196" r="14"/>
-              <path class="s-trait" pathLength="1" style="--t:1.5s" d="M10 232h580" stroke-opacity=".3"/>
-            </g>
-            <path class="s-phare" d="M550 160l22 4v9l-22-2z" fill="#F2A33A"/>
-            <path class="s-feu" d="M40 172h10v12H40z" fill="#E0492F"/>
-          </svg>
+        <div class="m-service m-c" style="--i:2">
+          <div class="m-verre-zone">
+            <svg class="m-verre" viewBox="0 0 220 340" aria-hidden="true">
+              <defs><clipPath id="m-pinte"><path d="M34 30h152l-14 280q-1 12-13 12H61q-12 0-13-12z"/></clipPath></defs>
+              <g clip-path="url(#m-pinte)">
+                <rect x="0" y="0" width="220" height="340" fill="#FFF6E0" opacity=".06"/>
+                <g class="m-liquide"><rect x="0" y="70" width="220" height="270" class="m-biere-fond"/><rect x="0" y="70" width="70" height="270" fill="#fff" opacity=".08"/>
+                  <g class="m-bulles" fill="#FFF6E0">{{MINETT_BULLES}}</g>
+                  <g class="m-mousse" fill="#FFF6E0"><circle cx="30" cy="70" r="22"/><circle cx="70" cy="62" r="26"/><circle cx="112" cy="66" r="24"/><circle cx="152" cy="60" r="26"/><circle cx="192" cy="68" r="22"/><rect x="0" y="62" width="220" height="24"/></g>
+                </g>
+              </g>
+              <path d="M34 30h152l-14 280q-1 12-13 12H61q-12 0-13-12z" fill="none" stroke="#FFF6E0" stroke-opacity=".55" stroke-width="3"/>
+              <path d="M52 52l10 240" stroke="#fff" stroke-opacity=".25" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <dl class="m-fiche">
+            <div><dt>Amertume</dt><dd><i class="m-jauge" data-j="ibu"></i><b data-v="ibu">28</b> IBU</dd></div>
+            <div><dt>Alcool</dt><dd><i class="m-jauge" data-j="abv"></i><b data-v="abv">6,1</b> %</dd></div>
+            <div><dt>Couleur</dt><dd><i class="m-jauge" data-j="ebc"></i><b data-v="ebc">32</b> EBC</dd></div>
+          </dl>
+          <p class="m-note" data-note aria-live="polite">Malt caramel, écorce d'orange, une rondeur de pain grillé.</p>
         </div>
       </div>
-      <div class="s-tableau">
-        <div class="s-jauge s-c" style="--i:2">
-          <svg viewBox="0 0 300 250" aria-hidden="true">{{JAUGE}}</svg>
-          <p class="s-jauge-leg"><b>52</b> ans d'atelier à Differdange</p>
-        </div>
-        <div class="s-chiffre s-c" style="--i:3"><b class="s-compte" data-compte="9">9</b><span>mécaniciens diplômés</span></div>
-        <div class="s-chiffre s-c" style="--i:4"><b><span class="s-compte" data-compte="24">24</span> h</b><span>pour recevoir votre devis</span></div>
-      </div>
-      <div class="s-bandeau" aria-hidden="true"><div class="s-defile"><span>Vidange</span><span>Freins</span><span>Pneus été et hiver</span><span>Climatisation</span><span>Diagnostic</span><span>Carrosserie</span><span>Contrôle technique</span><span>Distribution</span><span>Vidange</span><span>Freins</span><span>Pneus été et hiver</span><span>Climatisation</span><span>Diagnostic</span><span>Carrosserie</span><span>Contrôle technique</span><span>Distribution</span></div></div>
-      <p class="sr">Vidange, freins, pneus été et hiver, climatisation, diagnostic, carrosserie, contrôle technique, distribution.</p>
     </section>
 
-    <section class="s-page" data-page="services" role="tabpanel">
-      <h2 class="s-h2 s-c" style="--i:0">Ce qu'on fait, et ce que ça coûte.</h2>
-      <ul class="s-services">
-        <li class="s-c" style="--i:1"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="s-ico" pathLength="1" d="M30 6a10 10 0 0 0-9 14L7 34a4 4 0 0 0 6 6l14-14a10 10 0 0 0 14-9l-6 6-6-2-2-6z"/></svg><h3>Entretien toutes marques</h3><p>Vidange, filtres, révision constructeur. La garantie de votre voiture est conservée.</p><b>dès 129 €</b></li>
-        <li class="s-c" style="--i:2"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="s-ico" pathLength="1" cx="24" cy="24" r="17"/><circle class="s-ico" pathLength="1" cx="24" cy="24" r="6"/><path class="s-ico" pathLength="1" d="M24 7v11M24 30v11M7 24h11M30 24h11"/></svg><h3>Pneus et géométrie</h3><p>Montage, équilibrage, parallélisme, gardiennage de vos pneus d'hiver.</p><b>dès 49 €</b></li>
-        <li class="s-c" style="--i:3"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="s-ico" pathLength="1" d="M6 34l6-16h24l6 16zM6 34v6h36v-6M14 18l4-8h12l4 8"/></svg><h3>Carrosserie</h3><p>Rayures, bosses, pare-brise. Nous traitons directement avec votre assurance.</p><b>sur devis</b></li>
-        <li class="s-c" style="--i:4"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="s-ico" pathLength="1" d="M26 4L10 28h12l-2 16 16-24H24z"/></svg><h3>Diagnostic électronique</h3><p>Voyant allumé ? Lecture complète des calculateurs et explication en clair.</p><b>59 €</b></li>
+    <section class="m-page" data-page="brasserie" role="tabpanel">
+      <h2 class="m-h2 m-c" style="--i:0">Du grain au verre.</h2>
+      <ol class="m-etapes">
+        <li class="m-c" style="--i:1"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="m-ico" pathLength="1" d="M24 6c6 6 6 14 0 20-6-6-6-14 0-20zM24 26c6 6 6 14 0 20-6-6-6-14 0-20zM10 16c8 0 12 4 14 10-8 0-12-4-14-10zM38 16c-8 0-12 4-14 10 8 0 12-4 14-10z"/></svg><b>Le malt</b><span>Orge maltée en Lorraine, concassée chaque matin.</span></li>
+        <li class="m-c" style="--i:2"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="m-ico" pathLength="1" d="M10 12h28v24a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6zM6 18h4M38 18h4M18 6v6M30 6v6"/></svg><b>Le brassage</b><span>Quatre heures en cuve, houblonnage à la main.</span></li>
+        <li class="m-c" style="--i:3"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="m-ico" pathLength="1" d="M20 6h8v24a8 8 0 1 1-8 0zM24 30v6M32 12h6M32 18h4M32 24h6"/></svg><b>La fermentation</b><span>Trois semaines à température contrôlée.</span></li>
+        <li class="m-c" style="--i:4"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="m-ico" pathLength="1" d="M12 8h24q4 16 0 32H12q-4-16 0-32zM10 18h28M10 30h28"/></svg><b>Le fût</b><span>Servie au taproom ou en bouteille de 33 cl.</span></li>
+      </ol>
+      <div class="m-chiffres">
+        <div class="m-c" style="--i:5"><b><span data-compte="12000">12 000</span></b><span>litres brassés par an</span></div>
+        <div class="m-c" style="--i:6"><b><span data-compte="4">4</span></b><span>cuves de fermentation</span></div>
+        <div class="m-c" style="--i:7"><b><span data-compte="21">21</span> j</b><span>de garde minimum</span></div>
+      </div>
+    </section>
+
+    <section class="m-page" data-page="agenda" role="tabpanel">
+      <h2 class="m-h2 m-c" style="--i:0">Ce qui se passe au taproom.</h2>
+      <ul class="m-agenda">
+        <li class="m-c" style="--i:1"><span class="m-date"><b>16</b>janv.</span><div><h3>Concert : les Hauts-Fourneaux</h3><p>Rock lourd et bière brune, dès 20 h. Entrée libre.</p></div></li>
+        <li class="m-c" style="--i:2"><span class="m-date"><b>22</b>janv.</span><div><h3>Quiz du jeudi</h3><p>Six questions sur le Minett, la tournée offerte à l'équipe gagnante.</p></div></li>
+        <li class="m-c" style="--i:3"><span class="m-date"><b>31</b>janv.</span><div><h3>Visite de la brasserie</h3><p>Une heure en salle de brassage, trois dégustations, 15 €.</p></div></li>
+        <li class="m-c" style="--i:4"><span class="m-date"><b>7</b>févr.</span><div><h3>Stout et fromages</h3><p>Accords avec la fromagerie voisine, sur réservation.</p></div></li>
       </ul>
     </section>
 
-    <section class="s-page" data-page="occasions" role="tabpanel">
-      <h2 class="s-h2 s-c" style="--i:0">Occasions révisées à l'atelier.</h2>
-      <p class="s-garantie s-c" style="--i:1">Garantie 12 mois sur chaque véhicule</p>
-      <ul class="s-occasions">
-        {{OCCASIONS}}
-      </ul>
-    </section>
-
-    <section class="s-page" data-page="avis" role="tabpanel">
-      <div class="s-avis">
-        <div class="s-note s-c" style="--i:0">
-          <b>4,9</b>
-          <span class="s-etoiles" aria-label="4,9 sur 5"><span class="s-etoiles-fond">★★★★★</span><span class="s-etoiles-plein" aria-hidden="true">★★★★★</span></span>
-          <p>Sur 212 avis clients</p>
+    <section class="m-page" data-page="taproom" role="tabpanel">
+      <div class="m-tap">
+        <div>
+          <h2 class="m-h2 m-c" style="--i:0">Douze becs à la pression.</h2>
+          <p class="m-intro m-c" style="--i:1">Nos quatre bières, nos brassins éphémères et deux invitées de la Grande Région. Planches de charcuterie et frites maison.</p>
+          <p class="m-happy m-c" style="--i:2">Happy hour du mardi au jeudi, de 17 h à 19 h</p>
         </div>
-        <div class="s-barres s-c" style="--i:1">
-          <div><span>Devis respecté</span><i style="--v:.98"></i><b>98 %</b></div>
-          <div><span>Délais tenus</span><i style="--v:.94"></i><b>94 %</b></div>
-          <div><span>Accueil</span><i style="--v:.97"></i><b>97 %</b></div>
-        </div>
-      </div>
-      <div class="s-temoins s-c" style="--i:2" aria-live="polite">
-        <blockquote class="s-temoin actif"><p>Devis envoyé le soir même, voiture prête le lendemain à 17 h comme promis. Pas un euro de plus que prévu.</p><footer>Nadia, Differdange</footer></blockquote>
-        <blockquote class="s-temoin"><p>Ils m'ont expliqué ce qui pouvait attendre et ce qui ne pouvait pas. On se sent respecté, pas pressé.</p><footer>Tom, Pétange</footer></blockquote>
-        <blockquote class="s-temoin"><p>Mon utilitaire est passé au contrôle technique sans une remarque. Je leur confie toute la flotte.</p><footer>Carlos, Esch-sur-Alzette</footer></blockquote>
+        <dl class="m-horaires m-c" style="--i:3">
+          <div><dt>Mardi au jeudi</dt><dd>16 h à minuit</dd></div>
+          <div><dt>Vendredi et samedi</dt><dd>14 h à 1 h</dd></div>
+          <div><dt>Dimanche</dt><dd>14 h à 21 h</dd></div>
+          <div><dt>Lundi</dt><dd>Fermé</dd></div>
+        </dl>
       </div>
     </section>
   </div>
-  <footer class="s-pied">
-    <p><b data-nom-commerce>Garage Schmit</b>Rue Émile Mark, Differdange</p>
-    <p><b>Atelier</b>Lundi au vendredi, 7 h 30 à 18 h. Samedi, 8 h à 12 h</p>
+  <footer class="m-pied">
+    <p><b data-nom-commerce>Brasserie Minett</b>Rue du Canal, Esch-sur-Alzette</p>
+    <p>L'abus d'alcool est dangereux pour la santé. À consommer avec modération.</p>
   </footer>
 </div>

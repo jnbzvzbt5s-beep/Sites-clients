@@ -7,16 +7,15 @@
   function pan(root,px){root.style.setProperty('--pan',Math.round(Math.max(0,Math.min(panMax(root),px)))+'px')}
   function versSection(root,sel,marge){var el=$(sel,root);if(!el)return;var y=(el.getBoundingClientRect().top-root.getBoundingClientRect().top)/k(root);pan(root,y-(marge||24))}
   function onglet(root,id){var m=SM.mq[root.getAttribute('data-mq')];if(m&&m.o)m.o.montrer(id,true)}
+  function clic(r,sel){var b=$(sel,r);if(b)b.click()}
+  function M(r){return SM.mq[r.getAttribute('data-mq')]}
   var V={
-    kremer:[[2400,function(r){pan(r,0)}],[3200,function(r){versSection(r,'.k-pains')}],[3200,function(r){versSection(r,'.k-infos')}],[2800,function(r){pan(r,1e5)}]],
-    reuter:[[2400,function(r){pan(r,0)}],[3200,function(r){versSection(r,'.r-corps')}],[2800,function(r){versSection(r,'.r-offre')}],[2800,function(r){versSection(r,'.r-equipe')}],[2400,function(r){pan(r,1e5)}]],
-    schmit:[[4600,function(r){onglet(r,'atelier')}],[3400,function(r){onglet(r,'services')}],[3400,function(r){onglet(r,'occasions')}],[3800,function(r){onglet(r,'avis')}]],
-    nova:[[4200,function(r){onglet(r,'salon')}],[3400,function(r){onglet(r,'prestations')}],[2000,function(r){onglet(r,'galerie')}],[1800,function(r){var b=$('[data-gal="1"]',r);b&&b.click()}],[3400,function(r){onglet(r,'equipe')}]],
-    comptoir:[[2800,function(r){SM.visiteReset(r)}],[1600,function(r){versSection(r,'.c-resa')}],[1300,function(r){var m=SM.mq.comptoir;m.s.angle=0;m.tourne()}],[1500,function(r){SM.mq.comptoir.choisir(7)}],
-      [1500,function(r){var m=SM.mq.comptoir,b=$$('.c-cren',r).filter(function(x){return !x.disabled})[4];if(b)b.click()}],[1400,function(r){var m=SM.mq.comptoir;m.s.angle=40;m.tourne()}],[1800,function(r){$('[data-confirmer]',r).click()}],[3000,function(r){versSection(r,'.c-soir')}]],
-    fleurs:[[2200,function(r){SM.visiteReset(r)}],[1400,function(r){versSection(r,'.f-scene')}],
-      [900,function(r){$('.f-choix[data-fleur="tulipe"]',r).click()}],[900,function(r){$('.f-choix[data-fleur="pivoine"]',r).click()}],[900,function(r){$('.f-choix[data-fleur="rose"]',r).click()}],[1300,function(r){$('.f-choix[data-fleur="renoncule"]',r).click()}],
-      [1600,function(r){emb(r,'lin')}],[1600,function(r){emb(r,'vase')}],[1800,function(r){emb(r,'kraft');$('[data-commander]',r).click()}],[2400,function(r){versSection(r,'.f-compos')}]]
+    lenz:[[2400,function(r){SM.visiteReset(r)}],[1700,function(r){M(r).choisir(r,'coque')}],[1700,function(r){M(r).choisir(r,'coeur')}],[1700,function(r){M(r).choisir(r,'praline')}],[2800,function(r){versSection(r,'.l-collection')}],[2600,function(r){versSection(r,'.l-ateliers')}],[2400,function(r){pan(r,1e5)}]],
+    becker:[[2600,function(r){SM.visiteReset(r)}],[2000,function(r){versSection(r,'.b-vins')}],[1800,function(r){M(r).plat(r,'judd')}],[1800,function(r){M(r).plat(r,'fromage')}],[1800,function(r){M(r).plat(r,'apero')}],[2600,function(r){versSection(r,'.b-degustation')}],[2200,function(r){pan(r,1e5)}]],
+    minett:[[3400,function(r){onglet(r,'bieres')}],[1700,function(r){M(r).servir('blonde',true)}],[1700,function(r){M(r).servir('stout',true)}],[1700,function(r){M(r).servir('ipa',true)}],[3200,function(r){onglet(r,'brasserie')}],[3000,function(r){onglet(r,'agenda')}],[3000,function(r){onglet(r,'taproom')}]],
+    vinyl:[[3600,function(r){onglet(r,'platine')}],[1700,function(r){M(r).suivant()}],[1700,function(r){M(r).suivant()}],[2400,function(r){onglet(r,'bacs')}],[1200,function(r){clic(r,'.v-poch:nth-child(1) .v-carte')}],[1200,function(r){clic(r,'.v-poch:nth-child(4) .v-carte')}],[1600,function(r){M(r).genre('jazz')}],[1600,function(r){M(r).genre('tous')}],[3000,function(r){onglet(r,'concerts')}],[3000,function(r){onglet(r,'atelier')}]],
+    forno:[[2600,function(r){SM.visiteReset(r)}],[1500,function(r){versSection(r,'.p-atelier')}],[700,function(r){clic(r,'[data-ing-btn="mozza"]')}],[700,function(r){clic(r,'[data-ing-btn="salami"]')}],[700,function(r){clic(r,'[data-ing-btn="champi"]')}],[700,function(r){clic(r,'[data-ing-btn="roquette"]')}],[900,function(r){clic(r,'[data-ing-btn="olives"]')}],[3800,function(r){clic(r,'[data-enfourner]')}],[1400,function(r){clic(r,'[data-creneau]')}],[2400,function(r){clic(r,'[data-commander]')}],[2600,function(r){versSection(r,'.p-carte')}]],
+    thill:[[2600,function(r){SM.visiteReset(r)}],[1800,function(r){clic(r,'[data-metal-btn="jaune"]')}],[1800,function(r){clic(r,'[data-pierre-btn="rubis"]')}],[1800,function(r){clic(r,'[data-carat-btn="1"]')}],[1800,function(r){clic(r,'[data-metal-btn="blanc"]');clic(r,'[data-pierre-btn="emeraude"]')}],[1800,function(r){var i=$('[data-gravure]',r);if(i){i.value='Pour toujours';i.dispatchEvent(new Event('input',{bubbles:true}))}}],[2400,function(r){versSection(r,'.j-rdv')}],[1300,function(r){clic(r,'[data-jour="1"]')}],[1200,function(r){clic(r,'[data-heure="14:00"]')}],[2600,function(r){clic(r,'[data-confirmer]')}],[2600,function(r){versSection(r,'.j-creations')}]]
   };
   function emb(r,v){var i=$('input[value="'+v+'"]',r);if(i){i.checked=true;i.dispatchEvent(new Event('change',{bubbles:true}))}}
   SM.visiteReset=function(root,garderPan){
@@ -24,9 +23,10 @@
     if(!garderPan)root.style.setProperty('--pan','0px');
     var id=root.getAttribute('data-mq'),m=SM.mq[id];if(!m)return;
     try{
-      if(id==='comptoir'&&m.s){var s=m.s;s.table=null;s.heure=null;s.angle=-30;s.ok=false;s.cv=2;s.jour=0;$('[data-manque]',root).textContent='';m.tourne();m.maj()}
-      if(id==='fleurs'&&m.preremplir)m.preremplir();
-      if(id==='nova'){var rb=$('.n-ruban',root);if(rb)rb.scrollLeft=0}
+      if(id==='lenz')m.choisir(root,'ganache');
+      if(id==='becker'&&m.raz)m.raz(root);
+      if(id==='minett'&&m.servir)m.servir('ambree',false);
+      if((id==='vinyl'||id==='forno'||id==='thill')&&m.raz)m.raz();
     }catch(err){}
   };
   SM.module('visite',function(){

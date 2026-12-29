@@ -1,58 +1,83 @@
-/* ===== M2 REUTER : l'édition de luxe ===== */
-.mq-reuter{--velin:#FBF8F1;--encre:#15171A;--laiton:#A8844A;--bord:#6E2B34;--pierre:#8C8A84;background:var(--velin);color:var(--encre);font-family:ui-serif,Georgia,'Times New Roman',serif;font-size:17px;line-height:1.7}
-.mq-reuter .r-titre,.mq-reuter .r-titre2,.mq-reuter .r-h,.mq-reuter .r-offre-t,.mq-reuter .r-logo,.mq-reuter .r-pied-nom,.mq-reuter .r-nom{font-family:var(--fraunces);font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0;font-weight:300}
-.r-sc{font-variant-caps:all-small-caps;letter-spacing:.09em;color:var(--pierre);font-size:17px}
-.r-nav{display:flex;align-items:center;gap:22px;padding:24px 64px;border-bottom:1px solid rgba(21,23,26,.12)}
-.r-mono{white-space:nowrap;flex:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--laiton);display:flex;align-items:center;justify-content:center;font-family:var(--fraunces);font-weight:400;font-size:14px;color:var(--laiton);letter-spacing:0}
-.r-mono i{font-style:italic;color:var(--bord)}
-.r-logo{font-size:22px;margin-right:auto;letter-spacing:.01em}
-.r-liens{display:flex;gap:30px;font-variant-caps:all-small-caps;letter-spacing:.1em;font-size:17px}
-.r-rdv{padding:10px 20px;border:1px solid var(--laiton);color:var(--encre);font-variant-caps:all-small-caps;letter-spacing:.1em;font-size:16px}
-.r-hero{padding:92px 64px 40px;text-align:center}
-.r-titre{font-size:82px;line-height:1.04;letter-spacing:-.02em;max-width:15ch;margin:18px auto 0}
-.r-orne{width:300px;margin:44px auto 0}
-.r-corps{display:grid;grid-template-columns:1.1fr .9fr;gap:80px;padding:50px 64px 70px;border-bottom:1px solid rgba(21,23,26,.12)}
-.r-lettrine{font-size:19px;line-height:1.75;hyphens:auto}
-.r-lettrine::first-letter{float:left;font-family:var(--fraunces);font-variation-settings:"opsz" 144;font-weight:300;font-size:92px;line-height:.82;margin:8px 12px 0 0;color:var(--bord)}
-@supports ((initial-letter:3) or (-webkit-initial-letter:3)){
-  .r-lettrine::first-letter{float:none;font-size:inherit;line-height:inherit;margin:0 12px 0 0;-webkit-initial-letter:3;initial-letter:3}
-}
-.r-signe{margin-top:22px}
-.r-domaines li{display:grid;grid-template-columns:54px 1fr;gap:10px;padding:18px 0;border-top:1px solid rgba(168,132,74,.45)}
-.r-domaines li:last-child{border-bottom:1px solid rgba(168,132,74,.45)}
-.r-rom{font-family:var(--fraunces);font-variation-settings:"opsz" 144;font-weight:300;font-size:26px;color:var(--laiton);line-height:1.2}
-.r-h{font-size:25px;line-height:1.2;margin-bottom:4px}
-.r-domaines p{font-size:15.5px;color:#43464B;line-height:1.55}
-.r-offre{padding:70px 64px}
-.r-encadre{max-width:760px;margin:0 auto;text-align:center;padding:44px 50px;border:3px double var(--laiton);outline:1px solid rgba(168,132,74,.4);outline-offset:6px}
-.r-offre-t{font-size:40px;line-height:1.15;margin:6px 0 14px;color:var(--bord)}
-.r-encadre p:last-child{color:#43464B}
-.r-equipe{padding:20px 64px 80px;text-align:center}
-.r-titre2{font-size:44px;margin-bottom:40px}
-.r-membres{display:flex;justify-content:center;gap:70px}
-.r-medaillon{display:grid;place-items:center;width:124px;height:124px;margin:0 auto 16px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#FFFDF7,#F3EBDA);box-shadow:inset 0 0 0 1px var(--laiton),inset 0 0 0 7px var(--velin),inset 0 0 0 8px rgba(168,132,74,.6);font-family:var(--fraunces);font-variation-settings:"opsz" 144;font-weight:300;font-size:40px;color:var(--bord);letter-spacing:.04em}
-.r-nom{font-size:23px}
-.r-pied{display:grid;grid-template-columns:1.2fr 1fr auto;gap:40px;align-items:center;padding:44px 64px;background:var(--encre);color:#E9E4DA}
-.r-pied .r-sc{color:var(--laiton)}
-.r-pied-nom{font-size:26px}
-.r-pied-act{display:flex;gap:18px;align-items:center}
-.r-rdv--clair{color:#F5EFE3;border-color:var(--laiton)}
-.r-lien{text-decoration:underline;text-underline-offset:4px;color:#E9E4DA}
+/* ===== M2 BECKER : le coucher de soleil sur la Moselle ===== */
+.mq-becker{--nuit:#2A1420;--raisin:#6B2340;--abricot:#F2A65A;--soleil:#FFD58A;--rose:#E8A0A0;--vigne:#6E8B3D;--creme:#F7EFE3;background:var(--nuit);color:var(--creme);font-family:var(--sans);font-size:17px;line-height:1.6}
+.mq-becker .b-titre,.mq-becker .b-h2{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+.mq-becker .b-logo,.mq-becker .b-bout b,.mq-becker .b-pied b{font-family:var(--fraunces);font-variation-settings:"opsz" 72,"SOFT" 100;font-weight:600}
+.b-nav{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;align-items:center;gap:26px;padding:22px 56px}
+.b-logo{display:flex;align-items:center;gap:10px;font-size:24px;margin-right:auto}
+.b-logo svg{width:34px;height:34px}
+.b-liens{display:flex;gap:26px;font-size:15px}
+.b-appel{padding:10px 22px;border-radius:999px;background:rgba(42,20,32,.4);box-shadow:inset 0 0 0 1px rgba(247,239,227,.5);font-weight:600;font-size:15px}
+.b-hero{position:relative;min-height:800px;display:flex;align-items:flex-start;padding:170px 56px 0;overflow:hidden;background:linear-gradient(180deg,#3A1A2E 0%,#7A3448 30%,#D9705A 58%,#F2A65A 74%,#FFD58A 86%)}
+.b-ciel{position:absolute;inset:0;pointer-events:none}
+.b-soleil{position:absolute;left:62%;top:46%;width:230px;height:230px;margin-left:-115px;border-radius:50%;background:radial-gradient(circle,#FFF3C8 0,#FFD58A 45%,rgba(255,213,138,0) 70%);transform:translateY(var(--py-s,0px))}
+.b-soleil::after{content:"";position:absolute;inset:-120px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,213,138,.35),transparent)}
+.b-plan{position:absolute;left:-2%;width:104%;bottom:0;height:46%;transform:translateY(var(--py,0px))}
+.b-plan--1{height:58%;--k:.15}
+.b-plan--2{height:52%}
+.b-plan--3{height:44%}
+.b-plan--4{height:30%}
+html.js .mq-becker.joue .b-plan--1{animation:b-monte 1.4s cubic-bezier(.2,.7,.2,1) .1s both}
+html.js .mq-becker.joue .b-plan--2{animation:b-monte 1.4s cubic-bezier(.2,.7,.2,1) .25s both}
+html.js .mq-becker.joue .b-plan--3{animation:b-monte 1.4s cubic-bezier(.2,.7,.2,1) .4s both}
+html.js .mq-becker.joue .b-plan--4{animation:b-monte 1.4s cubic-bezier(.2,.7,.2,1) .55s both}
+html.js .mq-becker.joue .b-soleil{animation:b-soleil 2.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes b-monte{from{transform:translateY(120px)}}
+@keyframes b-soleil{from{transform:translateY(160px);opacity:.2}}
+.b-hero-txt{position:relative;z-index:2;max-width:640px}
+.b-sur{font-size:14px;font-weight:600;letter-spacing:.04em;color:#FFE2B8}
+.b-titre{font-size:104px;line-height:.98;margin:16px 0 22px;text-shadow:0 2px 30px rgba(42,20,32,.35)}
+.b-intro{font-size:19px;max-width:30em;color:#FFF1E2}
+.b-btns{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.b-btn{padding:14px 26px;border-radius:999px;background:var(--creme);color:var(--nuit);font-weight:700;font-size:15px}
+.b-btn--trait{background:transparent;color:var(--creme);box-shadow:inset 0 0 0 1.5px rgba(247,239,227,.7)}
+.b-vins{padding:90px 56px 70px;background:var(--nuit)}
+.b-tete{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:50px}
+.b-tete p{color:#D8B9B9;max-width:24em}
+.b-h2{font-size:66px;line-height:1.02}
+.b-rang{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;align-items:end}
+.b-bout{display:grid;justify-items:center;text-align:center;gap:4px;padding:20px 10px;border-radius:16px;transition:transform .5s cubic-bezier(.3,1.4,.5,1),opacity .4s,background-color .4s}
+.b-bout svg{width:90px;height:auto;margin-bottom:10px;transform-origin:50% 100%;transition:transform .5s cubic-bezier(.3,1.4,.5,1),filter .4s}
+.b-bout b{font-size:17px;line-height:1.2}
+.b-bout span{font-size:14px;color:#D8B9B9;line-height:1.35}
+.b-bout em{font-style:normal;font-family:var(--serif);font-size:26px;color:var(--abricot);margin-top:4px}
+html.js .mq-becker.joue .b-bout{animation:mq-pose .7s cubic-bezier(.2,.7,.2,1) calc(var(--i) * 90ms + 200ms) both}
+@media (hover:hover) and (pointer:fine){.b-bout:hover svg{transform:translateY(-10px) rotate(-6deg)}}
+.mq-becker[data-plat] .b-bout:not(.accord) > *{opacity:.3;transition:opacity .4s}
+.mq-becker[data-plat] .b-bout.accord{opacity:1;background:rgba(242,166,90,.1)}
+.mq-becker[data-plat] .b-bout.accord svg{transform:translateY(-14px);filter:drop-shadow(0 0 18px rgba(255,213,138,.7))}
+.b-accords{padding:70px 56px;background:linear-gradient(180deg,var(--nuit),#3A1A2E)}
+.b-accords-aide{color:#D8B9B9;margin:8px 0 24px}
+.b-plats{display:flex;flex-wrap:wrap;gap:10px}
+.b-plats button{padding:12px 20px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(247,239,227,.3);font-size:15px;font-weight:600;transition:background-color .3s,color .3s}
+.b-plats button[aria-pressed="true"]{background:var(--abricot);color:var(--nuit);box-shadow:none}
+.b-accord-txt{margin-top:22px;font-family:var(--serif);font-size:30px;line-height:1.25;max-width:26em;color:#FFE2B8;min-height:2.5em}
+.b-degustation{display:grid;grid-template-columns:260px 1fr;gap:50px;align-items:center;padding:80px 56px;background:#3A1A2E}
+.b-degustation p{color:#E9CFCF;max-width:32em;margin:10px 0 22px}
+.b-degustation .b-sur{margin:0}
+.b-verre svg{width:100%;height:auto}
+.b-vin-verre{transform-origin:100px 122px}
+.mq-becker.joue .b-vin-verre{animation:b-ondule 4s ease-in-out infinite}
+@keyframes b-ondule{0%,100%{transform:rotate(0)}50%{transform:rotate(4deg)}}
+.b-pied{display:flex;justify-content:space-between;gap:30px;padding:30px 56px 40px;background:#1E0E17;color:#D8B9B9;font-size:14px}
+.b-pied b{display:block;font-size:22px;color:var(--creme)}
 @container (max-width:700px){
-  .r-nav{padding:16px 20px;gap:12px}
-  .r-liens,.r-nav .r-rdv{display:none}
-  .r-mono{width:38px;height:38px;font-size:13px}
-  .r-logo{font-size:19px}
-  .r-hero{padding:50px 20px 20px}
-  .r-titre{font-size:44px}
-  .r-orne{width:200px;margin-top:28px}
-  .r-corps{grid-template-columns:1fr;gap:36px;padding:30px 22px 44px}
-  .r-lettrine{font-size:17px}
-  .r-offre{padding:44px 20px}
-  .r-encadre{padding:30px 22px}
-  .r-offre-t{font-size:30px}
-  .r-equipe{padding:10px 20px 50px}
-  .r-titre2{font-size:34px}
-  .r-membres{flex-direction:column;gap:30px}
-  .r-pied{grid-template-columns:1fr;gap:22px;padding:36px 22px}
+  .b-nav{padding:16px 18px;gap:10px}
+  .b-liens{display:none}
+  .b-logo{font-size:20px}
+  .b-appel{padding:8px 14px;font-size:14px}
+  .b-hero{min-height:720px;padding:110px 18px 0}
+  .b-titre{font-size:54px}
+  .b-intro{font-size:16px}
+  .b-soleil{left:70%;top:56%;width:150px;height:150px;margin-left:-75px}
+  .b-plan{height:34%}
+  .b-plan--1{height:42%}.b-plan--4{height:22%}
+  .b-vins,.b-accords,.b-degustation{padding:50px 18px}
+  .b-tete{display:grid;gap:10px}
+  .b-h2{font-size:42px}
+  .b-rang{grid-template-columns:repeat(2,1fr);gap:10px}
+  .b-bout svg{width:70px}
+  .b-accord-txt{font-size:24px}
+  .b-degustation{grid-template-columns:1fr;gap:20px}
+  .b-verre{max-width:140px}
+  .b-pied{flex-direction:column;padding:24px 18px 32px}
 }

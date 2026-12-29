@@ -1,64 +1,80 @@
-<div class="mq mq-nova" data-mq="nova" data-actif="false">
-  <header class="n-nav">
-    <span class="n-logo" data-nom-commerce>Studio Nova</span>
-    <div class="n-onglets" role="tablist" aria-label="Pages du site">
-      <button type="button" role="tab" aria-selected="true" data-onglet="salon">Salon</button>
-      <button type="button" role="tab" aria-selected="false" data-onglet="prestations">Prestations</button>
-      <button type="button" role="tab" aria-selected="false" data-onglet="galerie">Galerie</button>
-      <button type="button" role="tab" aria-selected="false" data-onglet="equipe">Équipe</button>
+<div class="mq mq-vinyl" data-mq="vinyl" data-actif="false" data-joue="oui">
+  <header class="v-nav">
+    <span class="v-logo"><i aria-hidden="true"></i><span data-nom-commerce>Vinyl Galerie</span></span>
+    <div class="v-onglets" role="tablist" aria-label="Pages du site">
+      <button type="button" role="tab" aria-selected="true" data-onglet="platine">Platine</button>
+      <button type="button" role="tab" aria-selected="false" data-onglet="bacs">Bacs</button>
+      <button type="button" role="tab" aria-selected="false" data-onglet="concerts">Concerts</button>
+      <button type="button" role="tab" aria-selected="false" data-onglet="atelier">Atelier</button>
     </div>
-    <button type="button" class="n-rdv n-rdv--petit" data-demo="rdv">Rendez-vous</button>
+    <button type="button" class="v-appel" data-demo="appel">Appeler</button>
   </header>
+  <div class="v-scene">
+    <span class="v-volet" aria-hidden="true"></span>
 
-  <section class="n-page" data-page="salon" role="tabpanel">
-    <div class="n-hero">
-      <div class="n-soie" aria-hidden="true"><i class="n-nappe n-nappe--a"></i><i class="n-nappe n-nappe--b"></i><i class="n-nappe n-nappe--c"></i></div>
-      <p class="n-sur n-c" style="--i:0">Salon de coiffure, rue du Brill, Esch-sur-Alzette</p>
-      <h1 class="n-titre" data-lettres>Votre coupe, pas la nôtre.</h1>
-      <p class="n-intro n-c" style="--i:6">On commence par vous écouter. Ensuite seulement, les ciseaux. Coupe, couleur et soins, dans un salon lumineux où l'on prend son temps.</p>
-      <div class="n-c" style="--i:8"><button type="button" class="n-rdv" data-demo="rdv">Prendre rendez-vous</button></div>
-    </div>
-    <ul class="n-infos n-c" style="--i:9">
-      <li><b>Horaires</b>Mardi au samedi, 9 h à 19 h</li>
-      <li><b>Sans rendez-vous</b>Le mercredi matin</li>
-      <li><b>Adresse</b>Rue du Brill, Esch-sur-Alzette</li>
-    </ul>
-  </section>
+    <section class="v-page" data-page="platine" role="tabpanel">
+      <div class="v-hero">
+        <div class="v-hero-txt">
+          <p class="v-sur v-c" style="--i:0">Disquaire et réparateur, Differdange</p>
+          <h1 class="v-titre v-c" style="--i:1">Ici, les disques tournent encore.</h1>
+          <p class="v-intro v-c" style="--i:2">Quatre mille vinyles d'occasion triés à la main, des nouveautés chaque vendredi, et un atelier qui remet en route la platine de vos parents.</p>
+          <div class="v-lecture v-c" style="--i:3">
+            <p class="v-en-cours">Sur la platine : <b data-titre>Moselle Blues</b> <span data-artiste>Trio Kaiser, 1972</span></p>
+            <div class="v-egal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="v-commandes"><button type="button" class="v-btn" data-lecture aria-pressed="true">Pause</button><button type="button" class="v-btn v-btn--trait" data-suivant>Morceau suivant</button></div>
+          </div>
+        </div>
+        <div class="v-platine v-c" style="--i:2" aria-hidden="true">
+          <div class="v-socle">
+            <span class="v-plateau"></span>
+            <span class="v-disque"><span class="v-etiquette"><b>VG</b><small>Face A</small></span></span>
+            <span class="v-bras"><span class="v-tete"></span></span>
+            <span class="v-pivot"></span>
+            <span class="v-bouton v-bouton--a"></span><span class="v-bouton v-bouton--b"></span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <section class="n-page" data-page="prestations" role="tabpanel">
-    <h2 class="n-h2 n-c" style="--i:0">Prestations</h2>
-    <p class="n-sous n-c" style="--i:1">Tous nos prix incluent le diagnostic et le shampooing.</p>
-    <ul class="n-tarifs">
-      <li class="n-c" style="--i:2"><span>Coupe et brushing, cheveux courts</span><b>48 €</b></li>
-      <li class="n-c" style="--i:3"><span>Coupe et brushing, cheveux longs</span><b>62 €</b></li>
-      <li class="n-c" style="--i:4"><span>Coupe homme</span><b>32 €</b></li>
-      <li class="n-c" style="--i:5"><span>Coloration végétale</span><b>dès 65 €</b></li>
-      <li class="n-c" style="--i:6"><span>Balayage lumière</span><b>dès 110 €</b></li>
-      <li class="n-c" style="--i:7"><span>Soin profond à la kératine</span><b>35 €</b></li>
-      <li class="n-c" style="--i:8"><span>Chignon de mariée, essai compris</span><b>dès 120 €</b></li>
-    </ul>
-  </section>
+    <section class="v-page" data-page="bacs" role="tabpanel">
+      <div class="v-bacs-tete">
+        <h2 class="v-h2 v-c" style="--i:0">Les bacs de la semaine.</h2>
+        <div class="v-genres v-c" style="--i:1" role="group" aria-label="Genres">
+          <button type="button" data-genre="tous" aria-pressed="true">Tous</button><button type="button" data-genre="jazz" aria-pressed="false">Jazz</button><button type="button" data-genre="soul" aria-pressed="false">Soul</button><button type="button" data-genre="rock" aria-pressed="false">Rock</button><button type="button" data-genre="electro" aria-pressed="false">Électro</button><button type="button" data-genre="chanson" aria-pressed="false">Chanson</button>
+        </div>
+      </div>
+      <p class="v-aide v-c" style="--i:2">Touchez une pochette pour la retourner.</p>
+      <ul class="v-grille">
+        {{VINYL_POCHETTES}}
+      </ul>
+    </section>
 
-  <section class="n-page" data-page="galerie" role="tabpanel">
-    <div class="n-gal-tete n-c" style="--i:0">
-      <h2 class="n-h2">Galerie</h2>
-      <div class="n-fleches"><button type="button" data-gal="-1" aria-label="Visuel précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-gal="1" aria-label="Visuel suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-    </div>
-    <div class="n-ruban n-c" style="--i:1" data-pas-fleches>
-      {{GALERIE}}
-    </div>
-  </section>
+    <section class="v-page" data-page="concerts" role="tabpanel">
+      <h2 class="v-h2 v-c" style="--i:0">En concert dans la boutique.</h2>
+      <ul class="v-affiches">
+        <li class="v-c" style="--i:1;--f:#FF4F8B"><b>Ven. 23 janv.</b><h3>Trio Kaiser</h3><p>Jazz acoustique entre les bacs, 40 places, entrée libre.</p></li>
+        <li class="v-c" style="--i:2;--f:#FFD23F"><b>Sam. 7 févr.</b><h3>Nuit soul</h3><p>DJ set 100 % vinyle, de 20 h à minuit.</p></li>
+        <li class="v-c" style="--i:3;--f:#3DDC97"><b>Sam. 21 févr.</b><h3>Bourse aux disques</h3><p>Vendeurs de toute la Grande Région, dès 10 h.</p></li>
+      </ul>
+    </section>
 
-  <section class="n-page" data-page="equipe" role="tabpanel">
-    <h2 class="n-h2 n-c" style="--i:0">L'équipe</h2>
-    <ul class="n-equipe">
-      {{EQUIPE}}
-    </ul>
-  </section>
-
-  <footer class="n-pied">
-    <span class="n-logo" data-nom-commerce>Studio Nova</span>
-    <p>Rue du Brill, Esch-sur-Alzette</p>
-    <button type="button" class="n-lien" data-demo="appel">Appeler</button>
+    <section class="v-page" data-page="atelier" role="tabpanel">
+      <div class="v-atelier">
+        <div>
+          <h2 class="v-h2 v-c" style="--i:0">L'atelier platines.</h2>
+          <p class="v-intro v-c" style="--i:1">Diagnostic gratuit, devis avant toute réparation, et votre platine rendue réglée, nettoyée et testée sur trois disques.</p>
+        </div>
+        <ul class="v-tarifs">
+          <li class="v-c" style="--i:2"><span>Remplacement de courroie</span><b>35 €</b></li>
+          <li class="v-c" style="--i:3"><span>Cellule et diamant</span><b>dès 60 €</b></li>
+          <li class="v-c" style="--i:4"><span>Réglage complet</span><b>45 €</b></li>
+          <li class="v-c" style="--i:5"><span>Nettoyage de disques, par 10</span><b>15 €</b></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+  <footer class="v-pied">
+    <p><b data-nom-commerce>Vinyl Galerie</b>Avenue de la Liberté, Differdange</p>
+    <p>Du mardi au samedi, de 11 h à 19 h. Nouveautés le vendredi.</p>
   </footer>
 </div>
