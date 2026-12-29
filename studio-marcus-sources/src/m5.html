@@ -1,12 +1,15 @@
 <div class="mq mq-forno" data-mq="forno" data-niv="3" data-actif="false" lang="fr" data-base="tomate" data-taille="31" data-etat="cru">
   <header class="p-nav">
     <span class="p-logo"><svg viewBox="0 0 32 40" aria-hidden="true"><path d="M16 2c6 9 13 14 13 24a13 13 0 0 1-26 0c0-6 3-9 6-13 1 4 3 6 5 6-2-6 0-12 2-17z" fill="#FF8A3D"/><path d="M16 18c3 4 6 7 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3-1-3 0-5 0-7z" fill="#FFD27A"/></svg><span data-nom-commerce>Forno Nero</span></span>
-    <nav class="p-liens"><button type="button" data-aller="carte" data-t="nav_carte">La carte</button><button type="button" data-aller="atelier" data-t="nav_composer">Composer</button></nav>
-    <div class="p-langues" role="group" aria-label="Langue" data-ta="langue"><button type="button" aria-pressed="true" data-langue="fr">FR</button><button type="button" aria-pressed="false" data-langue="de">DE</button><button type="button" aria-pressed="false" data-langue="en">EN</button><button type="button" aria-pressed="false" data-langue="pt">PT</button></div>
+    <nav class="p-liens" data-jusque="1"><button type="button" data-aller="carte" data-t="nav_carte">La carte</button><button type="button" data-aller="pate" data-t="nav_pate">La pâte</button><button type="button" data-aller="venir" data-t="nav_venir">Venir</button></nav>
+    <div class="p-onglets" data-des="2" role="tablist" aria-label="Pages du site" data-ta="nav_pages"><button type="button" role="tab" data-pg-btn="maison" aria-selected="true" data-t="nav_maison">La pizzeria</button><button type="button" role="tab" data-pg-btn="carte" aria-selected="false" data-t="nav_carte">La carte</button><button type="button" role="tab" data-pg-btn="composer" data-des="3" class="p-o-fort" aria-selected="false" data-t="nav_composer">Composer</button><button type="button" role="tab" data-pg-btn="pate" aria-selected="false" data-t="nav_pate">La pâte</button><button type="button" role="tab" data-pg-btn="venir" aria-selected="false" data-t="nav_venir">Venir</button></div>
+    <div class="p-langues" data-des="2" role="group" aria-label="Langue" data-ta="langue"><button type="button" aria-pressed="true" data-langue="fr">FR</button><button type="button" aria-pressed="false" data-langue="de">DE</button><button type="button" aria-pressed="false" data-langue="en" data-des="3">EN</button><button type="button" aria-pressed="false" data-langue="pt" data-des="3">PT</button></div>
     <button type="button" class="p-appel" data-demo="appel" data-t="appeler">Appeler</button>
   </header>
 
-  <section class="p-hero">
+  <span class="p-volet" aria-hidden="true"></span>
+
+  <section class="p-hero" data-pg="maison">
     <div class="p-four sc3d" aria-hidden="true" data-four>
       <canvas></canvas>
       <svg class="repli" viewBox="0 0 420 380">
@@ -20,12 +23,27 @@
     <div class="p-hero-txt">
       <p class="p-sur ch" data-t="hero_sur">Pizzeria au feu de bois, Dudelange</p>
       <h1 class="p-titre ch" style="--d:100ms" data-t="hero_titre">Votre pizza, au feu de bois.</h1>
-      <p class="p-intro ch" style="--d:200ms" data-t="hero_intro">Une pâte qui lève quarante-huit heures, un four à 450 °C, quatre-vingt-dix secondes de cuisson. Composez la vôtre, on l'enfourne.</p>
-      <div class="ch" style="--d:280ms"><button type="button" class="p-btn" data-aller="atelier" data-t="hero_btn">Composer ma pizza</button></div>
+      <p class="p-intro ch" style="--d:200ms" data-t="hero_intro">Une pâte qui lève quarante-huit heures, un four à 450 °C, quatre-vingt-dix secondes de cuisson.</p>
+      <div class="ch" style="--d:280ms"><button type="button" class="p-btn" data-jusque="2" data-aller="carte" data-t="hero_carte">Voir la carte</button><button type="button" class="p-btn" data-des="3" data-aller="composer" data-t="hero_btn">Composer ma pizza</button></div>
     </div>
   </section>
 
-  <section class="p-atelier" data-section="atelier">
+  <section class="p-chiffres" data-des="2" data-pg="maison">
+    <div class="pc" style="--i:0"><b>450 °C</b><span data-t="ch1">la température du four</span></div>
+    <div class="pc" style="--i:1"><b>48 h</b><span data-t="ch2">de repos pour la pâte</span></div>
+    <div class="pc" style="--i:2"><b>90 s</b><span data-t="ch3">de cuisson, montre en main</span></div>
+  </section>
+  <section class="p-avis" data-des="2" data-pg="maison">
+    <h2 class="p-h2 pc" data-t="av_titre">Ce qu'on en dit</h2>
+    <p class="p-avis-note pc" data-t="av_note">Avis d'exemple : les vrais prendront leur place, reliés à votre fiche Google.</p>
+    <ul>
+      <li class="pc" style="--i:1">{{ETOILES}}<p data-t="a1">« La croûte craque, le milieu fond. Mon fils a fini la mienne. »</p><span>Inês, Dudelange</span></li>
+      <li class="pc" style="--i:2">{{ETOILES}}<p data-t="a2">« Quatre-vingt-dix secondes de cuisson, dix minutes de silence à table. »</p><span>Paul, Bettembourg</span></li>
+      <li class="pc" style="--i:3">{{ETOILES}}<p data-t="a3">« On vient pour la Minett, on reste pour le four. »</p><span>Sophie, Kayl</span></li>
+    </ul>
+  </section>
+
+  <section class="p-atelier" data-des="2" data-pg="carte composer">
     <div class="p-plan sc3d" data-plan>
       <canvas aria-hidden="true"></canvas>
       <div class="p-pelle repli" aria-hidden="true">
@@ -42,7 +60,15 @@
       <p class="p-minuteur" data-minuteur aria-live="polite"></p>
       <p class="p-part" data-t="part" aria-hidden="true">Touchez une part.</p>
     </div>
-    <div class="p-reglages">
+    <div class="p-vedette" data-pg="carte">
+      <div class="p-seg" role="group" aria-label="Les classiques" data-ta="carte_titre"><button type="button" data-vedette="margherita" aria-pressed="true" data-t="c1">Margherita</button><button type="button" data-vedette="diavola" aria-pressed="false" data-t="c2">Diavola</button><button type="button" data-vedette="bianca" aria-pressed="false" data-t="c3">Bianca</button><button type="button" data-vedette="minett" aria-pressed="false" data-t="c4">La Minett</button></div>
+      <h2 class="p-h2" data-v-nom>Margherita</h2>
+      <p class="p-v-desc" data-v-desc aria-live="polite">Tomate, mozzarella fior di latte, basilic.</p>
+      <div class="p-v-bas"><div class="p-seg" role="group" aria-label="Taille" data-ta="taille"><button type="button" data-v-taille="26" aria-pressed="false">26 cm</button><button type="button" data-v-taille="31" aria-pressed="true">31 cm</button><button type="button" data-v-taille="36" aria-pressed="false">36 cm</button></div><b class="p-v-prix" data-v-prix>12,50 €</b></div>
+      <button type="button" class="p-btn" data-jusque="2" data-demo="appel" data-t="tel">Commander par téléphone</button>
+      <button type="button" class="p-btn" data-des="3" data-prendre-v data-t="prendre">Partir de celle-ci</button>
+    </div>
+    <div class="p-reglages" data-section="composer" data-des="3" data-pg="composer">
       <h2 class="p-h2" data-t="compo_titre">Composez votre pizza.</h2>
       <p class="p-lib" data-t="taille">Taille</p>
       <div class="p-seg" role="group" data-ta="taille"><button type="button" data-taille-btn="26" aria-pressed="false">26 cm</button><button type="button" data-taille-btn="31" aria-pressed="true">31 cm</button><button type="button" data-taille-btn="36" aria-pressed="false">36 cm</button></div>
@@ -66,7 +92,7 @@
     </div>
   </section>
 
-  <section class="p-suivi" data-suivi hidden>
+  <section class="p-suivi" data-suivi data-des="3" data-pg="composer" hidden>
     <div class="p-suivi-tete"><h2 class="p-h2" data-t="suivi">Votre commande en direct.</h2><p data-t="accelere">Démonstration en accéléré.</p></div>
     <ol class="p-etapes"><li data-t="e1">Pâte étalée</li><li data-t="e2">Garniture posée</li><li data-t="e3">Au four</li><li data-e4>En route</li></ol>
     <div class="p-carte-plan" data-trajet aria-hidden="true">
@@ -86,14 +112,34 @@
     <p class="p-eta" data-eta aria-live="polite"></p>
   </section>
 
-  <section class="p-carte" data-section="carte">
+  <section class="p-carte" data-section="carte" data-pg="carte">
     <h2 class="p-h2" data-t="carte_titre">Les classiques</h2>
     <ul class="p-classiques">
-      <li data-recette="margherita" data-r-base="tomate" data-r-ing="mozza"><canvas class="p-vig" width="8" height="8" aria-hidden="true"></canvas><b data-t="c1">Margherita</b><span data-t="c1_d">Tomate, mozzarella fior di latte, basilic.</span><em>12,50 €</em><button type="button" class="p-prendre" data-prendre="margherita" data-t="prendre">Partir de celle-ci</button></li>
-      <li data-recette="diavola" data-r-base="tomate" data-r-ing="mozza salami"><canvas class="p-vig" width="8" height="8" aria-hidden="true"></canvas><b data-t="c2">Diavola</b><span data-t="c2_d">Tomate, mozzarella, salami piquant.</span><em>14,50 €</em><button type="button" class="p-prendre" data-prendre="diavola" data-t="prendre">Partir de celle-ci</button></li>
-      <li data-recette="bianca" data-r-base="creme" data-r-ing="mozza roquette burrata"><canvas class="p-vig" width="8" height="8" aria-hidden="true"></canvas><b data-t="c3">Bianca</b><span data-t="c3_d">Crème, mozzarella, roquette, burrata.</span><em>17,50 €</em><button type="button" class="p-prendre" data-prendre="bianca" data-t="prendre">Partir de celle-ci</button></li>
-      <li data-recette="minett" data-r-base="tomate" data-r-ing="mozza jambon champi oignons"><canvas class="p-vig" width="8" height="8" aria-hidden="true"></canvas><b data-t="c4">La Minett</b><span data-t="c4_d">Tomate, mozzarella, jambon, champignons, oignons rouges.</span><em>17 €</em><button type="button" class="p-prendre" data-prendre="minett" data-t="prendre">Partir de celle-ci</button></li>
+      <li data-recette="margherita" data-r-base="tomate" data-r-ing="mozza"><canvas class="p-vig" width="8" height="8" aria-hidden="true"></canvas><b data-t="c1">Margherita</b><span data-t="c1_d">Tomate, mozzarella fior di latte, basilic.</span><em>12,50 €</em><button type="button" class="p-prendre" data-des="3" data-prendre="margherita" data-t="prendre">Partir de celle-ci</button></li>
+      <li data-recette="diavola" data-r-base="tomate" data-r-ing="mozza salami"><canvas class="p-vig" width="8" height="8" aria-hidden="true"></canvas><b data-t="c2">Diavola</b><span data-t="c2_d">Tomate, mozzarella, salami piquant.</span><em>14,50 €</em><button type="button" class="p-prendre" data-des="3" data-prendre="diavola" data-t="prendre">Partir de celle-ci</button></li>
+      <li data-recette="bianca" data-r-base="creme" data-r-ing="mozza roquette burrata"><canvas class="p-vig" width="8" height="8" aria-hidden="true"></canvas><b data-t="c3">Bianca</b><span data-t="c3_d">Crème, mozzarella, roquette, burrata.</span><em>17,50 €</em><button type="button" class="p-prendre" data-des="3" data-prendre="bianca" data-t="prendre">Partir de celle-ci</button></li>
+      <li data-recette="minett" data-r-base="tomate" data-r-ing="mozza jambon champi oignons"><canvas class="p-vig" width="8" height="8" aria-hidden="true"></canvas><b data-t="c4">La Minett</b><span data-t="c4_d">Tomate, mozzarella, jambon, champignons, oignons rouges.</span><em>17 €</em><button type="button" class="p-prendre" data-des="3" data-prendre="minett" data-t="prendre">Partir de celle-ci</button></li>
     </ul>
+  </section>
+
+  <section class="p-pate" data-section="pate" data-pg="pate">
+    <h2 class="p-h2 pc" data-t="pt">Deux nuits de repos, une minute et demie de feu.</h2>
+    <ol>
+      <li class="pc" style="--i:1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 22h36c0 12-7 19-18 19S6 34 6 22zM12 22c1-7 6-11 12-11s11 4 12 11M19 5v4M29 4v4"/></svg><b data-t="p1">Le mélange</b><span data-t="p1_d">Farine italienne, eau, sel, et très peu de levure.</span></li>
+      <li class="pc" style="--i:2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34c0-11 7-19 16-19s16 8 16 19zM5 40h38M24 15V8M20 8h8"/></svg><b data-t="p2">Le repos</b><span data-t="p2_d">Deux nuits au frais : la pâte devient légère.</span></li>
+      <li class="pc" style="--i:3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8a16 16 0 1 0 0 32 16 16 0 0 0 0-32zM24 14a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM3 24h4M41 24h4M24 1v3M24 44v3"/></svg><b data-t="p3">Le geste</b><span data-t="p3_d">Étalée à la main, jamais au rouleau.</span></li>
+      <li class="pc" style="--i:4"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M25 5c8 10 14 15 14 24a15 15 0 0 1-30 0c0-7 4-10 7-15 1 5 3 7 5 7-2-7 1-12 4-16z"/></svg><b data-t="p4">Le feu</b><span data-t="p4_d">Du hêtre, 450 °C, et une pelle toujours prête.</span></li>
+    </ol>
+  </section>
+
+  <section class="p-venir" data-section="venir" data-pg="venir">
+    <div class="pc" style="--i:0">
+      <h2 class="p-h2" data-t="vt">Passez à table.</h2>
+      <p class="p-v-desc" data-t="v_adr">Avenue Grande-Duchesse Charlotte, à Dudelange, à dix minutes à pied de la gare.</p>
+      <dl class="p-horaires"><div><dt data-t="h1">Du mardi au dimanche, à midi</dt><dd data-t="h1_d">11 h 30 à 14 h</dd></div><div><dt data-t="h2">Du mardi au dimanche, le soir</dt><dd data-t="h2_d">18 h à 22 h</dd></div><div><dt data-t="h3">Lundi</dt><dd data-t="h3_d">Fermé</dd></div></dl>
+      <button type="button" class="p-btn" data-demo="itineraire" data-t="itin">Itinéraire</button>
+    </div>
+    <div class="p-map pc" style="--i:1">{{FORNO_PLAN}}</div>
   </section>
 
   <footer class="p-pied">

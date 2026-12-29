@@ -1,5 +1,6 @@
 /* ---------- M1 : Chocolaterie Lenz ---------- */
 SM.mq.lenz={
+  accueil:'maison',
   TXT:{coque:"Une coque fine de noir 70 % du Pérou, tempérée à la main sur le marbre pour ce craquant net sous la dent.",
     ganache:"Une ganache montée à la vanille de Tahiti, coulée la veille et laissée au repos douze heures.",
     coeur:"Un cœur de framboise acidulée, cuite à basse température pour garder le goût du fruit frais.",
@@ -32,19 +33,28 @@ SM.mq.lenz={
       if(b.hasAttribute('data-bb')){self.fiche(+b.getAttribute('data-bb'));return}
     });
     var fond=$('[data-l-fond]',root);this.fond=fond;this.p1=$('[data-l-place]',root);this.p2=$('[data-l-place-v]',root);
-    this.sc=SM.sceneMq(root,fond,'bonbon',{desNiv:2,pixels:5e5,pixelsPhoto:1.5e6,min:.42,uniformes:function(set,t,dt){self.uniformes(set,t,dt)},apres:function(s){self.copie(s)}});
+    this.sc=SM.sceneMq(root,fond,'bonbon',{desNiv:2,uniformes:function(set,t,dt){self.uniformes(set,t,dt)},apres:function(s){self.copie(s)}});
     [this.p1,this.p2].forEach(function(p){
       p.classList.add('tourne');
       SM.glisser(p,{debut:function(){self.c.libre=1e9},bouge:function(x,y){if(SM.niv('lenz')<2)return;self.c.yaw+=x*4.5;self.c.pit=Math.max(.02,Math.min(.95,self.c.pit+y*1.6));if(SM.reduit()&&self.sc)self.sc.demander()},fin:function(){self.c.libre=performance.now()+2600}});
     });
     this.coffret(root);this.niveau(root,SM.niv('lenz'));
   },
-  /* l'image de la première vitrine sert aussi d'« après » dans la comparaison */
+  /* l'image de la première vitrine sert aussi d'« après » dans la comparaison : une ébauche tout de suite, puis l'image affinée */
   copie:function(s){
-    if(this.copiee||this.c.bb>-1||SM.niv('lenz')>1)return;
-    var z=$('[data-aa] .l-fond');if(!z)return;
+    if(this.copiee)return;if(this.c.bb>-1||SM.niv('lenz')>1){s.force=null;return}
+    var self=this,z=$('[data-aa] .l-fond');if(!z)return;
     var cv=$('canvas',z);
-    try{cv.width=s.cv.width;cv.height=s.cv.height;cv.getContext('2d').drawImage(s.cv,0,0);z.classList.add('avec-gl');this.copiee=true}catch(e){}
+    try{cv.width=s.cv.width;cv.height=s.cv.height;cv.getContext('2d').drawImage(s.cv,0,0);z.classList.add('avec-gl')}catch(e){return}
+    if(!s.fini)return;
+    if(s.force||!('IntersectionObserver' in window)){s.force=null;this.copiee=true;return}
+    // la comparaison est plus grande que la vitrine : à son approche, on recalcule l'image à sa taille exacte
+    if(!this.guet){this.guet=new IntersectionObserver(function(es){
+      if(!es[es.length-1].isIntersecting||self.copiee||s.vis||SM.calqueMq)return;
+      var r=cv.getBoundingClientRect(),q=s.cv.getBoundingClientRect(),d=Math.min(3,window.devicePixelRatio||1),k=Math.min(d,Math.sqrt(6e6/(r.width*r.height||1)));
+      if(!r.width||r.width*k<s.cv.width*1.08||Math.abs(r.width/r.height*q.height/q.width-1)>.03){self.copiee=true;return}
+      s.force=[Math.round(r.width*k),Math.round(r.height*k)];s.demander();
+    },{rootMargin:'300px'});this.guet.observe(z)}
   },
   uniformes:function(set,t,dt){
     var v=this.v,c=this.c,V=SM.vers,niv=SM.niv('lenz'),maint=performance.now(),place=c.bb>-1?this.p2:this.p1;
@@ -54,7 +64,7 @@ SM.mq.lenz={
     var n=1,ouv=1,e=c.e,jet=0;
     if(anim&&dep<9){n=Math.min(1,Math.max(0,(dep-.25)/1.5));jet=dep<1.9?Math.min(1,dep*4)*Math.min(1,(1.9-dep)*5):0;ouv=dep>2.3?1:0;e=dep>2.9?c.e:0}
     if(c.bb>-1){ouv=dep>(anim?1.5:0)?1:0;e=0;n=anim?Math.min(1,Math.max(0,dep/1.1)):1;jet=anim&&dep<1.2?Math.min(1,(1.2-dep)*5):0}
-    if(anim&&maint>c.libre)c.yaw+=dt*.22;
+    if(anim&&maint>c.libre)c.yaw+=dt*.42*SM.elan(t,7.5,2.8);
     v.n=n;v.jet=jet;V(v,'ouv',ouv,dt,4);V(v,'e',e,dt,3.6);V(v,'yaw',c.yaw,dt,9);V(v,'pit',c.pit,dt,9);
     if(niv<2){v.ouv=1;v.e=c.e;v.yaw=c.yaw;v.pit=c.pit}
     var r=c.bb>-1?this.R[c.bb]:[this.R[0][0],[.40,.205,.115],[.80,.07,.20],1];

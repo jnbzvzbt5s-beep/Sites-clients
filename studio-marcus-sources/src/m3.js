@@ -1,5 +1,6 @@
 /* ---------- M3 : Brasserie Minett ---------- */
 SM.mq.minett={
+  accueil:'bieres',
   B:{blonde:{ibu:18,abv:'5,2',ebc:8,note:"Céréale fraîche, miel d'acacia, une finale sèche qui appelle la deuxième gorgée.",c:[1,.66,.14],a:[.05,.35,1.7],m:[1,.95,.80],h:.34},
     ambree:{ibu:28,abv:'6,1',ebc:32,note:"Malt caramel, écorce d'orange, une rondeur de pain grillé.",c:[.95,.40,.08],a:[.12,.9,2.6],m:[1,.92,.74],h:.32},
     ipa:{ibu:62,abv:'6,8',ebc:16,note:"Pamplemousse, résine de pin, une amertume franche qui tient la route.",c:[1,.54,.10],a:[.08,.58,2.1],m:[1,.93,.77],h:.40},
@@ -9,12 +10,12 @@ SM.mq.minett={
     this.v={inc:0,vx:0,vz:0,niv:.78,jet:0,hm:.32,c:this.B.ambree.c.slice(),a:this.B.ambree.a.slice(),m:this.B.ambree.m.slice(),yaw:0,x:0,vit:0};
     this.c={k:'ambree',t0:-1e9,inc:0,tenu:false};
     var z=$('[data-m-verre]',root);
-    this.sc=SM.sceneMq(root,z,'biere',{desNiv:2,pixels:4.2e5,pixelsPhoto:1.2e6,min:.42,uniformes:function(set,t,dt){self.uniformes(set,t,dt)}});
-    SM.glisser(z,{debut:function(){self.c.tenu=true},bouge:function(x,y){self.c.inc=Math.max(-.62,Math.min(.62,self.c.inc-x*1.5));if(SM.reduit()&&self.sc)self.sc.demander()},fin:function(){self.c.tenu=false;self.c.inc=0}});
+    this.sc=SM.sceneMq(root,z,'biere',{desNiv:2,uniformes:function(set,t,dt){self.uniformes(set,t,dt)}});
+    SM.glisser(z,{debut:function(){self.c.tenu=true},bouge:function(x,y){if(SM.niv('minett')<2)return;self.c.inc=Math.max(-.62,Math.min(.62,self.c.inc-x*1.5));if(SM.reduit()&&self.sc)self.sc.demander()},fin:function(){self.c.tenu=false;self.c.inc=0}});
     this.o=SM.onglets(root,{volet:'.m-volet',mi:300,surPage:function(id){if(id==='brasserie')self.compteurs(root)}});
     root.addEventListener('click',function(e){var b=e.target.closest('[data-biere-btn]');if(b&&root.contains(b))self.servir(b.getAttribute('data-biere-btn'),true)});
     this.dates(root);this.reservation(root);
-    this.servir(root.getAttribute('data-biere')||'ambree',false);
+    this.servir(root.getAttribute('data-biere')||'ambree',false);this.niveau(root,SM.niv('minett'));
   },
   /* le verre obéit : inclinaison amortie, liquide qui ballotte, tireuse qui remplit */
   uniformes:function(set,t,dt){
@@ -26,11 +27,12 @@ SM.mq.minett={
       v.vx+=(v.x*-46-v.vx*2.1-v.vit*7)*dt;v.x+=v.vx*dt;v.x=Math.max(-.55,Math.min(.55,v.x));
       if(dep<3.2){n=.78*Math.min(1,Math.max(0,(dep-.35)/1.9));jet=dep>.15&&dep<2.3?Math.min(1,(dep-.15)*7)*Math.min(1,(2.3-dep)*7):0;if(dep<.3)n=Math.max(0,v.niv-dt*4)}
     }
+    if(SM.niv('minett')<2){n=.78;jet=0;v.hm=B.h}
     v.niv=n;v.jet=jet;
     for(i=0;i<3;i++){V(v.c,i,B.c[i],dt,7);V(v.a,i,B.a[i],dt,7);V(v.m,i,B.m[i],dt,7)}
     var hm=B.h*(n/.78)*(dep<2.3&&dep>=0&&!red?1.25:1);V(v,'hm',hm,dt,3);
     var r=this.sc.cv.getBoundingClientRect(),k=Math.min(.42,.42*(r.width/(r.height||1))/.78);
-    set('uC',[.5,.49,k]);set('uA',[.0,.10]);set('uInc',[v.inc,0]);set('uVag',[v.x,Math.sin(t*1.3)*.012]);
+    set('uC',[.5,.49,k]);set('uA',[.0,.10]);set('uInc',[v.inc,0]);set('uVag',[v.x,Math.sin(t*1.3)*.004]);
     set('uNiv',v.niv);set('uCol',v.c);set('uAbs',v.a);set('uMou',v.m);set('uHm',v.hm);set('uJet',v.jet);set('uFond',[.095,.075,.066]);set('uFe',1);
   },
   servir:function(k,anim){
@@ -100,8 +102,8 @@ SM.mq.minett={
     maj();
   },
   compteurs:function(root){setTimeout(function(){$$('[data-compte]',root).forEach(function(e){var c=+e.getAttribute('data-compte');if(c>999){var t0=null;if(SM.reduit()){e.textContent=SM.num(c);return}(function pas(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/1500);e.textContent=SM.num(Math.round(c*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(pas)})(performance.now())}else SM.compter(e,c,1300)})},300)},
-  niveau:function(root,n){if(this.o)this.o.montrer('bieres',false)},
+  niveau:function(root,n){$$('[data-biere-btn]',root).forEach(function(b){b.disabled=n<2});if(this.o)this.o.montrer('bieres',false)},
   aller:function(p){this.o.montrer(p,true)},
   raz:function(){if(!this.k)return;var K=this.k;K.n=2;K.table=null;K.pl=['blonde','ambree','ipa','stout'];K.ok=false;this.ag.raz();this.majRes()},
-  rejouer:function(root){if(this.o)this.o.montrer('bieres',false);this.c.t0=performance.now();var l=$('.m-liquide',root);if(l&&!SM.reduit()){l.classList.remove('verse');void l.getBoundingClientRect();l.classList.add('verse')}}
+  rejouer:function(root){if(this.o)this.o.montrer('bieres',false);if(SM.niv('minett')<2)return;this.c.t0=performance.now();var l=$('.m-liquide',root);if(l&&!SM.reduit()){l.classList.remove('verse');void l.getBoundingClientRect();l.classList.add('verse')}}
 };

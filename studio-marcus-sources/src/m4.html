@@ -1,7 +1,8 @@
 <div class="mq mq-vinyl" data-mq="vinyl" data-niv="2" data-actif="false" data-joue="oui" data-son="non">
   <header class="v-nav">
     <span class="v-logo"><i aria-hidden="true"></i><span data-nom-commerce>Vinyl Galerie</span></span>
-    <div class="v-onglets" role="tablist" aria-label="Pages du site">
+    <nav class="v-liens" data-jusque="1"><button type="button" data-aller="bacs">Les disques</button><button type="button" data-aller="atelier">L'atelier</button></nav>
+    <div class="v-onglets" data-des="2" role="tablist" aria-label="Pages du site">
       <button type="button" role="tab" aria-selected="true" data-onglet="platine">Platine</button>
       <button type="button" role="tab" aria-selected="false" data-onglet="bacs">Bacs</button>
       <button type="button" role="tab" aria-selected="false" data-onglet="concerts">Concerts</button>
@@ -18,7 +19,8 @@
           <p class="v-sur v-c" style="--i:0">Disquaire et réparateur, Differdange</p>
           <h1 class="v-titre v-c" style="--i:1">Ici, les disques tournent encore.</h1>
           <p class="v-intro v-c" style="--i:2">Quatre mille vinyles d'occasion triés à la main, des nouveautés chaque vendredi, et un atelier qui remet en route la platine de vos parents.</p>
-          <div class="v-lecture v-c" style="--i:3">
+          <p class="v-aller v-c" data-jusque="1" style="--i:3"><button type="button" class="v-btn" data-aller="bacs">Voir les disques de la semaine</button></p>
+          <div class="v-lecture v-c" data-des="2" style="--i:3">
             <p class="v-en-cours">Sur la platine : <b data-titre>Moselle Blues</b> <span data-artiste>Trio Kaiser, 1972</span></p>
             <div class="v-egal" data-jusque="2" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
             <div class="v-commandes"><button type="button" class="v-btn" data-lecture aria-pressed="true">Pause</button><button type="button" class="v-btn v-btn--trait" data-suivant>Morceau suivant</button></div>
@@ -42,11 +44,11 @@
     <section class="v-page" data-page="bacs" role="tabpanel">
       <div class="v-bacs-tete">
         <h2 class="v-h2 v-c" style="--i:0">Les bacs de la semaine.</h2>
-        <div class="v-genres v-c" style="--i:1" role="group" aria-label="Genres">
+        <div class="v-genres v-c" data-des="2" style="--i:1" role="group" aria-label="Genres">
           <button type="button" data-genre="tous" aria-pressed="true">Tous</button><button type="button" data-genre="jazz" aria-pressed="false">Jazz</button><button type="button" data-genre="soul" aria-pressed="false">Soul</button><button type="button" data-genre="rock" aria-pressed="false">Rock</button><button type="button" data-genre="electro" aria-pressed="false">Électro</button><button type="button" data-genre="chanson" aria-pressed="false">Chanson</button>
         </div>
       </div>
-      <p class="v-aide v-c" style="--i:2">Touchez une pochette pour la retourner.</p>
+      <p class="v-aide v-c" data-des="2" style="--i:2">Touchez une pochette pour la retourner.</p>
       <ul class="v-grille">
         {{VINYL_POCHETTES}}
       </ul>
@@ -56,7 +58,7 @@
       </div>
     </section>
 
-    <section class="v-page" data-page="concerts" role="tabpanel">
+    <section class="v-page" data-page="concerts" data-des="2" role="tabpanel">
       <h2 class="v-h2 v-c" style="--i:0">En concert dans la boutique.</h2>
       <ul class="v-affiches">
         <li class="v-c" style="--i:1;--f:#FF4F8B"><b>Ven. 23 janv.</b><h3>Trio Kaiser</h3><p>Jazz acoustique entre les bacs, 40 places, entrée libre.</p></li>

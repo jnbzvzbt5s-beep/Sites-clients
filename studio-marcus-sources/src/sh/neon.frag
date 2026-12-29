@@ -16,7 +16,7 @@ vec4 image(vec2 f){
   /* pénombre chaude qui tombe d'en haut */
   vec3 L0=normalize(vec3(-.35,.75,.55));float sp=exp(-dot(u*vec2(.72,1.)-vec2(-.10,.34),u*vec2(.72,1.)-vec2(-.10,.34))*1.6);
   vec3 c=al*(vec3(1.,.80,.60)*max(0.,dot(n,L0))*sp*.62*uAmb+vec3(.105,.082,.078)*(.6+.4*uAmb));
-  float vac=uOn*(.965+.035*sin(uT*61.)*sin(uT*13.));
+  float vac=uOn;
   /* lumière du néon : la lueur floue sert de source, son gradient donne la direction */
   float s=.016;vec4 t0=lire(u);float g0=t0.g,gx=lire(u+vec2(s,0.)).g-lire(u-vec2(s,0.)).g,gy=lire(u+vec2(0.,s)).g-lire(u-vec2(0.,s)).g;
   vec3 ln=normalize(vec3(gx*3.4,gy*3.4,.30+g0*.55));float nl=max(0.,dot(n,ln));

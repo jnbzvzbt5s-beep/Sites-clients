@@ -14,4 +14,4 @@ html.js .mq.joue .ch{animation:mq-pose .6s cubic-bezier(.2,.7,.2,1) var(--d,0ms)
 @media (prefers-reduced-motion:reduce){html.js body .mq .ch,html.js body .mq .m-c,html.js body .mq .v-c{opacity:1;animation:none!important}}
 
 /* liens de menu : une vraie zone pour le doigt, sans changer le dessin */
-.l-liens button,.b-liens button,.p-liens button,.j-liens button{padding:10px 0;margin:-10px 0}
+.l-liens button,.b-liens button,.m-liens button,.v-liens button,.p-liens button,.j-liens button{padding:10px 0;margin:-10px 0}

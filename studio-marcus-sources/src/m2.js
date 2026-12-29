@@ -1,5 +1,6 @@
 /* ---------- M2 : Cave Becker ---------- */
 SM.mq.becker={
+  accueil:'domaine',
   ACC:{judd:[['pinotgris'],"Le Pinot gris, rond et légèrement fumé, répond au collet de porc et aux fèves."],
     poisson:[['riesling','rivaner'],"Le Riesling Grand Premier Cru, ou le Rivaner pour un déjeuner en terrasse."],
     fromage:[['pinotnoir'],"Le Pinot noir : ses tanins souples tiennent tête aux fromages affinés."],
@@ -36,13 +37,13 @@ SM.mq.becker={
     var S=this.SAISON.ete;
     this.v={h:2,px:0,py:0,def:0,neige:0,feuil:1,a:S[0].slice(),b:S[1].slice(),s:S[2].slice()};
     this.c={h:2,px:0,py:0,def:0,s:S,auto:true,t:0};
-    this.ciel=SM.sceneMq(root,'[data-b-ciel]','vallee',{desNiv:2,pixels:4.2e5,pixelsPhoto:2e6,min:.5,uniformes:function(set,t,dt){
+    this.ciel=SM.sceneMq(root,'[data-b-ciel]','vallee',{desNiv:2,uniformes:function(set,t,dt){
       var v=self.v,c=self.c,V=SM.vers,i;
-      if(c.auto&&SM.niv('becker')>1&&!SM.reduit()){c.t+=dt;c.h=1.95-.95*Math.sin(c.t*.21);self.curseur()}
+      if(c.auto&&SM.niv('becker')>1&&!SM.reduit()){c.t+=dt;var J=[2,2.75,1.75,1],q=c.t/8.5,z=Math.floor(q),f=Math.max(0,(q-z)*8.5-6.2)/2.3;f=f*f*(3-2*f);c.h=J[z%4]+(J[(z+1)%4]-J[z%4])*f;self.curseur()}
       V(v,'h',c.h,dt,3);V(v,'px',c.px,dt,3);V(v,'py',c.py,dt,3);V(v,'def',c.def,dt,8);V(v,'neige',c.s[3],dt,1.6);V(v,'feuil',c.s[4],dt,1.6);
       for(i=0;i<3;i++){V(v.a,i,c.s[0][i],dt,1.6);V(v.b,i,c.s[1][i],dt,1.6);V(v.s,i,c.s[2][i],dt,1.6)}
       set('uP',[v.px,v.py]);set('uH',v.h);set('uVert',v.a);set('uVert2',v.b);set('uSol',v.s);set('uNeige',v.neige);set('uFeuil',v.feuil);
-      set('uAv',(SM.niv('becker')>1?.3-.3*Math.cos(t*.06):0)+v.def*.5);
+      set('uAv',(SM.niv('becker')>1?.12:0)+v.def*.5);
     }});
     SM.pointeur(hero,function(x,y){if(SM.niv('becker')>1){self.c.px=x*1.1;self.c.py=-y}});
     var cur=this.cur=$('[data-b-heure]',root);
@@ -50,10 +51,10 @@ SM.mq.becker={
     // la bouteille
     var z=$('[data-b-bout]',root),R=this.V.riesling;
     this.bv={yaw:-.35,pit:.09,f:0,niv:2.4,b:0,g:R.g.slice(),v:R.v.slice(),c:R.c.slice(),mont:0};this.bc={yaw:-.35,pit:.09,k:'riesling',libre:0};
-    this.toile=SM.toile(768,512);this.etiquette('riesling');
-    this.bo=SM.sceneMq(root,z,'bouteille',{desNiv:2,apartir:2,pixels:4.5e5,pixelsPhoto:1.2e6,min:.42,textures:{uTxt:this.toile},uniformes:function(set,t,dt){
+    this.toile=SM.toile(1536,1024);this.etiquette('riesling');
+    this.bo=SM.sceneMq(root,z,'bouteille',{desNiv:2,apartir:2,textures:{uTxt:this.toile},uniformes:function(set,t,dt){
       var v=self.bv,c=self.bc,W=self.V[c.k],V=SM.vers,i;
-      if(performance.now()>c.libre&&!SM.reduit())c.yaw+=(Math.sin(t*.55)*.42-c.yaw)*(1-Math.exp(-dt*1.6));
+      if(performance.now()>c.libre&&!SM.reduit())c.yaw+=(SM.pose(t,6.5,2.4)*.42-c.yaw)*(1-Math.exp(-dt*3));
       V(v,'yaw',c.yaw,dt,8);V(v,'pit',c.pit,dt,8);V(v,'f',W.f,dt,5);V(v,'b',W.b||0,dt,4);V(v,'niv',W.f===1?2.2:W.f===2?2.28:2.4,dt,5);
       for(i=0;i<3;i++){V(v.g,i,W.g[i],dt,5);V(v.v,i,W.v[i],dt,5);V(v.c,i,W.c[i],dt,5)}
       var r=z.getBoundingClientRect(),k=Math.min(.40,.40*r.width/(r.height||1)*1.35);
@@ -75,18 +76,18 @@ SM.mq.becker={
   etiquette:function(k){
     var c=this.toile,g=c.getContext('2d'),W=this.V[k],nom=SM.p.nom&&SM.p.vitrine==='becker'?SM.p.nom:'Cave Becker',i;
     var SE="'Instrument Serif',Georgia,serif",FR="Fraunces,Georgia,serif";
-    g.clearRect(0,0,768,512);g.fillStyle='#F6EAD2';g.beginPath();var x=8,y=8,w=752,h=496,r=20;g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.fill();
+    g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,768,512);g.fillStyle='#F6EAD2';g.beginPath();var x=8,y=8,w=752,h=496,r=20;g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.fill();
     g.strokeStyle='#B07F3C';g.lineWidth=5;g.strokeRect(32,32,704,448);g.lineWidth=1.5;g.strokeRect(42,42,684,428);
     // les coteaux gravés
     g.strokeStyle='#8A4A3A';g.lineWidth=2;
     for(i=0;i<9;i++){g.beginPath();for(var q=0;q<=640;q+=16){var yy=226-i*5-Math.sin(q*.0082+i*.12)*26-Math.sin(q*.021+1)*9;q?g.lineTo(64+q,yy):g.moveTo(64,yy)}g.stroke()}
-    g.fillStyle='#D9705A';g.beginPath();g.arc(520,122,26,0,7);g.fill();
+    g.fillStyle='#D9705A';g.beginPath();g.arc(628,128,26,0,7);g.fill();
     function cale(t,police,max,taille){do{g.font=police.replace('#',taille);taille-=2}while(g.measureText(t).width>max&&taille>18);g.fillText(t,384,0)}
     g.textAlign='center';g.fillStyle='#4A1F35';
     g.save();g.translate(0,112);cale(nom,"600 #px "+FR,360,46);g.restore();
-    g.save();g.translate(0,350);cale(W.n,"#px "+SE,640,124);g.restore();
-    g.save();g.translate(0,404);cale(W.d,"#px "+SE,620,46);g.restore();
-    g.save();g.translate(0,450);cale('Remich, Moselle luxembourgeoise',"#px "+SE,600,30);g.restore();
+    g.save();g.translate(0,340);cale(W.n,"#px "+SE,640,124);g.restore();
+    g.save();g.translate(0,408);cale(W.d,"#px "+SE,620,46);g.restore();
+    g.save();g.translate(0,452);cale('Remich, Moselle luxembourgeoise',"#px "+SE,600,30);g.restore();
     if(this.bo)this.bo.texture('uTxt',c);
   },
   curseur:function(main){

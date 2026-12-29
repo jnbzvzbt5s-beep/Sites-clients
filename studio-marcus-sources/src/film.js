@@ -1,4 +1,4 @@
-/* ---------- La visite en une minute : une boutique monte de 299 à 599 € sous les yeux du commerçant ---------- */
+/* ---------- La visite en une minute : une boutique monte de {{P1}} à {{P3}} € sous les yeux du commerçant ---------- */
 SM.module('film',function(){
   var c=$('[data-calque]'),cadre=$('[data-calque-cadre]',c),scene=$('[data-scene]',c),jeton=0,bo=null,doigt=null,txt=null,pas=0,TOTAL=10;
   function el(t,cl,tx,pere){var e=D.createElement(t);e.className=cl;if(tx)e.textContent=SM.fr(tx);if(pere)pere.appendChild(e);return e}
@@ -15,9 +15,9 @@ SM.module('film',function(){
     doigt.classList.remove('appuie');void doigt.offsetWidth;doigt.classList.add('appuie');await dort(j,160);e.click();await dort(j,apres||450);
   }
   async function monte(j,n,t){
-    await dire(j,t,900);await touche(j,$('[data-monter]',c),300);doigt.classList.remove('la');
-    for(var i=0;i<60&&(SM.niv('lenz')<n||$('.travaux',c));i++)await dort(j,150);
-    await dort(j,900);
+    await dire(j,t,900);await touche(j,$('[data-vers="'+n+'"]',c),300);doigt.classList.remove('la');
+    for(var i=0;i<60&&(SM.niv('lenz')<n||H.classList.contains('niv-passe'));i++)await dort(j,150);
+    await dort(j,1100);
   }
   async function jouer(){
     stop();var j=++jeton,i;pas=0;SM.enFilm=true;
@@ -29,12 +29,12 @@ SM.module('film',function(){
     bo=el('div','film','',scene);txt=el('p','film-txt','',bo);txt.setAttribute('role','status');
     var b=el('button','film-stop','Arrêter',bo);b.type='button';b.addEventListener('click',stop);
     try{
-      await dire(j,"Une chocolaterie, en Vitrine à 299 €. Une page où tout est à sa place.",3300);
+      await dire(j,"Une chocolaterie, en Vitrine à {{P1}} €. Une page où tout est à sa place.",3300);
       await dire(j,"Le visiteur touche le bonbon, et le bonbon s'ouvre.",300);await touche(j,'[data-couche-btn="coeur"]',1100);await touche(j,'[data-couche-btn="praline"]',1200);
-      await monte(j,2,"La boutique grandit : on passe en Vitrine Pro, à 549 €.");
+      await monte(j,2,"La boutique grandit : on passe en Vitrine Pro, à {{P2}} €.");
       await dire(j,"Cinq pages. Chaque bonbon a la sienne, et tourne sous le doigt.",300);await touche(j,'[data-pg-btn="collection"]',900);await touche(j,'[data-bb="4"]',1300);await touche(j,'[data-bb="9"]',1500);
       await dire(j,"Les avis et les chiffres de la maison rassurent le client.",200);await touche(j,'[data-pg-btn="avis"]',2300);
-      await monte(j,3,"Dernière marche : le Sur-mesure, à 599 €.");
+      await monte(j,3,"Dernière marche : le Sur-mesure, à {{P3}} €.");
       await dire(j,"Le client remplit son coffret, case par case.",200);await touche(j,'[data-pg-btn="coffret"]',900);
       for(i=0;i<3;i++)await touche(j,'[data-pal="'+[0,5,8][i]+'"]',60);
       await touche(j,'[data-cof-surprise]',800);

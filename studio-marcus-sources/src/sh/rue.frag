@@ -81,7 +81,7 @@ vec3 enseignes(vec3 o,vec3 d,float tm,vec3 c){ /* panneaux perpendiculaires, gui
     if(t<tm){
       vec3 co=coul(k);vec2 q=vec2((p.x-s*(W-1.02))/.92,(p.y-4.35)/.92);
       float ca=max(abs(q.x)-1.,abs(q.y)-.335);
-      float a=smoothstep(.0,.2,uAllume*1.9-.09*float(i));float vac=.93+.07*sin(uT*31.+k*9.)*step(.4,h1(floor(uT*3.)+k));
+      float a=smoothstep(.0,.2,uAllume*1.9-.09*float(i));float vac=1.;
       if(ca<.0){vec2 uv=vec2(q.x*.375+.5,(mod(k,8.)+.5+clamp(q.y/.67,-.5,.5))/8.);vec4 x=texture2D(uTxt,uv);
         vec3 f=vec3(.045,.032,.028)+co*.055*a;f+=co*x.r*1.15*a*vac;f=mix(f,mix(co,vec3(1.,.96,.88),.72)*1.35,x.g*a*vac);f=mix(f,co*.95*a+.03,smoothstep(-.035,-.018,ca));c=mix(c,f,fo);}
       c+=co*a*vac*fo*(.30*exp(-max(ca,0.)*4.2)+.075*exp(-max(ca,0.)*1.1));
@@ -89,8 +89,8 @@ vec3 enseignes(vec3 o,vec3 d,float tm,vec3 c){ /* panneaux perpendiculaires, gui
       float bra=max(abs(p.y-4.35-.42)-.016,-(p.x*s-(W-2.0)));if(bra<0.&&ca>0.)c=mix(c,vec3(.02),fo);
     }
     /* guirlande tendue d'un mur à l'autre */
-    if(mod(n,2.)<.5&&t<tm+2.){float zg=t;vec2 q=p.xy;float y=5.15+.085*q.x*q.x+.06*sin(uT*.8+n);float ds=abs(q.y-y);if(abs(q.x)<W){c=mix(c,vec3(.015),smoothstep(.012,.003,ds)*fo*.8);
-      float b=q.x*2.1;float ib=floor(b);vec2 e=vec2((fract(b)-.5)/2.1,q.y-(5.15+.085*pow((ib+.5)/2.1,2.)+.06*sin(uT*.8+n))+.07);float r=length(e);float al=.75+.25*sin(uT*1.3+ib*2.+n);al*=uAllume;
+    if(mod(n,2.)<.5&&t<tm+2.){float zg=t;vec2 q=p.xy;float y=5.15+.085*q.x*q.x;float ds=abs(q.y-y);if(abs(q.x)<W){c=mix(c,vec3(.015),smoothstep(.012,.003,ds)*fo*.8);
+      float b=q.x*2.1;float ib=floor(b);vec2 e=vec2((fract(b)-.5)/2.1,q.y-(5.15+.085*pow((ib+.5)/2.1,2.))+.07);float r=length(e);float al=.92+.08*sin(uT*.8+ib*2.+n);al*=uAllume;
       vec3 cb=mix(vec3(1.,.62,.24),vec3(1.,.80,.48),h1(ib+n));c+=cb*al*fo*(smoothstep(.050,.028,r)*1.1+.050/(r*r*90.+.35)*.5);}}
     /* réverbère, un sur deux */
     if(mod(n,2.)>.5){float sx=mod(id,2.)<.5?1.:-1.;vec2 q=vec2(p.x-sx*(W-.62),p.y);if(t<tm+1.&&false)c=c;
@@ -125,8 +125,6 @@ vec4 image(vec2 f){
     vec3 L=vec3(.045,.028,.020);for(int i=0;i<5;i++){float nn=floor(p.z/(PAS*.5))-1.+float(i);float s=mod(nn,2.)<.5?-1.:1.;float id=floor(nn*.5+.01);float zs=(s<0.?(id+.5)*PAS:id*PAS)-.35;vec2 e=vec2(p.x-s*W,(p.z-zs)*.8);L+=mix(coul(s<0.?id*2.:id*2.+1.),vec3(1.,.78,.5),.40)*1.7*exp(-dot(e,e)*.42)*uAllume;}
     c=al*(L+.05)*2.1+m*fr*hu*2.05*(.60+.55*fl+.22);c=mix(c,nuitC(vec3(0.,.03,1.))*.9,1.-exp(-ts*.030));
   }else c=monde(o,d);
-  /* pluie */
-  if(uPluie>.01){for(int i=0;i<3;i++){float k=float(i);vec2 q=u*vec2(9.+7.*k,1.15+.4*k);q.x+=q.y*.32+k*3.;q.y+=uT*(3.2-.5*k);vec2 id=floor(q);vec2 e=fract(q);float h=h2(id);float x=smoothstep(.055,.0,abs(e.x-.2-.6*h2(id+3.)))*smoothstep(.0,.35,e.y)*smoothstep(1.,.75,e.y)*step(.62,h);c+=vec3(1.,.82,.62)*x*uPluie*(.050-.010*k);}}
   c*=uLum;c*=1.-.28*pow(length(u0*vec2(.62/max(as,.8),.72)),2.4);
   c=mix(c,1.-exp(-(c-.7)*1.3)*.30,step(.7,c));
   return vec4(c,1.);}

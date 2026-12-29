@@ -1,0 +1,3 @@
+# vallée : le matin, midi, le soir, la nuit : bash dev/v.sh heure saison sortie largeur hauteur
+S=${2:-ete}; case $S in ete) A="[0.24,0.34,0.10]" B="[0.36,0.42,0.13]" C="[0.46,0.32,0.22]" N=0 F=1;; automne) A="[0.70,0.32,0.08]" B="[0.78,0.52,0.12]" C="[0.42,0.27,0.18]" N=0 F=1;; printemps) A="[0.32,0.46,0.12]" B="[0.46,0.54,0.20]" C="[0.46,0.33,0.22]" N=0 F=0.75;; hiver) A="[0.30,0.24,0.18]" B="[0.34,0.28,0.20]" C="[0.40,0.30,0.24]" N=1 F=0.2;; esac
+NODE_PATH=node_modules node dev/ombre.js vallee ${4:-2000} ${5:-1150} $3 "{\"uP\":[0,0],\"uH\":$1,\"uVert\":$A,\"uVert2\":$B,\"uSol\":$C,\"uNeige\":$N,\"uAv\":0.12,\"uFeuil\":$F,\"uT\":5}" 1

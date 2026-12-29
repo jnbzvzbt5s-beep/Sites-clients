@@ -1,5 +1,6 @@
 <a class="evitement" href="#contenu">Aller au contenu</a>
-<div class="rideau" aria-hidden="true"><span class="logo-neon"><span class="logo-eteint"></span><span class="logo-allume"></span></span></div>
+{{LOGO_DEFS}}
+<div class="rideau" aria-hidden="true"><span class="logo-neon">{{LOGO:logo-eteint}}{{LOGO:logo-allume}}</span></div>
 <div class="ambiance" aria-hidden="true"></div>
 <div class="halo" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
@@ -7,7 +8,7 @@
 <div class="pastille" aria-hidden="true">Entrer</div>
 
 <header class="entete">
-  <a class="entete-logo" href="#haut" aria-label="Studio Marcus, retour en haut"><img class="entete-mono" src="{{LOGO_MONO}}" alt="" width="167" height="120"><img class="entete-mot" src="{{LOGO_MOT}}" alt="" width="422" height="70"></a>
+  <a class="entete-logo" href="#haut" aria-label="Studio Marcus, retour en haut"><svg class="entete-mono" viewBox="192 5 210 148" aria-hidden="true"><use href="#lg-sm"/><use href="#lg-or"/></svg><svg class="entete-mot" viewBox="7 157 594 90" aria-hidden="true"><use href="#lg-mot"/></svg></a>
   <nav class="entete-liens" aria-label="Navigation principale">
     <a href="#rue">La rue</a><a href="#tarifs">Tarifs</a><a class="needs-js" href="#devis">Devis</a><a href="#contact">Contact</a>
   </nav>
@@ -22,7 +23,7 @@
     <h1 class="hero-h1" id="hero-titre"><span class="hero-heure" data-heure>Vos clients vous cherchent.</span><span class="hero-suite" data-suite>Qu'est-ce qu'ils trouvent ?</span></h1>
     <p class="hero-intro">Je conçois des sites pour les commerces, artisans et cabinets du Luxembourg. Un prix fixe annoncé d'avance, et vous ne payez qu'une fois le site en ligne.</p>
     <ul class="reperes">
-      <li>Dès 299 €</li><li>En ligne en 7 à 14 jours</li><li>Maquette gratuite sous 48 h</li><li>Payé après la mise en ligne</li>
+      <li>Dès {{P1}} €</li><li>En ligne en 7 à 14 jours</li><li>Maquette gratuite sous 48 h</li><li>Payé après la mise en ligne</li>
     </ul>
     <div class="hero-actions">
       <a class="btn btn--plein" href="#rue" data-bouton-principal>Entrer dans la rue</a>
@@ -61,15 +62,15 @@
   <div class="cadre">
     <div class="rue-entree">
       <h2 class="titre" id="rue-titre">La rue des vitrines.</h2>
-      <p class="chapeau">Six commerces imaginaires, trois formules. Chaque vitrine est un vrai site : entrez-y, puis faites-la monter de niveau sous vos yeux.</p>
-      <p class="rue-film needs-js"><button type="button" class="btn btn--trait" data-film><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>Voir une boutique monter de niveau, en une minute</button></p>
+      <p class="chapeau">Six commerces imaginaires, six vrais sites. Entrez dans l'un d'eux : en bas à droite, un bouton le fait passer d'une formule à l'autre, sous vos yeux.</p>
+      <p class="rue-film needs-js"><button type="button" class="btn btn--trait" data-film><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>Voir la démonstration</button></p>
     </div>
 
     <div class="palier palier--1">
       <div class="plaque-formule">
-        <h3 class="plaque-nom">Vitrine</h3><p class="plaque-prix">299 €</p>
+        <h3 class="plaque-nom">Vitrine</h3><p class="plaque-prix">{{P1}} €</p>
         <span class="ampoules" role="img" aria-label="Niveau 1 sur 3"><i class="on"></i><i></i><i></i></span>
-        <p class="plaque-texte">La beauté immobile. Une page où tout est à sa place : qui vous êtes, où vous trouver, quand venir. Ces deux boutiques peuvent passer en Vitrine Pro, puis en Sur-mesure.</p>
+        <p class="plaque-texte">La beauté immobile. Une page où tout est à sa place : qui vous êtes, où vous trouver, quand venir.</p>
       </div>
     </div>
     {{VT:lenz}}
@@ -77,9 +78,9 @@
 
     <div class="palier palier--2">
       <div class="plaque-formule">
-        <h3 class="plaque-nom">Vitrine Pro</h3><p class="plaque-prix">549 €</p>
+        <h3 class="plaque-nom">Vitrine Pro</h3><p class="plaque-prix">{{P2}} €</p>
         <span class="ampoules" role="img" aria-label="Niveau 2 sur 3"><i class="on"></i><i class="on"></i><i></i></span>
-        <p class="plaque-texte">La beauté qui bouge. Plusieurs pages, vos chiffres, vos avis, et un site qui guide le regard. Ces deux boutiques peuvent passer en Sur-mesure.</p>
+        <p class="plaque-texte">La beauté qui bouge. Plusieurs pages, vos chiffres, vos avis, et un site qui guide le regard.</p>
       </div>
     </div>
     {{VT:minett}}
@@ -87,7 +88,7 @@
 
     <div class="palier palier--3">
       <div class="plaque-formule">
-        <h3 class="plaque-nom">Sur-mesure</h3><p class="plaque-prix">599 €</p>
+        <h3 class="plaque-nom">Sur-mesure</h3><p class="plaque-prix">{{P3}} €</p>
         <span class="ampoules" role="img" aria-label="Niveau 3 sur 3"><i class="on"></i><i class="on"></i><i class="on"></i></span>
         <p class="plaque-texte">La beauté qui répond. Le site prend les réservations et les commandes à votre place.</p>
       </div>
@@ -175,20 +176,20 @@
     <div class="grille tarifs">
       <article class="tarif tarif--mat">
         <div class="tarif-tete"><h3 class="tarif-nom">Vitrine</h3><span class="ampoules" role="img" aria-label="Niveau 1 sur 3"><i class="on"></i><i></i><i></i></span></div>
-        <p class="tarif-prix">299 €</p>
+        <p class="tarif-prix">{{P1}} €</p>
         <ul class="tarif-liste"><li>Une page complète, pensée d'abord pour le téléphone</li><li>Horaires, contact et plan d'accès</li><li>Galerie de photos</li><li>Nom de domaine et hébergement la première année</li><li>En ligne en 7 jours</li></ul>
         <a class="btn btn--trait tarif-voir" href="#voir-lenz" data-ouvrir="lenz" data-ouvrir-niv="1">Voir la Chocolaterie Lenz en Vitrine</a>
       </article>
       <article class="tarif tarif--lumiere">
         <div class="tarif-tete"><h3 class="tarif-nom">Vitrine Pro</h3><span class="ampoules" role="img" aria-label="Niveau 2 sur 3"><i class="on"></i><i class="on"></i><i></i></span></div>
-        <p class="tarif-prix">549 €</p>
+        <p class="tarif-prix">{{P2}} €</p>
         <p class="tarif-demande">Le plus demandé</p>
         <ul class="tarif-liste"><li>Jusqu'à 5 pages</li><li>Animations sur mesure</li><li>Carte, catalogue ou prestations avec prix</li><li>Avis clients et chiffres mis en avant</li><li>Un moment signature animé, conçu pour votre commerce</li><li>Formulaire de contact vers votre <span class="insec">e-mail</span></li><li>2 langues</li><li>Fiche Google et référencement local</li></ul>
         <a class="btn btn--trait tarif-voir" href="#voir-lenz" data-ouvrir="lenz" data-ouvrir-niv="2">La même en Vitrine Pro</a>
       </article>
       <article class="tarif tarif--cuivre">
         <div class="tarif-tete"><h3 class="tarif-nom">Sur-mesure</h3><span class="ampoules" role="img" aria-label="Niveau 3 sur 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
-        <p class="tarif-prix">599 €</p>
+        <p class="tarif-prix">{{P3}} €</p>
         <ul class="tarif-liste"><li>Tout ce que contient la Vitrine Pro</li><li>Réservation ou prise de rendez-vous en ligne</li><li>Commande en ligne, à emporter ou en livraison</li><li>Paiement en ligne par lien sécurisé</li><li>4 langues</li><li>Une heure de prise en main</li></ul>
         <a class="btn btn--trait tarif-voir" href="#voir-lenz" data-ouvrir="lenz" data-ouvrir-niv="3">La même en Sur-mesure</a>
       </article>
@@ -219,7 +220,7 @@
         <p class="devis-lib">Votre formule</p>
         <p class="devis-formule" data-devis-formule>Vitrine</p>
         <span class="ampoules" data-devis-amp role="img" aria-label="Niveau 1 sur 3"><i class="on"></i><i></i><i></i></span>
-        <p class="devis-prix"><b data-devis-prix>299 €</b><span data-devis-maint></span></p>
+        <p class="devis-prix"><b data-devis-prix>{{P1}} €</b><span data-devis-maint></span></p>
         <p class="devis-delai" data-devis-delai>En ligne en 7 jours, maquette gratuite sous 48 h.</p>
         <p class="devis-exemple">Exemple dans la rue : <a href="#voir-lenz" data-devis-ex data-ouvrir="lenz">Chocolaterie Lenz</a></p>
         <a class="btn btn--plein" data-devis-mail href="mailto:studio.marcus.web@gmail.com">Recevoir ce devis par e-mail</a>
@@ -262,23 +263,35 @@
 </main>
 
 <footer class="pied">
-  <span class="pied-logo" role="img" aria-label="Studio Marcus"></span>
+  <span role="img" aria-label="Studio Marcus">{{LOGO:pied-logo}}</span>
   <p>Studio Marcus, Esch-sur-Alzette, Luxembourg.</p>
   <p class="pied-note">Les six commerces présentés sont imaginaires : ce sont des démonstrations.</p>
 </footer>
 
 <div class="calque" data-calque role="dialog" aria-modal="true" aria-label="Boutique" hidden>
   <div class="calque-barre">
-    <div class="calque-id"><span class="calque-nom" data-calque-nom></span><span class="calque-mention" data-calque-mention></span></div>
-    <div class="niveaux" role="group" aria-label="Niveau de la boutique" data-niveaux><button type="button" data-niv-btn="1" aria-pressed="true">Vitrine</button><button type="button" data-niv-btn="2" aria-pressed="false">Vitrine Pro</button><button type="button" data-niv-btn="3" aria-pressed="false">Sur-mesure</button></div>
-    <div class="bascule" role="group" aria-label="Format d'affichage"><button type="button" aria-pressed="true" data-mode="ordi">Ordinateur</button><button type="button" aria-pressed="false" data-mode="tel">Téléphone</button></div>
-    <button type="button" class="btn btn--trait calque-sortir" data-sortir>Sortir</button>
+    <button type="button" class="calque-sortir" data-sortir><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg><span>Sortir</span></button>
+    <div class="calque-id">
+      <button type="button" class="calque-chev" data-prec aria-label="Boutique précédente"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2 10l8 8"/></svg></button>
+      <p><span class="calque-nom" data-calque-nom></span><span class="calque-mention" data-calque-mention></span></p>
+      <button type="button" class="calque-chev" data-suiv aria-label="Boutique suivante"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg></button>
+    </div>
+    <div class="calque-droite">
+      <div class="bascule" role="group" aria-label="Format d'affichage"><button type="button" aria-pressed="true" data-mode="ordi" aria-label="Ordinateur"><svg viewBox="0 0 26 20" aria-hidden="true"><rect x="2" y="2" width="22" height="13" rx="2"/><path d="M8.500 18.500h9"/></svg></button><button type="button" aria-pressed="false" data-mode="tel" aria-label="Téléphone"><svg viewBox="0 0 26 20" aria-hidden="true"><rect x="8" y="1" width="10" height="18" rx="2.500"/><path d="M11.500 16h3"/></svg></button></div>
+      <a class="btn btn--plein" data-veux href="mailto:studio.marcus.web@gmail.com">Je veux ce site</a>
+    </div>
   </div>
-  <div class="calque-scene" data-scene><div class="calque-cadre" data-calque-cadre></div></div>
-  <div class="calque-pied">
-    <button type="button" class="btn btn--trait" data-prec>Boutique précédente</button>
-    <div class="calque-milieu"><button type="button" class="btn monter" data-monter>Passer en Vitrine Pro</button><a class="btn btn--plein veux" data-veux href="mailto:studio.marcus.web@gmail.com" hidden>Je veux cette version</a></div>
-    <button type="button" class="btn btn--trait" data-suiv>Boutique suivante</button>
+  <div class="calque-scene" data-scene>
+    <div class="calque-cadre" data-calque-cadre></div>
+    <i class="trait" aria-hidden="true"></i>
+    <div class="coin">
+      <div class="dock" data-dock role="group" aria-label="Changer de formule">
+        <p class="dock-ici"><span class="ampoules" role="img" aria-label="Niveau 1 sur 3"><i></i><i></i><i></i></span><b data-dock-nom></b><span data-dock-prix></span><a data-veux href="mailto:studio.marcus.web@gmail.com">Je veux ce site</a></p>
+        <button type="button" class="dock-b" data-vers="2"></button>
+        <button type="button" class="dock-b" data-vers="3"></button>
+        <button type="button" class="dock-plus" data-dock-plus aria-label="Voir les autres formules"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+      </div>
+    </div>
   </div>
   <p class="sr" role="status" data-niv-dit></p>
 </div>

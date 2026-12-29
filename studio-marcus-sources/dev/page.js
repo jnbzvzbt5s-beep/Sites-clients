@@ -1,0 +1,4 @@
+// photographie la page entière par écrans : node dev/page.js 1440 900 sortie   (DPR=1)
+const {chromium}=require('playwright');(async()=>{const [,,w,h,o]=process.argv;const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+const p=await b.newPage({viewport:{width:+w,height:+h},isMobile:+w<500,hasTouch:+w<500,deviceScaleFactor:+(process.env.DPR||1)});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file://'+require('path').resolve(__dirname,'../../index.html')+'?heure=15:47');await p.waitForTimeout(3500);
+const H=await p.evaluate(()=>document.documentElement.scrollHeight);let i=0;for(let y=0;y<H;y+=+h*.92){await p.evaluate(y=>scrollTo({top:y,behavior:'instant'}),y);await p.waitForTimeout(700);await p.screenshot({path:`${o}-${String(i++).padStart(2,'0')}.png`})}console.log(i,'écrans',H);await b.close()})()

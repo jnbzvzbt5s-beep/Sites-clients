@@ -7,6 +7,9 @@ S = os.path.join(R, 'src')
 OUT = os.path.join(R, '..', 'index.html')
 NB = ' '
 
+# Les trois prix du site : ils ne sont écrits qu'ici
+PRIX = [299, 549, 890]
+
 def lire(n, defaut=''):
     p = os.path.join(S, n)
     return open(p, encoding='utf-8').read() if os.path.exists(p) else defaut
@@ -37,29 +40,23 @@ def typo_html(h):
 
 VT = [
  dict(id='lenz', nom='Chocolaterie Lenz', f='f-lenz', ens='laque', lum='#D4A35A', cote='g',
-      lieu='Chocolatier à Luxembourg-Ville', formule='Vitrine', prix='299 €', n=1,
-      desc="Une page noire et or, comme un écrin de bonbons : la collection, les ateliers du samedi, l'adresse. Le chocolat coule sur le titre et un bonbon s'ouvre en coupe.",
-      essai="Essayez : touchez une couche du bonbon."),
+      lieu='Chocolatier à Luxembourg-Ville', formule='Vitrine', prix=PRIX[0], n=1,
+      desc="Une page noire et or, comme un écrin de bonbons : la collection, les ateliers du samedi, l'adresse. Le chocolat coule sur le titre et un bonbon s'ouvre en coupe."),
  dict(id='becker', nom='Cave Becker', f='f-becker', ens='laiton', lum='#F2A65A', cote='d',
-      lieu='Vigneron à Remich', formule='Vitrine', prix='299 €', n=1,
-      desc="Une page au coucher du soleil sur la Moselle : les collines défilent en profondeur, les cinq vins se présentent et les accords se font d'un geste.",
-      essai="Essayez : choisissez un plat, le bon vin s'allume."),
+      lieu='Vigneron à Remich', formule='Vitrine', prix=PRIX[0], n=1,
+      desc="Une page au coucher du soleil sur la Moselle : les collines défilent en profondeur, les cinq vins se présentent et les accords se font d'un geste."),
  dict(id='minett', nom='Brasserie Minett', f='f-minett', ens='led', lum='#E39B2D', cote='g',
-      lieu='Microbrasserie à Esch-sur-Alzette', formule='Vitrine Pro', prix='549 €', n=2,
-      desc="Quatre pages sous les hauts-fourneaux : le verre se remplit de la bière choisie, la brasserie se raconte en chiffres, l'agenda et le taproom suivent.",
-      essai="Essayez : changez de bière, le verre se remplit."),
+      lieu='Microbrasserie à Esch-sur-Alzette', formule='Vitrine Pro', prix=PRIX[1], n=2,
+      desc="Quatre pages sous les hauts-fourneaux : le verre se remplit de la bière choisie, la brasserie se raconte en chiffres, l'agenda et le taproom suivent."),
  dict(id='vinyl', nom='Vinyl Galerie', f='f-vinyl', ens='rose', lum='#FF4F8B', cote='d',
-      lieu='Disquaire à Differdange', formule='Vitrine Pro', prix='549 €', n=2,
-      desc="La platine tourne, le bras se pose, les pochettes se retournent et les bacs se trient par genre. Quatre pages, comme quatre faces d'un album.",
-      essai="Essayez : retournez une pochette."),
+      lieu='Disquaire à Differdange', formule='Vitrine Pro', prix=PRIX[1], n=2,
+      desc="La platine tourne, le bras se pose, les pochettes se retournent et les bacs se trient par genre. Quatre pages, comme quatre faces d'un album."),
  dict(id='forno', nom='Forno Nero', f='f-forno', ens='rouge', lum='#FF8A3D', cote='g',
-      lieu='Pizzeria à Dudelange', formule='Sur-mesure', prix='599 €', n=3,
-      desc="Le client compose sa pizza ingrédient par ingrédient, la regarde cuire au feu de bois, choisit son créneau et commande. En français, en allemand, en anglais et en portugais.",
-      essai="Essayez : composez votre pizza, puis enfournez-la."),
+      lieu='Pizzeria à Dudelange', formule='Sur-mesure', prix=PRIX[2], n=3,
+      desc="Le client compose sa pizza ingrédient par ingrédient, la regarde cuire au feu de bois, choisit son créneau et commande. En français, en allemand, en anglais et en portugais."),
  dict(id='thill', nom='Maison Thill', f='f-thill', ens='marbre', lum='#E3C58F', cote='d',
-      lieu='Joaillier à Vianden', formule='Sur-mesure', prix='599 €', n=3,
-      desc="La bague se compose en direct : métal, pierre, carats, gravure. Elle pivote sous les doigts, le prix suit, et le rendez-vous se réserve dans la foulée.",
-      essai="Essayez : gravez un prénom dans l'anneau."),
+      lieu='Joaillier à Vianden', formule='Sur-mesure', prix=PRIX[2], n=3,
+      desc="La bague se compose en direct : métal, pierre, carats, gravure. Elle pivote sous les doigts, le prix suit, et le rendez-vous se réserve dans la foulée."),
 ]
 
 def esc(s):
@@ -72,12 +69,6 @@ def enseigne(v):
         return f'<div class="ens ens--neon ens--{v["ens"]}" aria-hidden="true"><span class="neon ens-t"><span>{t}</span><span class="neon-lum">{t}</span></span>{etoile}</div>'
     extra = '<span class="ens-volet"></span>' if v['ens'] == 'led' else ''
     return f'<div class="ens ens--{v["ens"]}" aria-hidden="true"><span class="ens-t">{t}</span>{extra}<span class="ens-projo"></span></div>'
-
-def niveaux(v):
-    if v['n'] > 2: return ''
-    noms = ['Vitrine', 'Vitrine Pro', 'Sur-mesure']; ecart = [250, 50]
-    b = ''.join(f'<button type="button" data-niv-btn="{i+1}" aria-pressed="{"true" if i + 1 == v["n"] else "false"}">{noms[i]}</button>' for i in range(v['n'] - 1, 3))
-    return f'<div class="vt-niv needs-js"><p>La même boutique, en mieux :</p><div class="niveaux" role="group" aria-label="Niveau de la boutique {esc(v["nom"])}">{b}</div><button type="button" class="btn monter" data-monter>Passer en {noms[v["n"]]} <small>+ {ecart[v["n"]-1]} €</small></button></div>'
 
 def vitrine(v, mq):
     amp = ''.join('<i class="on"></i>' if i < v['n'] else '<i></i>' for i in range(3))
@@ -93,10 +84,9 @@ def vitrine(v, mq):
   <div class="vt-plaque">
     <h3 class="vt-nom {v['f']}" data-vt-nom>{esc(v['nom'])}</h3>
     <p class="vt-lieu">{v['lieu']}</p>
-    <p class="vt-formule"><span data-vt-formule>{v['formule']}, {v['prix']}</span><span class="ampoules" role="img" aria-label="Niveau {v['n']} sur 3">{amp}</span></p>
+    <p class="vt-formule"><span data-vt-formule>{v['formule']}, {v['prix']} €</span><span class="ampoules" role="img" aria-label="Niveau {v['n']} sur 3">{amp}</span></p>
     <p class="vt-desc">{v['desc']}</p>
-    <p class="vt-essai">{v['essai']}</p>
-    {niveaux(v)}<div class="vt-actions"><a class="btn {'btn--trait' if v['n'] < 3 else 'btn--plein'}" href="#voir-{v['id']}" data-ouvrir="{v['id']}">Entrer dans la boutique</a></div>
+    <div class="vt-actions"><a class="btn btn--plein" href="#voir-{v['id']}" data-ouvrir="{v['id']}">Entrer dans la boutique</a></div>
   </div>
 </article>'''
 
@@ -153,9 +143,12 @@ def build(out=OUT):
     for v in VT:
         body = body.replace('{{VT:%s}}' % v['id'], vitrine(v, mockup(v['id'])))
     body = body.replace('{{CAMELEON}}', lire('cameleon.html')).replace('{{VIEUX}}', lire('vieux.html')).replace('{{FAQ}}', faq()).replace('{{CHANTIER}}', lire('chantier.html'))
-    def uri(n): return 'data:image/png;base64,' + base64.b64encode(open(os.path.join(R, 'logo', n), 'rb').read()).decode()
-    for k, n in [('LOGO_COMPLET', 'complet.png'), ('LOGO_MONO', 'mono.png'), ('LOGO_MOT', 'mot.png')]:
-        body = body.replace('{{%s}}' % k, uri(n))
+    L = json.load(open(os.path.join(R, 'logo', 'logo.json')))
+    defs = ('<svg class="lg-defs" aria-hidden="true"><defs>'
+      f'<path id="lg-sm" class="lg-c" fill-rule="evenodd" d="{L["sm"]}"/><path id="lg-mot" class="lg-c" fill-rule="evenodd" d="{L["mot"]}"/>'
+      f'<path id="lg-or" class="lg-o" d="{L["orbite"]}{L["e1"]}"/><path id="lg-filet" class="lg-o" d="{L["e2"]}M139.5 276h137.6v2.5H139.5zM329.6 276h138.6v2.5H329.6z"/></defs></svg>')
+    body = body.replace('{{LOGO_DEFS}}', defs)
+    body = re.sub(r'\{\{LOGO:([\w-]+)\}\}', lambda m: f'<svg class="{m.group(1)}" viewBox="0 0 607 300" aria-hidden="true"><use href="#lg-sm"/><use href="#lg-or"/><use href="#lg-mot"/><use href="#lg-filet"/></svg>', body)
     body = typo_html(body)
     css = '\n'.join(lire(n) for n in ['ecrin.css', 'mq.css', 'niveaux.css', 'film.css', 'recu.css', 'chantier.css', 'm1.css', 'm2.css', 'm3.css', 'm4.css', 'm5.css', 'm6.css', 'cameleon.css', 'vieux.css', 'print.css'])
     css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
@@ -163,14 +156,12 @@ def build(out=OUT):
     js = '\n'.join(shaders() if n == 'SHADERS' else lire(n) for n in ['app.js', 'gl.js', 'SHADERS', 'tailles.js', 'outils.js', 'pages.js', 'niveaux.js', 'audio.js', 'm1.js', 'm2.js', 'm3.js', 'm4.js', 'm5.js', 'm6.js', 'hero.js', 'chantier.js', 'conf.js', 'devis.js', 'visite.js', 'film.js', 'recu.js', 'fin.js'])
     js = re.sub(r'(?m)^[ \t]*(//.*|/\*(?:(?!\*/).)*\*/[ \t]*)$', '', js)
     js = re.sub(r'\n\s*', '\n', js)
-    LOGO = 'data:image/png;base64,' + base64.b64encode(open(os.path.join(R, 'logo', 'complet.png'), 'rb').read()).decode()
     head = typo_html(lire('head.html')).replace('{{FAVICON}}', 'data:image/png;base64,' + base64.b64encode(open(os.path.join(R, 'logo', 'favicon.png'), 'rb').read()).decode())
     html = f'''<!doctype html>
 <html lang="fr">
 <head>
 {head}
 <style>
-:root{{--logo-complet:url({LOGO})}}
 {FONTS}
 {css}
 </style>
@@ -183,6 +174,7 @@ def build(out=OUT):
 </body>
 </html>
 '''
+    for i, p in enumerate(PRIX): html = html.replace('{{P%d}} €' % (i + 1), str(p) + NB + '€').replace('{{P%d}}' % (i + 1), str(p))
     open(out, 'w', encoding='utf-8').write(html)
     print(out, len(html.encode('utf-8')) // 1024, 'Ko')
 

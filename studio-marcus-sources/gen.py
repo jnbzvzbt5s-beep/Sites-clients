@@ -130,9 +130,18 @@ def _cover(i):
 def _vinyl_pochettes():
     o = []
     for i, (g, a, t, an, p, e) in enumerate(ALBUMS):
-        o.append(f'''<li class="v-poch" data-g="{g}" style="--i:{i}"><button type="button" class="v-carte" aria-pressed="false" aria-label="{a}, {t} : retourner la pochette"><span class="v-face v-recto"><svg viewBox="0 0 100 100" aria-hidden="true">{_cover(i)}</svg></span><span class="v-face v-verso"><small>{g.capitalize() if g != 'electro' else 'Électro'}, {an}</small><b>{t}</b><span>{a}</span><em>{p}</em><small>{e}</small></span></button><div class="v-sous" data-des="3">{f'<button type="button" data-ecoute="{i}">Écouter</button>' if i < 4 else ''}<button type="button" data-cote="{i}" aria-pressed="false">Mettre de côté</button></div></li>''')
+        o.append(f'''<li class="v-poch" data-g="{g}" style="--i:{i}"><button type="button" class="v-carte" aria-pressed="false" aria-label="{a}, {t} : retourner la pochette"><span class="v-face v-recto"><svg viewBox="0 0 100 100" aria-hidden="true">{_cover(i)}</svg></span><span class="v-face v-verso"><small>{g.capitalize() if g != 'electro' else 'Électro'}, {an}</small><b>{t}</b><span>{a}</span><em>{p}</em><small>{e}</small></span></button><p class="v-leg" data-jusque="1"><b>{t}</b><span>{a}</span><em>{p}</em></p><div class="v-sous" data-des="3">{f'<button type="button" data-ecoute="{i}">Écouter</button>' if i < 4 else ''}<button type="button" data-cote="{i}" aria-pressed="false">Mettre de côté</button></div></li>''')
     return '\n'.join(o)
 G['VINYL_POCHETTES'] = _vinyl_pochettes
+
+# ===== Plan d'accès, aux couleurs de la boutique =====
+def _plan(rue, blocs, route, eau, x, y, tx, ty):
+    b = ''.join(f'<rect x="{a}" y="{c}" width="{w}" height="{h}" rx="7"/>' for a, c, w, h in blocs)
+    return (f'<svg class="plan" viewBox="0 0 640 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="640" height="320" class="pl-sol"/>{eau}<g class="pl-bloc">{b}</g>'
+            f'<path class="pl-rue" d="{route}"/><text class="pl-t" x="{tx}" y="{ty}">{rue}</text>'
+            f'<g transform="translate({x} {y})"><circle class="pl-onde" r="28"/><path class="pl-pin" d="M0 6c-11-13-17-20-17-30a17 17 0 0 1 34 0c0 10-6 17-17 30z"/><circle class="pl-trou" cy="-24" r="6"/></g></svg>')
+G['FORNO_PLAN'] = lambda: _plan('Avenue Grande-Duchesse Charlotte', [(18, 18, 150, 96), (192, 18, 112, 96), (328, 18, 170, 96), (522, 18, 110, 96), (18, 152, 96, 150), (138, 152, 176, 66), (138, 240, 176, 62), (338, 152, 128, 150), (490, 152, 142, 66), (490, 240, 142, 62)], 'M0 133H640', '', 252, 126, 338, 126)
+G['THILL_PLAN'] = lambda: _plan('Grand-Rue', [(18, 18, 120, 70), (160, 30, 90, 80), (18, 112, 92, 66), (130, 132, 96, 60), (18, 200, 170, 100), (330, 20, 90, 58), (440, 26, 90, 72), (552, 18, 78, 90), (404, 214, 100, 88), (526, 196, 104, 106)], 'M0 196C120 210 190 214 262 176S420 96 640 150', '<path class="pl-eau" d="M292-10C250 70 330 120 300 190S250 270 300 340"/>', 214, 186, 420, 172)
 
 # ===== M5 Forno =====
 ING = [('mozza', 1.5), ('champi', 1.5), ('jambon', 2), ('olives', 1), ('poivrons', 1), ('oignons', 1), ('salami', 2), ('roquette', 1.5), ('burrata', 3.5)]
@@ -197,6 +206,6 @@ def _thill_pieces():
     for i, (n, d, p, me, pi, co, ct, pv, gr, cm, cp) in enumerate(P):
         g = f'<path d="M78 58l22-18 22 18-22 26z" fill="{cp}"/><path d="M78 58h44l-22 26z" fill="#fff" opacity=".25"/>' if cp else ''
         px = f'{p:,}'.replace(',', '\u202f')
-        o.append(f'<li class="j-piece" style="--i:{i}" data-modele="{me},{pi},{co},{ct},{pv}" data-grav="{gr}"><span class="j-photo"><canvas width="8" height="8" aria-hidden="true"></canvas><svg viewBox="0 0 200 180" aria-hidden="true"><circle cx="100" cy="96" r="78" fill="#EFE6D8"/><circle cx="100" cy="118" r="38" fill="none" stroke="{cm}" stroke-width="12"/>{g}</svg></span><b>{n}</b><span>{d}</span><em>{px} €</em><button type="button" class="j-partir" data-partir>Partir de celle-ci</button></li>')
+        o.append(f'<li class="j-piece" style="--i:{i}" data-nom="{n}" data-modele="{me},{pi},{co},{ct},{pv}" data-grav="{gr}"><span class="j-photo"><canvas width="8" height="8" aria-hidden="true"></canvas><svg viewBox="0 0 200 180" aria-hidden="true"><circle cx="100" cy="96" r="78" fill="#EFE6D8"/><circle cx="100" cy="118" r="38" fill="none" stroke="{cm}" stroke-width="12"/>{g}</svg></span><b>{n}</b><span>{d}</span><em>{px} €</em><button type="button" class="j-partir" data-des="3" data-partir>Partir de celle-ci</button></li>')
     return '\n'.join(o)
 G['THILL_PIECES'] = _thill_pieces

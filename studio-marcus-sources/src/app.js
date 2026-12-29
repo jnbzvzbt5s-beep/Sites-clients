@@ -179,7 +179,7 @@ SM.module('demo',function(){
   D.addEventListener('click',function(e){
     var t=e.target.closest&&e.target.closest('[data-demo],[data-aller]');if(!t)return;
     var root=t.closest('.mq');if(!root)return;
-    if(t.hasAttribute('data-aller')){var cible=$('[data-section="'+t.getAttribute('data-aller')+'"]',root),mm=SM.mq[root.getAttribute('data-mq')],pg=cible&&cible.getAttribute('data-pg');if(cible&&pg&&mm&&mm.pages&&+root.getAttribute('data-niv')>1){mm.pages.montrer(pg.split(' ')[0],true);return}if(cible)cible.scrollIntoView({behavior:SM.reduit()?'auto':'smooth',block:'start'});return}
+    if(t.hasAttribute('data-aller')){var va=t.getAttribute('data-aller'),cible=$('[data-section="'+va+'"],[data-page="'+va+'"]',root),mm=SM.mq[root.getAttribute('data-mq')],pg=cible&&(cible.getAttribute('data-pg')||cible.getAttribute('data-page'));if(pg&&mm&&mm.aller&&+root.getAttribute('data-niv')>1){mm.aller(pg.split(' ')[0]);return}if(cible)cible.scrollIntoView({behavior:SM.reduit()?'auto':'smooth',block:'start'});return}
     SM.bulle(SM.fr(msgs[t.getAttribute('data-demo')]||"Démonstration : dans le vrai site, ce bouton fonctionne."));
   });
 });
@@ -189,7 +189,6 @@ SM.module('calque',function(){
   var c=$('[data-calque]');if(!c)return;
   var cadre=$('[data-calque-cadre]',c),nomE=$('[data-calque-nom]',c),menE=$('[data-calque-mention]',c);
   var ordre=['lenz','becker','minett','vinyl','forno','thill'];
-  var infos={lenz:['Chocolaterie Lenz','Vitrine'],becker:['Cave Becker','Vitrine'],minett:['Brasserie Minett','Vitrine Pro'],vinyl:['Vinyl Galerie','Vitrine Pro'],forno:['Forno Nero','Sur-mesure'],thill:['Maison Thill','Sur-mesure']};
   var courant=null,hote=null,origine=null,mode='ordi',y=0,tel=null,telEcran=null,enCours=false,fermerApres=false;
   function mqDe(id){return $('.mq[data-mq="'+id+'"]')}
   function vtDe(id){return $('.vt[data-vt="'+id+'"]')}
@@ -212,10 +211,9 @@ SM.module('calque',function(){
     $$('.bascule button',c).forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-mode')===mode?'true':'false')});
   }
   function etiquette(id){
-    var i=infos[id],perso=SM.p.nom&&SM.p.vitrine===id;
-    nomE.textContent=(perso?SM.p.nom:i[0])+', '+(SM.FORMULES?SM.FORMULES[SM.niv(id)].nom:i[1]);
-    menE.textContent=perso?'Démonstration préparée pour '+SM.p.nom:'Commerce imaginaire, démonstration';
-    c.setAttribute('aria-label',(perso?SM.p.nom:i[0])+' : boutique en plein écran, démonstration');
+    var perso=SM.p.nom&&SM.p.vitrine===id,nom=perso?SM.p.nom:SM.NOMS[id];
+    nomE.textContent=nom;menE.textContent=perso?'Démonstration préparée pour '+nom:'Commerce imaginaire, démonstration';
+    c.setAttribute('aria-label',nom+' : boutique en plein écran, démonstration');
   }
   function rendre(){if(SM.calqueMq&&hote){hote.appendChild(SM.calqueMq);if(SM.visiteReset)SM.visiteReset(SM.calqueMq)}SM.calqueMq=null;hote=null;if(SM.mq.vinyl&&SM.mq.vinyl.silence)SM.mq.vinyl.silence();if(SM.surBoutique)SM.surBoutique(null)}
   function monter(id){

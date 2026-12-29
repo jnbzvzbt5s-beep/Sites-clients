@@ -12,6 +12,7 @@
   function clic(){var l=arguments;return function(r){Array.prototype.forEach.call(l,function(s){var b=$(s,r);if(b)b.click()})}}
   /* une section en Vitrine, une page à partir de la Vitrine Pro */
   function vers(pg,sel){return function(r){if(niv(r)>1){pan(r,0);M(r).aller(pg)}else versSection(r,sel)}}
+  function page(p){return function(r){pan(r,0);M(r).aller(p)}}
   function va(sel,m){return function(r){versSection(r,sel,m)}}
   function bas(r){pan(r,1e5)}
   function R(r){SM.visiteReset(r)}
@@ -38,13 +39,23 @@
       return l;
     },
     minett:function(n){
+      if(n<2)return [[2600,R],[2600,va('.m-page[data-page="brasserie"]',0)],[2600,va('.m-page[data-page="taproom"]',0)]];
       var l=[[3400,function(r){R(r);M(r).o.montrer('bieres',true)}],[2400,f('servir','blonde',true)],[2400,f('servir','stout',true)],[2400,f('servir','ipa',true)],[3200,onglet('brasserie')],[3000,onglet('agenda')],[2600,onglet('taproom')]];
       if(n>2)l.push([1200,onglet('reserver')],[800,clic('[data-ag-jour="2"]')],[900,clic('[data-ag-heure="20:00"]')],[2600,clic('.m-table[data-etat="libre"]')]);
       return l;
     },
-    vinyl:function(){return [[3600,function(r){R(r);M(r).o.montrer('platine',true)}],[1900,f('suivant')],[1900,f('suivant')],[2400,onglet('bacs')],[1200,clic('.v-poch:nth-child(1) .v-carte')],[1200,clic('.v-poch:nth-child(4) .v-carte')],[1600,f('genre','jazz')],[1600,f('genre','tous')],[3000,onglet('concerts')],[3000,onglet('atelier')]]},
-    forno:function(){return [[2600,R],[1500,va('.p-atelier',0)],[800,clic('[data-ing-btn="mozza"]')],[800,clic('[data-ing-btn="salami"]')],[800,clic('[data-ing-btn="champi"]')],[1100,clic('[data-ing-btn="roquette"]')],[5600,clic('[data-enfourner]')],[1000,clic('[data-mode-btn="livraison"]','[data-creneau]')],[1200,clic('[data-commander]')],[9000,va('.p-suivi',10)],[2800,va('.p-carte')]]},
-    thill:function(){return [[2600,R],[1700,clic('[data-metal-btn="jaune"]')],[1900,clic('[data-pierre-btn="rubis"]')],[1900,clic('[data-coupe="princesse"]')],[2600,clic('[data-metal-btn="blanc"]','[data-pierre-btn="emeraude"]','[data-coupe="emeraude"]','[data-lum="soir"]')],[2200,clic('[data-pave]')],[2600,function(r){clic('[data-lum="jour"]')(r);var i=$('[data-gravure]',r);i.value='Pour toujours';i.dispatchEvent(new Event('input',{bubbles:true}))}],[1800,va('.j-rdv')],[1100,clic('[data-jour="1"]')],[1000,clic('[data-heure="14:00"]')],[2600,clic('[data-confirmer]')],[2800,va('.j-creations')]]}
+    vinyl:function(n){if(n<2)return [[2600,R],[3000,va('.v-page[data-page="bacs"]',0)],[2600,va('.v-page[data-page="atelier"]',0)]];return [[3600,function(r){R(r);M(r).o.montrer('platine',true)}],[1900,f('suivant')],[1900,f('suivant')],[2400,onglet('bacs')],[1200,clic('.v-poch:nth-child(1) .v-carte')],[1200,clic('.v-poch:nth-child(4) .v-carte')],[1600,f('genre','jazz')],[1600,f('genre','tous')],[3000,onglet('concerts')],[3000,onglet('atelier')]]},
+    forno:function(n){
+      if(n<2)return [[2600,R],[2600,va('.p-carte')],[2600,va('.p-pate')],[2600,va('.p-venir')]];
+      var l=[[2600,R],[5200,page('carte')],[5200,f('vedette','diavola',true)]];
+      if(n<3)return l.concat([[5200,f('vedette','bianca',true)],[2600,page('pate')],[2600,page('venir')]]);
+      return l.concat([[1500,page('composer')],[800,clic('[data-ing-btn="mozza"]')],[800,clic('[data-ing-btn="salami"]')],[800,clic('[data-ing-btn="champi"]')],[1100,clic('[data-ing-btn="roquette"]')],[5600,clic('[data-enfourner]')],[1000,clic('[data-mode-btn="livraison"]','[data-creneau]')],[1200,clic('[data-commander]')],[9000,va('.p-suivi',10)],[2600,page('venir')]]);
+    },
+    thill:function(n){
+      if(n<2)return [[2600,R],[2600,va('.j-creations')],[2600,va('.j-metier')],[2600,va('.j-venir')]];
+      if(n<3)return [[2600,R],[2600,page('creations')],[2600,f('creation',2)],[2600,f('creation',0)],[2600,page('metier')],[2600,page('venir')]];
+      return [[2600,R],[1700,clic('[data-metal-btn="jaune"]')],[1900,clic('[data-pierre-btn="rubis"]')],[1900,clic('[data-coupe="princesse"]')],[2600,clic('[data-metal-btn="blanc"]','[data-pierre-btn="emeraude"]','[data-coupe="emeraude"]','[data-lum="soir"]')],[2200,clic('[data-pave]')],[2600,function(r){clic('[data-lum="jour"]')(r);var i=$('[data-gravure]',r);i.value='Pour toujours';i.dispatchEvent(new Event('input',{bubbles:true}))}],[2600,page('creations')],[2600,f('creation',2)],[1500,page('venir')],[1100,clic('[data-jour="1"]')],[1000,clic('[data-heure="14:00"]')],[2600,clic('[data-confirmer]')],[2600,page('metier')]];
+    }
   };
   SM.visiteReset=function(root,garderPan){
     if(SM.fermerRecu)SM.fermerRecu();

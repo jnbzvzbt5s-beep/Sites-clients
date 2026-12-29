@@ -1,11 +1,11 @@
 /* ---------- Devis en dix secondes ---------- */
 SM.module('devis',function(){
   var z=$('[data-devis]');if(!z)return;
-  var F=[null,{nom:'Vitrine',prix:299,delai:'En ligne en 7 jours, maquette gratuite sous 48 h.',ex:['lenz','Chocolaterie Lenz']},
-    {nom:'Vitrine Pro',prix:549,delai:'En ligne en 10 jours, maquette gratuite sous 48 h.',ex:['minett','Brasserie Minett']},
-    {nom:'Sur-mesure',prix:599,delai:'En ligne en 14 jours, maquette gratuite sous 48 h.',ex:['forno','Forno Nero']}];
+  var F=[null,{nom:'Vitrine',prix:{{P1}},delai:'En ligne en 7 jours, maquette gratuite sous 48 h.',ex:['lenz','Chocolaterie Lenz']},
+    {nom:'Vitrine Pro',prix:{{P2}},delai:'En ligne en 10 jours, maquette gratuite sous 48 h.',ex:['minett','Brasserie Minett']},
+    {nom:'Sur-mesure',prix:{{P3}},delai:'En ligne en 14 jours, maquette gratuite sous 48 h.',ex:['forno','Forno Nero']}];
   var prixE=$('[data-devis-prix]'),nomE=$('[data-devis-formule]'),amp=$('[data-devis-amp]'),del=$('[data-devis-delai]'),ex=$('[data-devis-ex]'),mail=$('[data-devis-mail]'),mt=$('[data-devis-maint]');
-  var affiche=299,anim=null;
+  var affiche={{P1}},anim=null;
   function compte(cible){
     if(SM.reduit()){prixE.textContent=SM.euros(cible);affiche=cible;return}
     var de=affiche,t0=null;cancelAnimationFrame(anim);

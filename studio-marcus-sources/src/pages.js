@@ -15,7 +15,7 @@ SM.pages=function(root,o){
     if(o.surPage)o.surPage(cour,multi);
   }
   function montrer(id,anim){
-    cour=id;clearTimeout(min);
+    cour=id;clearTimeout(min);if(anim)root.classList.remove('net');
     var v=o.volet&&$(o.volet,root),sc=root.parentElement&&root.parentElement.closest('.calque-cadre,.telephone-ecran');
     function bascule(){appliquer();if(sc&&sc.scrollTop>0)sc.scrollTop=0}
     if(anim&&v&&!SM.reduit()){v.classList.remove('balaye');void v.offsetWidth;v.classList.add('balaye');min=setTimeout(bascule,o.mi||260)}else bascule();

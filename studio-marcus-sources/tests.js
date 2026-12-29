@@ -83,11 +83,11 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
   });
 
   // 4 : heures
-  for (const [q, t, s] of [['08:12', 'Il est 8 h 12.', 'Votre premier client vient de vous chercher sur son téléphone.'], ['15:47', 'Il est 15 h 47.', 'Quelqu’un cherche votre commerce en ce moment. Qu’est-ce qu’il trouve ?'], ['19:26', 'Il est 19 h 26.', 'Votre boutique vient de fermer. Votre site, lui, reste ouvert.'], ['23:40', 'Il est 23 h 40.', 'Tout le quartier dort. Votre vitrine, elle, reste allumée.'], ['04:05', 'Il est 4 h 05.', 'Tout le quartier dort. Votre vitrine, elle, reste allumée.']]) {
+  for (const [q, t, s] of [['08:12', 'Il est 8 h 12.', 'Votre premier client vient de vous chercher sur son téléphone.'], ['15:47', 'Il est 15 h 47.', 'Quelqu’un cherche votre commerce en ce moment. Qu’est-ce qu’il trouve ?'], ['19:26', 'Il est 19 h 26.', 'Votre boutique vient de fermer. Votre site, lui, reste ouvert.'], ['23:40', 'Il est 23 h 40.', 'Tout le quartier dort. Votre vitrine, elle, reste allumée.'], ['04:05', 'Il est 4 h 05.', 'Tout le quartier dort. Votre vitrine, elle, reste allumée.']]) await bloc('heure ' + q, async () => {
     const p = await page({ q: '?heure=' + q, attente: 300 });
     const [a, b] = await p.evaluate(() => [document.querySelector('[data-heure]').textContent.replace(/ /g, ' '), document.querySelector('[data-suite]').textContent.replace(/ /g, ' ')]);
     ok(`[4] ?heure=${q}`, a === t && b === s.replace(/ /g, ' '), a + ' / ' + b); await fin(p, 'heure');
-  }
+  });
   await bloc('4 : heures', async () => {
     const p = await page({ attente: 300 });
     const [a, lux] = await p.evaluate(() => [document.querySelector('[data-heure]').textContent, new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Luxembourg', hour: 'numeric', minute: '2-digit', hourCycle: 'h23' }).format(new Date())]);
@@ -129,10 +129,10 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
   });
   await bloc('7 : mode Téléphone', async () => {
     const p = await page(), ids = ['lenz', 'becker', 'minett', 'vinyl', 'forno', 'thill'];
-    const sel = { lenz: '.l-liens', becker: '.b-liens', minett: '.m-onglets', vinyl: '.v-onglets', forno: '.p-liens', thill: '.j-liens' };
+    const sel = { lenz: '.l-liens', becker: '.b-liens', minett: '.m-onglets', vinyl: '.v-onglets', forno: '.p-onglets', thill: '.j-onglets' };
     for (const id of ids) {
       await ouvrir(p, id); await p.click('[data-mode="tel"]'); await p.waitForTimeout(300);
-      const r = await p.evaluate(([id, s]) => { const m = document.querySelector('.telephone-ecran .mq[data-mq="' + id + '"]'); if (!m) return 'absente'; const e = m.querySelector(s), cs = getComputedStyle(e); return m.getBoundingClientRect().width + ' ' + (cs.display === 'none' || cs.order === '3'); }, [id, sel[id]]);
+      const r = await p.evaluate(([id, s]) => { const m = document.querySelector('.telephone-ecran .mq[data-mq="' + id + '"]'); if (!m) return 'absente'; const e = m.querySelector(s), cs = getComputedStyle(e); return m.getBoundingClientRect().width + ' ' + (cs.display === 'none' || cs.order === '3' || cs.order === '9'); }, [id, sel[id]]);
       ok(`[7] Mode Téléphone ${id} : 390 px et mise en page téléphone`, /^(390|\d+\.\d+) true$/.test(r) && await p.evaluate(() => document.querySelector('.telephone-ecran').clientWidth === 390), r);
       await p.click('[data-mode="ordi"]'); await p.keyboard.press('Escape'); await p.waitForTimeout(250);
     }
@@ -175,7 +175,15 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
   await bloc('9 : Forno Nero (Sur-mesure, quatre langues)', async () => {
     const p = await page();
     await ouvrir(p, 'forno');
-    const F = '[data-calque] .mq-forno ';
+    const F = '[data-calque] .mq-forno ', pgs = [];
+    for (const o of ['carte', 'pate', 'venir', 'composer']) { await p.click(F + `[data-pg-btn="${o}"]`); await p.waitForTimeout(900); pgs.push(await p.evaluate(([F, o]) => { const e = [...document.querySelectorAll(F + '[data-pg]')].filter(x => x.getClientRects().length); return e.length > 0 && e.every(x => x.dataset.pg.split(' ').includes(o)); }, [F, o])); }
+    ok('[9] Forno : cinq pages, chacune ne montre que son contenu', pgs.every(Boolean), pgs.join(','));
+    await p.click(F + '[data-pg-btn="carte"]'); await p.waitForTimeout(500); await p.click(F + '[data-vedette="diavola"]'); await p.click(F + '[data-v-taille="36"]');
+    const vd = await p.evaluate(F => ['[data-v-nom]', '[data-v-desc]', '[data-v-prix]'].map(s => document.querySelector(F + s).textContent.replace(/[\u00a0\u202f]/g, ' ')).join(' / '), F);
+    ok('[9] Forno : la carte montre la pizza choisie, son prix suit la taille', vd === 'Diavola / Tomate, mozzarella, salami piquant. / 16,50 €', vd);
+    await p.waitForFunction(F => document.querySelector(F.trim()).dataset.etat === 'cuit', F, { timeout: 7000 }).catch(() => {});
+    await p.click(F + '[data-pg-btn="composer"]'); await p.waitForTimeout(900);
+    ok('[9] Forno : la pizza regardée ne touche pas à celle du client', await p.evaluate(F => document.querySelector(F.trim()).dataset.etat === 'cru' && !document.querySelector(F + '[data-ing-btn][aria-pressed="true"]'), F));
     const txt = s => p.evaluate(s => document.querySelector(s).textContent.replace(/[\u00a0\u202f]/g, ' '), s);
     await p.click(F + '[data-commander]'); await p.waitForTimeout(150);
     const m1 = await txt(F + '[data-p-msg]');
@@ -205,7 +213,11 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
       await p.click(F + `[data-langue="${l}"]`); await p.waitForTimeout(150);
       const t = await p.evaluate(F => { const r = document.querySelector(F.trim()); return r.innerText + ' ' + [...r.querySelectorAll('[aria-label]')].map(e => e.getAttribute('aria-label')).join(' '); }, F);
       const m = t.match(FR);
-      ok(`[9] Forno en ${l.toUpperCase()} : aucun texte français`, !m, m ? 'trouvé : ' + m[0] : '');
+      const reste = [];
+      for (const o of ['maison', 'carte', 'pate', 'venir']) { await p.evaluate(o => SM.mq.forno.pages.montrer(o, false), o); await p.waitForTimeout(80); const x = (await p.evaluate(F => document.querySelector(F.trim()).innerText, F)).match(/\b(Votre|Voir la|Une pâte|cuisson|Avis d|Ce qu|Commander|Partir de|Deux nuits|mélange|repos|geste|Farine|Étalée|Passez|pied de la|midi|soir|Lundi|Fermé|Itinéraire|crème|jambon|basilic)\b/); if (x) reste.push(o + ' : ' + x[0]); }
+      await p.evaluate(() => SM.mq.forno.pages.montrer('composer', false));
+      ok(`[9] Forno en ${l.toUpperCase()} : aucun texte français sur les autres pages`, !reste.length, reste.join(', '));
+      ok(`[9] Forno en ${l.toUpperCase()} : aucun texte français, page Composer`, !m, m ? 'trouvé : ' + m[0] : '');
     }
     await p.click(F + '[data-langue="fr"]');
     await fin(p, 'forno');
@@ -233,6 +245,10 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
     await p.mouse.move(sc.x + sc.width / 2, sc.y + sc.height / 2); await p.mouse.down(); await p.mouse.move(sc.x + sc.width / 2 + 120, sc.y + sc.height / 2, { steps: 6 }); await p.mouse.up();
     const d1 = await p.evaluate(() => SM.mq.thill.c.yaw);
     ok('[10] Thill : la bague pivote au glisser', d0 !== d1, d0 + ' → ' + d1);
+    await p.click(J + '[data-pg-btn="creations"]'); await p.waitForTimeout(900); await p.click(J + '[data-c="0"]');
+    const cr = await p.evaluate(J => [document.querySelector(J + '[data-c-nom]').textContent, document.querySelector(J.trim()).dataset.metal, document.querySelector(J + '[data-c-prix]').textContent.replace(/\s/g, ' ')].join(), J);
+    ok('[10] Thill : chaque création se regarde en volume', cr === 'Alliance Moselle,jaune,930 €', cr);
+    await p.click(J + '[data-pg-btn="venir"]'); await p.waitForTimeout(900);
     await p.click(J + '[data-confirmer]'); await p.waitForTimeout(150);
     const m = await txt(J + '[data-j-msg]');
     await p.click(J + '[data-jour="0"]'); await p.click(J + '[data-heure="15:30"]'); await p.click(J + '[data-confirmer]'); await p.waitForTimeout(300);
@@ -351,7 +367,7 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
     ok('[15] Mouvement réduit : pas d\'intro', intro);
     ok('[15] Mouvement réduit : aucune animation continue', inf.length === 0, inf.join(','));
     ok('[15] Mouvement réduit : tout visible', caches === 0, caches + ' éléments masqués');
-    await ouvrir(p, 'forno');
+    await ouvrir(p, 'forno'); await p.click('[data-calque] [data-pg-btn="composer"]');
     await p.click('[data-calque] [data-ing-btn="olives"]'); await p.click('[data-calque] [data-enfourner]'); await p.waitForTimeout(200);
     const t = await p.evaluate(() => [document.querySelector('[data-calque] .mq-forno').dataset.etat, document.querySelectorAll('[data-calque] .p-ing.on').length].join());
     await p.keyboard.press('Escape'); await ouvrir(p, 'thill');
@@ -461,6 +477,7 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
     await p.goto(URL + '?3d=non'); await p.waitForTimeout(1200);
     await p.evaluate(() => document.querySelector('.vt[data-vt="forno"]').scrollIntoView({ block: 'center', behavior: 'instant' })); await p.waitForTimeout(300);
     await p.locator('.vt[data-vt="forno"] .vt-cadre').tap(); await p.waitForTimeout(900);
+    await p.locator('[data-calque] [data-pg-btn="composer"]').tap(); await p.waitForTimeout(900);
     const c = p.locator('[data-calque] [data-ing-btn="champi"]'); await c.scrollIntoViewIfNeeded(); await c.tap(); await p.waitForTimeout(200);
     const e = p.locator('[data-calque] [data-enfourner]'); await e.scrollIntoViewIfNeeded(); await e.tap(); await p.waitForTimeout(3600);
     const etat = await p.evaluate(() => [document.querySelector('[data-calque] [data-ing-btn="champi"]').getAttribute('aria-pressed'), document.querySelector('[data-calque] .mq-forno').dataset.etat].join());
@@ -518,47 +535,53 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
     await fin(rm, 'visites réduit');
   });
 
-  // niveaux : la même boutique monte de Vitrine à Vitrine Pro puis à Sur-mesure
-  for (const [id, prix] of [['lenz', 299], ['becker', 299], ['minett', 549], ['vinyl', 549]]) await bloc('niveaux ' + id, async () => {
-    const p = await page(); await ouvrir(p, id); const base = prix === 299 ? 1 : 2;
-    const etat = () => p.evaluate(() => {
-      const c = document.querySelector('[data-calque]'), r = c.querySelector('.mq'), t = e => e.textContent.replace(/[\u00a0\u202f]/g, ' ').trim(), vu = e => e.getClientRects().length > 0, m = c.querySelector('[data-monter]'), v = c.querySelector('[data-veux]');
-      const g = n => [...r.querySelectorAll('[data-des="' + n + '"]')].filter(e => getComputedStyle(e).display !== 'none').length;
-      return { niv: +r.dataset.niv, nom: t(c.querySelector('[data-calque-nom]')), monter: vu(m) ? t(m) : '', veux: vu(v) ? decodeURIComponent(v.getAttribute('href')).replace(/[\u00a0\u202f]/g, ' ') : '', d2: g(2), d3: g(3), travaux: !!c.querySelector('.travaux') };
-    });
-    let e = await etat(); const suite = [e];
-    ok(`[niveaux] ${id} : version de base, aucun contenu des versions supérieures`, e.niv === base && e.d3 === 0 && (base > 1 || e.d2 === 0) && e.monter === (base === 1 ? 'Passer en Vitrine Pro + 250 €' : 'Passer en Sur-mesure + 50 €'), JSON.stringify(e));
-    for (let n = base + 1; n <= 3; n++) {
-      const t = Date.now(); await p.click('[data-calque] [data-monter]'); await p.waitForTimeout(250);
-      const rideau = await p.evaluate(() => !!document.querySelector('.travaux'));
-      await p.waitForSelector('.change', { timeout: 9000 }); const d = Date.now() - t; e = await etat(); suite.push(e);
-      const nom = n === 2 ? 'Vitrine Pro' : 'Sur-mesure', points = await p.locator('.change li').count();
-      ok(`[niveaux] ${id} passe en ${nom} : rideau, prix, « Ce qui change »`, rideau && e.niv === n && e.nom.endsWith(', ' + nom) && points >= 3 && !e.travaux && d < 14000, d + ' ms, ' + points + ' points');
-      await p.click('.change .btn--plein'); await p.waitForTimeout(700); e = await etat();
-      ok(`[niveaux] ${id} en ${nom} : le bouton mène à la nouveauté`, (n === 2 ? e.d2 > 0 || base > 1 : e.d3 > 0) && await p.evaluate(() => !document.querySelector('.change')), 'd2 ' + e.d2 + ', d3 ' + e.d3);
-    }
-    ok(`[niveaux] ${id} au maximum : plus rien à monter, « Je veux cette version » pré-rempli`, e.monter === '' && e.veux.includes('Sur-mesure à 599 €'), e.veux.slice(0, 80));
-    if (base === 1) {
-      await p.click('[data-calque] [data-niv-btn="1"]'); await p.waitForFunction(() => document.querySelector('[data-calque] .mq').dataset.niv === '1' && !document.querySelector('.travaux'), null, { timeout: 9000 }); e = await etat();
-      ok(`[niveaux] ${id} redescend en Vitrine, tout le supplément disparaît`, e.d2 === 0 && e.d3 === 0 && await p.evaluate(() => !document.querySelector('.change')));
-    }
-    await p.keyboard.press('Escape'); await p.waitForTimeout(400);
-    await p.click(`.vt[data-vt="${id}"] [data-monter]`).catch(() => {}); await p.waitForTimeout(3600);
-    const v = await p.evaluate(id => { const v = document.querySelector('.vt[data-vt="' + id + '"]'); return [v.querySelector('[data-vt-formule]').textContent.replace(/\s/g, ' '), v.querySelectorAll('.vt-formule .ampoules .on').length, v.querySelector('[data-niv-btn][aria-pressed="true"]').textContent].join(' | '); }, id);
-    ok(`[niveaux] ${id} : la plaque de la rue suit la formule`, v === (base === 1 ? 'Vitrine Pro, 549 € | 2 | Vitrine Pro' : 'Sur-mesure, 599 € | 3 | Sur-mesure'), v);
+  // le coin : une boutique ouverte passe d'une formule à l'autre, d'un seul bouton
+  const coin = p => p.evaluate(() => {
+    const c = document.querySelector('[data-calque]'), r = c.querySelector('.mq'), t = e => e.textContent.replace(/[\u00a0\u202f]/g, ' ').trim(), vu = e => e.getClientRects().length > 0;
+    const g = (a, n) => [...r.querySelectorAll('[' + a + '="' + n + '"]')].filter(e => getComputedStyle(e).display !== 'none').length, m = SM.mq[r.dataset.mq], pg = m.pages || m.o;
+    return { niv: +r.dataset.niv, ici: t(c.querySelector('[data-dock-nom]')) + ' ' + t(c.querySelector('[data-dock-prix]')), allumees: c.querySelectorAll('.dock .ampoules .on').length, boutons: [...c.querySelectorAll('[data-dock] [data-vers]')].filter(vu).map(t).join(' ; '), page: pg.courante(), veux: decodeURIComponent(c.querySelector('[data-veux]').getAttribute('href')).replace(/[\u00a0\u202f]/g, ' '), d2: g('data-des', 2), d3: g('data-des', 3), j1: g('data-jusque', 1), mot: !!c.querySelector('.mot') };
+  });
+  const vers = async (p, n) => { await p.click('[data-calque] [data-vers="' + n + '"]'); await p.waitForFunction(n => document.querySelector('[data-calque] .mq').dataset.niv === String(n) && !document.documentElement.classList.contains('niv-passe'), n, { timeout: 9000 }); await p.waitForTimeout(150); return coin(p); };
+  const ATT = { 1: ['Vitrine 299 €', 'Passer en Vitrine Pro+ 250 € ; Passer en Sur-mesure+ 591 €'], 2: ['Vitrine Pro 549 €', 'Passer en Sur-mesure+ 341 € ; Passer en Vitrine− 250 €'], 3: ['Sur-mesure 890 €', 'Passer en Vitrine Pro− 341 € ; Passer en Vitrine− 591 €'] };
+  const BASE = { lenz: 1, becker: 1, minett: 2, vinyl: 2, forno: 3, thill: 3 };
+  for (const id of Object.keys(BASE)) await bloc('niveaux ' + id, async () => {
+    const p = await page(); await ouvrir(p, id); let e = await coin(p); const juste = (e, n) => e.niv === n && e.allumees === n && e.ici === ATT[n][0] && e.boutons === ATT[n][1] && e.veux.includes({ 1: 'Vitrine à 299 €', 2: 'Vitrine Pro à 549 €', 3: 'Sur-mesure à 890 €' }[n]) && (n > 1 ? e.d2 > 0 && !e.j1 : !e.d2 && e.j1 > 0) && (n > 2 ? e.d3 > 0 : !e.d3);
+    ok(`[coin] ${id} s'ouvre dans sa formule de départ, les deux autres sont proposées`, juste(e, BASE[id]) && !e.mot, JSON.stringify(e));
+    for (const n of [1, 2, 3, 1, 3, 2].filter((n, i) => i || n !== BASE[id])) { const de = (await coin(p)).niv; if (de === n) continue; const t = Date.now(); e = await vers(p, n); ok(`[coin] ${id} : de ${de} à ${n} en un bouton`, juste(e, n) && e.mot === (n > de), (Date.now() - t) + ' ms ' + JSON.stringify({ ...e, veux: '' })); }
+    // la phrase mène à la nouveauté ; une page commune aux deux formules reste ouverte
+    e = await vers(p, 3); await p.click('[data-calque] .mot button'); await p.waitForTimeout(1000); const n3 = await coin(p); const cible = await p.evaluate(id => SM.CHANGE[id][3][2], id);
+    ok(`[coin] ${id} : le bouton de la phrase mène à la nouveauté`, n3.page === cible && !n3.mot, n3.page + ' / ' + cible);
+    const commune = { lenz: 'ateliers', becker: 'table', minett: 'brasserie', vinyl: 'atelier', forno: 'pate', thill: 'metier' }[id];
+    await p.evaluate(([id, c]) => SM.mq[id].aller(c), [id, commune]); await p.waitForTimeout(900); e = await vers(p, 2);
+    ok(`[coin] ${id} : on reste sur la page où l'on était`, e.page === commune, e.page + ' / ' + commune);
+    await p.keyboard.press('Escape'); await p.waitForTimeout(500);
+    const v = await p.evaluate(id => { const v = document.querySelector('.vt[data-vt="' + id + '"]'); return [v.querySelector('.mq').dataset.niv, v.querySelector('[data-vt-formule]').textContent.replace(/\s/g, ' '), v.querySelectorAll('.vt-formule .ampoules .on').length].join(' | '); }, id), b = BASE[id];
+    ok(`[coin] ${id} : en sortant, la boutique de la rue retrouve sa formule`, v === [b, ATT[b][0].replace(/ (\d)/, ', $1'), b].join(' | '), v);
     await fin(p, 'niveaux ' + id);
   });
-  await bloc('niveaux par lien, mouvement réduit, boutiques Sur-mesure', async () => {
+  await bloc('le coin : lien, mouvement réduit, sans transitions, un seul endroit', async () => {
     const p = await page({ reduit: true, q: '?nom=Chez%20Amado&vitrine=lenz&niveau=3' });
     const a = await p.evaluate(() => [document.querySelector('.mq-lenz').dataset.niv, document.querySelector('.vt[data-vt="lenz"] [data-vt-formule]').textContent.replace(/\s/g, ' ')].join());
-    ok('[niveaux] ?vitrine=lenz&niveau=3 ouvre directement la version Sur-mesure', a === '3,Sur-mesure, 599 €', a);
-    await p.keyboard.press('Escape'); await p.waitForTimeout(200); // la boutique du lien s'ouvre seule
-    await ouvrir(p, 'becker'); await p.click('[data-calque] [data-monter]'); await p.waitForTimeout(250);
-    ok('[niveaux] Mouvement réduit : montée immédiate, sans rideau', await p.evaluate(() => document.querySelector('[data-calque] .mq').dataset.niv === '2' && !document.querySelector('.travaux') && !!document.querySelector('.change')));
-    await p.keyboard.press('Escape'); await p.waitForTimeout(200);
-    const s = await p.evaluate(() => ['forno', 'thill'].map(i => document.querySelectorAll('.vt[data-vt="' + i + '"] [data-monter]').length).join() + ' ' + document.querySelectorAll('.vt [data-monter]').length);
-    ok('[niveaux] Quatre boutiques peuvent monter, les deux Sur-mesure sont au maximum', s === '0,0 4', s);
-    await fin(p, 'niveaux lien');
+    ok('[coin] ?vitrine=lenz&niveau=3 ouvre directement la version Sur-mesure', a === '3,Sur-mesure, 890 €', a);
+    await p.keyboard.press('Escape'); await p.waitForTimeout(200); await ouvrir(p, 'becker'); await p.click('[data-calque] [data-vers="2"]');
+    ok('[coin] Mouvement réduit : changement immédiat', await p.evaluate(() => document.querySelector('[data-calque] .mq').dataset.niv === '2' && !document.documentElement.classList.contains('niv-passe') && !!document.querySelector('.mot')));
+    const s = await p.evaluate(() => document.querySelectorAll('[data-vers]').length + ' ' + document.querySelectorAll('.vt [data-vers], .vt [data-monter], [data-niv-btn]').length); ok('[coin] La formule se change à un seul endroit du site', s === '2 0', s); await fin(p, 'coin réduit');
+    const q = await page({ init: () => { document.startViewTransition = undefined; } }); await ouvrir(q, 'minett'); const e = await vers(q, 3); await q.waitForTimeout(400); const f = await vers(q, 1);
+    ok('[coin] Navigateur sans transitions de vue : fondu simple, même résultat', e.niv === 3 && f.niv === 1 && await q.evaluate(() => !document.querySelector('.fondu'))); await fin(q, 'coin repli');
+  });
+  for (const [w, h] of [[1180, 820], [834, 1194], [430, 932], [390, 844], [375, 667], [320, 640]]) await bloc('le coin à ' + w, async () => {
+    const p = await page({ w, h, touch: true, reduit: true }), mal = [];
+    for (const id of Object.keys(BASE)) for (const n of [1, 2, 3]) {
+      if (n === 1) { await p.evaluate(() => SM.calqueMq && SM.fermer && SM.fermer()); await p.evaluate(id => SM.ouvrir(id), id); await p.waitForTimeout(250); }
+      await p.evaluate(([id, n]) => SM.poserNiveau(id, n), [id, n]); await p.waitForTimeout(80);
+      const r = await p.evaluate(() => { const c = document.querySelector('[data-calque]'), d = c.querySelector('.dock').getBoundingClientRect(), k = c.querySelector('[data-calque-cadre]'); k.scrollTop = 1e6; const f = [...k.querySelectorAll('footer')].filter(e => e.getClientRects().length).pop().lastElementChild.getBoundingClientRect(); const o = { l: d.left >= 0 && d.right <= innerWidth && d.bottom <= innerHeight, petits: [...c.querySelectorAll('.dock button')].filter(b => b.getClientRects().length && b.getBoundingClientRect().height < 44).length, coupe: [...c.querySelectorAll('.dock button')].filter(b => b.scrollWidth > b.clientWidth + 1).length, pied: f.bottom <= d.top + 1 || f.right <= d.left, deb: k.scrollWidth - k.clientWidth }; k.scrollTop = 0; return o; });
+      if (!r.l || r.petits || r.coupe || !r.pied || r.deb > 0) mal.push(id + n + JSON.stringify(r));
+    }
+    ok(`[coin] ${w}px : entier, boutons de 44 px, rien de coupé, jamais sur la fin de la page (18 versions)`, !mal.length, mal.slice(0, 3).join(' '));
+    await p.evaluate(() => { SM.fermer && SM.calqueMq && SM.fermer(); SM.ouvrir('lenz'); }); await p.waitForTimeout(400); await p.evaluate(() => { document.querySelector('[data-calque-cadre]').scrollTop = 500; }); await p.waitForTimeout(400);
+    const court = await p.evaluate(() => document.querySelector('.dock').classList.contains('court')), hc = await p.evaluate(() => document.querySelector('.dock').offsetHeight);
+    if (w > 760) await p.click('[data-dock-plus]'); else await p.evaluate(() => { document.querySelector('[data-calque-cadre]').scrollTop = 200; }); await p.waitForTimeout(400);
+    const hl = await p.evaluate(() => document.querySelector('.dock').offsetHeight); ok(`[coin] ${w}px : il se range pendant la lecture et se rouvre`, court && hl > hc, hc + ' → ' + hl); await fin(p, 'coin ' + w);
   });
 
   await bloc('visite en une minute', async () => {
@@ -633,7 +656,7 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
     const d = await lire(p, '[data-diag-msg]'); ok('[Sur-mesure] Vinyl : diagnostic et dépôt à l’atelier', /établi est réservé le/.test(d), d); await recu(p, 'Vinyl, atelier', /^Ce que dit le clientElle ne tourne plus.+Dépôt/); await fin(p, 'disques');
   });
   await bloc('Sur-mesure Forno : deux pizzas et suivi ; Thill : baguier', async () => {
-    const p = await sm('forno'), F = '[data-calque] .mq-forno ';
+    const p = await sm('forno', 'carte'), F = '[data-calque] .mq-forno ';
     await p.locator(F + '[data-prendre]').first().click(); await p.click(F + '[data-enfourner]'); await p.waitForFunction(() => document.querySelector('[data-calque] .mq-forno').dataset.etat === 'cuit', null, { timeout: 6000 });
     await p.click(F + '[data-autre]'); await p.click(F + '[data-ing-btn="mozza"]'); await p.click(F + '[data-enfourner]'); await p.waitForFunction(() => document.querySelector('[data-calque] .mq-forno').dataset.etat === 'cuit', null, { timeout: 6000 });
     const n = await p.locator(F + '[data-ret]').count(); await p.click(F + '[data-creneau]:not([disabled])'); await p.click(F + '[data-commander]'); await p.waitForTimeout(400);
@@ -643,7 +666,7 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
     await q.click(J + '[data-mesurer]'); await q.waitForTimeout(200); const v = await q.locator(J + '[data-mesure]').isVisible(); await q.click(J + '[data-mes-suite]'); await q.waitForTimeout(150); const tx = await lire(q, '[data-mes-txt]');
     ok('[Sur-mesure] Thill : le baguier s’ouvre et passe de la pièce à la bague', v && tx.length > 10, tx);
     await q.click(J + '[data-coupe="princesse"]'); await q.click(J + '[data-pave]'); const px = await lire(q, '[data-j-prix]'); ok('[Sur-mesure] Thill : le pavage ajoute 420 €', px === '2 740 €', px);
-    await q.fill(J + '[data-gravure]', 'Toujours'); await q.click(J + '[data-jour="1"]'); await q.click(J + '[data-heure]'); await q.click(J + '[data-confirmer]'); await recu(q, 'Thill', /^Jour et heure.+La bague dessinée.+princesse.+Gravure« Toujours »Total2 780 €$/); await fin(q, 'baguier');
+    await q.fill(J + '[data-gravure]', 'Toujours'); await q.click(J + '.j-panneau [data-aller="rdv"]'); await q.waitForTimeout(200); await q.click(J + '[data-jour="1"]'); await q.click(J + '[data-heure]'); await q.click(J + '[data-confirmer]'); await recu(q, 'Thill', /^Jour et heure.+La bague dessinée.+princesse.+Gravure« Toujours »Total2 780 €$/); await fin(q, 'baguier');
   });
 
   // 3D : chaque scène démarre, dessine, et ne laisse aucune erreur
@@ -692,12 +715,12 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
     await p.click('[data-besoin="langues2"]'); await p.click('[data-besoin="langues4"]');
     const excl = await p.evaluate(() => [document.querySelector('[data-besoin="langues2"]').getAttribute('aria-pressed'), document.querySelector('[data-besoin="langues4"]').getAttribute('aria-pressed')].join());
     const mail = await p.evaluate(() => decodeURIComponent(document.querySelector('[data-devis-mail]').getAttribute('href')).replace(/[\u00a0\u202f]/g, ' '));
-    ok('[devis] Formule, ampoules et prix suivent les besoins', r0[0] === 'Vitrine' && r1[0] === 'Vitrine Pro' && px1 === '549 €' && r2[0] === 'Sur-mesure' && px2[0] === '599 €' && px2[1] === '+ 19 € par mois' && r2[1] === 'Niveau 3 sur 3' && px2[2] === 'forno', [r0, r1, px1, r2, px2].join(' | '));
+    ok('[devis] Formule, ampoules et prix suivent les besoins', r0[0] === 'Vitrine' && r1[0] === 'Vitrine Pro' && px1 === '549 €' && r2[0] === 'Sur-mesure' && px2[0] === '890 €' && px2[1] === '+ 19 € par mois' && r2[1] === 'Niveau 3 sur 3' && px2[2] === 'forno', [r0, r1, px1, r2, px2].join(' | '));
     ok('[devis] Deux langues et quatre langues s\'excluent, mailto complet', excl === 'false,true' && mail.includes('Formule proposée : Sur-mesure') && mail.includes('Réservations ou rendez-vous'), excl);
     await p.click('[data-devis-ex]'); await p.waitForTimeout(800);
     ok('[devis] L\'exemple ouvre la boutique correspondante', await p.evaluate(() => !document.querySelector('[data-calque]').hidden && document.querySelector('[data-calque-cadre] .mq').dataset.mq === 'forno'));
     const prix = await p.evaluate(() => [...document.querySelectorAll('.tarif-prix, .plaque-prix')].map(e => e.textContent.replace(/\s/g, ' ')));
-    ok('[prix] Vitrine Pro à 549 €, partout', prix.filter(x => x === '549 €').length === 2 && !prix.includes('449 €'), prix.join(','));
+    ok('[prix] 299, 549 et 890 € partout, plus aucun ancien prix', prix.filter(x => x === '549 €').length === 2 && prix.includes('890 €') && !/\b(449|599)\s?€/.test(await p.evaluate(() => document.documentElement.outerHTML.replace(/[\u00a0\u202f]/g, ' '))), prix.join(','));
     await fin(p, 'devis');
   });
 

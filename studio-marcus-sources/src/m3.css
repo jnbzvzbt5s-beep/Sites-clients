@@ -96,6 +96,16 @@ html.js .mq-minett .m-page.vu .m-agenda li{animation:m-date .7s cubic-bezier(.3,
 .m-horaires dd{margin:0;font-weight:700}
 .m-pied{display:flex;justify-content:space-between;gap:30px;padding:24px 48px;background:#110E0D;color:#A99C88;font-size:13px}
 .m-pied b{display:block;color:var(--mousse);font-size:16px}
+.m-liens{display:flex;gap:26px;font-size:16px;color:#DCCFB8}
+.m-venir{display:flex;align-items:center;gap:16px;margin-top:26px;color:#DCCFB8}
+/* en Vitrine : une page, la carte des bières se lit, le verre est posé */
+.mq-minett[data-niv="1"] .m-scene{overflow:visible}
+.mq-minett[data-niv="1"] .m-page + .m-page{border-top:1px solid rgba(255,246,224,.08);padding-top:64px;padding-bottom:64px}
+.mq-minett[data-niv="1"] .m-page:first-of-type{overflow:hidden}
+.mq-minett[data-niv="1"] .m-bieres button{cursor:default;transform:none;background:rgba(255,246,224,.05);box-shadow:inset 0 0 0 1px rgba(255,246,224,.12)}
+.mq-minett[data-niv="1"] .m-service{grid-template-columns:1fr}
+.mq-minett[data-niv="1"] .m-verre-zone{margin:-40px 0 -30px;grid-row:auto}
+.mq-minett[data-niv="1"] .m-note{display:none}
 /* réserver : plan du taproom et planche */
 .m-res{display:grid;grid-template-columns:1.35fr 1fr;gap:40px;align-items:start}
 .m-res .m-h2{font-size:48px;margin-bottom:18px}
@@ -136,13 +146,16 @@ html.js .mq-minett .m-page.vu .m-agenda li{animation:m-date .7s cubic-bezier(.3,
 .m-btn{padding:15px 26px;border-radius:999px;background:var(--rouille);color:var(--mousse);font-weight:700;font-size:16px;text-align:center!important}
 .m-ticket.ok .m-btn{background:var(--houblon);color:var(--acier)}
 .m-msg{min-height:1.5em;font-size:15px;color:#F3D28A}
+/* tablette couchée : la note de dégustation reste au-dessus du coin */
+@container (min-width:961px) and (max-width:1240px){.m-service{align-content:start}.m-fiche{margin-top:8px}.m-note{min-height:0}}
 /* iPad vertical */
 @container (min-width:701px) and (max-width:960px){
   .m-nav{flex-wrap:wrap;gap:12px 20px;padding:16px 36px}.m-logo{white-space:nowrap}
   .m-onglets{order:9;width:100%}.m-onglets button{flex:1;text-align:center;white-space:nowrap}
 }
 @container (max-width:700px){
-  .m-nav{flex-wrap:wrap;padding:14px 16px;gap:10px}
+  .m-nav{flex-wrap:wrap;padding:14px 16px;gap:10px}.m-liens{display:none}
+  .mq-minett[data-niv="1"] .m-page + .m-page{padding-top:44px;padding-bottom:44px}.m-venir{flex-wrap:wrap}
   .m-logo{font-size:20px}.m-logo svg{width:34px;height:34px}
   .m-onglets{order:3;width:100%;justify-content:space-between}
   .m-onglets button{flex:1;padding:8px 4px;font-size:13px}

@@ -6,11 +6,13 @@ SM.onglets=function(root,o){
   function page(id){return $('[data-page="'+id+'"]',root)}
   function haut(){var sc=root.parentElement&&root.parentElement.closest('.calque-cadre,.telephone-ecran');if(sc&&sc.scrollTop>0)sc.scrollTop=0}
   function montrer(id,anim){
-    courant=id;
+    courant=id;if(anim)root.classList.remove('net');
     tabs.forEach(function(t){t.setAttribute('aria-selected',t.getAttribute('data-onglet')===id?'true':'false')});
     function bascule(){
-      pages.forEach(function(p){var on=p.getAttribute('data-page')===id;p.hidden=!on;p.classList.remove('vu')});
-      var p=page(id);if(!p)return;void p.offsetWidth;p.classList.add('vu');haut();
+      // en Vitrine, toutes les pages se suivent sur une seule
+      var tout=(+root.getAttribute('data-niv')||1)<2,p=page(id);
+      pages.forEach(function(q){q.hidden=!tout&&q!==p;q.classList.remove('vu')});
+      if(!p)return;void p.offsetWidth;pages.forEach(function(q){if(!q.hidden)q.classList.add('vu')});haut();
       if(o.surPage)o.surPage(id,p);
     }
     clearTimeout(minuteur);
@@ -22,7 +24,7 @@ SM.onglets=function(root,o){
     var t=e.target.closest('[data-onglet],[data-onglet-lien]');if(!t||!root.contains(t))return;
     montrer(t.getAttribute('data-onglet')||t.getAttribute('data-onglet-lien'),true);
   });
-  return {montrer:montrer,courant:function(){return courant}};
+  return {montrer:montrer,courante:function(){return courant}};
 };
 SM.compter=function(el,cible,duree){
   if(SM.reduit()){el.textContent=cible;return}

@@ -1,7 +1,8 @@
 <div class="mq mq-minett" data-mq="minett" data-niv="2" data-actif="false" data-biere="ambree">
   <header class="m-nav">
     <span class="m-logo"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#C2562B"/><path d="M12 34V20h5l2-8h6l2 8h5v14z" fill="#1A1614"/><rect x="20" y="16" width="4" height="6" fill="#E39B2D"/></svg><span data-nom-commerce>Brasserie Minett</span></span>
-    <div class="m-onglets" role="tablist" aria-label="Pages du site">
+    <nav class="m-liens" data-jusque="1"><button type="button" data-aller="bieres">Les bières</button><button type="button" data-aller="brasserie">La brasserie</button><button type="button" data-aller="taproom">Venir</button></nav>
+    <div class="m-onglets" data-des="2" role="tablist" aria-label="Pages du site">
       <button type="button" role="tab" aria-selected="true" data-onglet="bieres">Bières</button>
       <button type="button" role="tab" aria-selected="false" data-onglet="brasserie">Brasserie</button>
       <button type="button" role="tab" aria-selected="false" data-onglet="agenda">Agenda</button>
@@ -20,7 +21,7 @@
         <div class="m-hero-txt">
           <p class="m-sur m-c" style="--i:0">Microbrasserie, Esch-sur-Alzette</p>
           <h1 class="m-titre m-c" style="--i:1">Brassée au pays du fer.</h1>
-          <p class="m-intro m-c" style="--i:2">Quatre bières brassées à cinq cents mètres des hauts-fourneaux de Belval. Choisissez la vôtre : on vous la sert.</p>
+          <p class="m-intro m-c" style="--i:2">Quatre bières brassées à cinq cents mètres des hauts-fourneaux de Belval. <span data-des="2">Choisissez la vôtre : on vous la sert.</span><span data-jusque="1">Au taproom, à la pression, ou en bouteille à emporter.</span></p>
           <ul class="m-bieres m-c" style="--i:3">
             <li><button type="button" data-biere-btn="blonde" aria-pressed="false"><i style="--c:#E9A93A"></i><b>Belval</b><span>Blonde, 5,2 %</span></button></li>
             <li><button type="button" data-biere-btn="ambree" aria-pressed="true"><i style="--c:#B8561E"></i><b>Rout Äerd</b><span>Ambrée, 6,1 %</span></button></li>
@@ -43,9 +44,9 @@
               <path d="M34 30h152l-14 280q-1 12-13 12H61q-12 0-13-12z" fill="none" stroke="#FFF6E0" stroke-opacity=".55" stroke-width="3"/>
               <path d="M52 52l10 240" stroke="#fff" stroke-opacity=".25" stroke-width="6" stroke-linecap="round"/>
             </svg>
-            <p class="m-pencher" aria-hidden="true">Penchez-le.</p>
+            <p class="m-pencher" data-des="2" aria-hidden="true">Penchez-le.</p>
           </div>
-          <dl class="m-fiche">
+          <dl class="m-fiche" data-des="2">
             <div><dt>Amertume</dt><dd><i class="m-jauge" data-j="ibu"></i><b data-v="ibu">28</b> IBU</dd></div>
             <div><dt>Alcool</dt><dd><i class="m-jauge" data-j="abv"></i><b data-v="abv">6,1</b> %</dd></div>
             <div><dt>Couleur</dt><dd><i class="m-jauge" data-j="ebc"></i><b data-v="ebc">32</b> EBC</dd></div>
@@ -89,14 +90,14 @@
         <li class="m-c" style="--i:3"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="m-ico" pathLength="1" d="M20 6h8v24a8 8 0 1 1-8 0zM24 30v6M32 12h6M32 18h4M32 24h6"/></svg><b>La fermentation</b><span>Trois semaines à température contrôlée.</span></li>
         <li class="m-c" style="--i:4"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="m-ico" pathLength="1" d="M12 8h24q4 16 0 32H12q-4-16 0-32zM10 18h28M10 30h28"/></svg><b>Le fût</b><span>Servie au taproom ou en bouteille de 33 cl.</span></li>
       </ol>
-      <div class="m-chiffres">
+      <div class="m-chiffres" data-des="2">
         <div class="m-c" style="--i:5"><b><span data-compte="12000">12 000</span></b><span>litres brassés par an</span></div>
         <div class="m-c" style="--i:6"><b><span data-compte="4">4</span></b><span>cuves de fermentation</span></div>
         <div class="m-c" style="--i:7"><b><span data-compte="21">21</span> j</b><span>de garde minimum</span></div>
       </div>
     </section>
 
-    <section class="m-page" data-page="agenda" role="tabpanel">
+    <section class="m-page" data-page="agenda" data-des="2" role="tabpanel">
       <h2 class="m-h2 m-c" style="--i:0">Ce qui se passe au taproom.</h2>
       <ul class="m-agenda">
         <li class="m-c" style="--i:1"><span class="m-date"><b>16</b>janv.</span><div><h3>Concert : les Hauts-Fourneaux</h3><p>Rock lourd et bière brune, dès 20 h. Entrée libre.</p></div></li>
@@ -112,6 +113,7 @@
           <h2 class="m-h2 m-c" style="--i:0">Douze becs à la pression.</h2>
           <p class="m-intro m-c" style="--i:1">Nos quatre bières, nos brassins éphémères et deux invitées de la Grande Région. Planches de charcuterie et frites maison.</p>
           <p class="m-happy m-c" style="--i:2">Happy hour du mardi au jeudi, de 17 h à 19 h</p>
+          <p class="m-venir m-c" style="--i:3"><button type="button" class="m-btn" data-demo="itineraire">Itinéraire</button><span>Rue du Canal, à Esch-sur-Alzette</span></p>
         </div>
         <dl class="m-horaires m-c" style="--i:3">
           <div><dt>Mardi au jeudi</dt><dd>16 h à minuit</dd></div>

@@ -1,0 +1,5 @@
+/* node dev/bloc-vue.js "selecteur" L H sortie.png [attente] : un bloc de la page, à la définition d'un iPad, scènes affinées */
+const {chromium}=require('playwright');const [,,sel,w,h,out,att='6000']=process.argv;(async()=>{const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+const p=await b.newPage({viewport:{width:+w,height:+h},deviceScaleFactor:+(process.env.DPR||2)});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file://'+require('path').resolve(__dirname,'../../index.html')+'?heure=15:47');await p.waitForTimeout(1500);
+if(process.env.VIA){await p.evaluate(s=>document.querySelector(s).scrollIntoView({block:'center',behavior:'instant'}),process.env.VIA);await p.waitForFunction(()=>SM.contextes.some(s=>s.vis&&s.fini),null,{timeout:40000}).catch(()=>console.log('via non affiné'))}
+await p.evaluate(s=>document.querySelector(s).scrollIntoView({block:'center',behavior:'instant'}),sel);await p.waitForTimeout(+att);await p.screenshot({path:out});console.log(out);await b.close()})()

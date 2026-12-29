@@ -1,5 +1,6 @@
 /* ---------- M6 : Maison Thill ---------- */
 SM.mq.thill={
+  accueil:'maison',
   METAL:{jaune:890,rose:890,blanc:950},
   PIERRE:{diamant:2600,rubis:1500,emeraude:1700,morganite:520,aucune:0},
   MULT:{'0.3':.32,'0.5':.55,'0.8':.95,'1':1.3},
@@ -12,7 +13,7 @@ SM.mq.thill={
   NOMS:{jaune:'or jaune',rose:'or rose',blanc:'or blanc',diamant:'diamant',rubis:'rubis',emeraude:'émeraude',morganite:'morganite'},
   init:function(root){
     var self=this;this.root=root;
-    this.s=this.neuf();
+    this.s=this.sC=this.neuf();this.sV=this.neuf();
     this.jours();this.relief(root);this.mesure(root);
     root.addEventListener('click',function(e){
       var t=e.target.closest('button');if(!t||!root.contains(t))return;var s=self.s;
@@ -23,6 +24,8 @@ SM.mq.thill={
       if(t.hasAttribute('data-pave')){s.pave=!s.pave;self.maj(true);return}
       if(t.hasAttribute('data-lum')){s.lum=t.getAttribute('data-lum');self.maj();return}
       if(t.hasAttribute('data-partir')){self.modele(t.closest('[data-modele]'));return}
+      if(t.hasAttribute('data-partir-c')){self.modele($$('[data-modele]',root)[self.nC]);return}
+      if(t.hasAttribute('data-c')){self.creation(+t.getAttribute('data-c'));return}
       if(t.hasAttribute('data-jour')){s.jour=+t.getAttribute('data-jour');s.ok=false;self.maj();return}
       if(t.hasAttribute('data-heure')){s.heure=t.getAttribute('data-heure');s.ok=false;self.maj();return}
       if(t.hasAttribute('data-confirmer')){self.confirmer();return}
@@ -40,8 +43,23 @@ SM.mq.thill={
       if(!appui&&SM.calqueMq===root&&!SM.reduit()&&t-repos>1800&&!sc.classList.contains('avec-gl')){self.s.angle+=(28*Math.sin((t-t0)/1600)-self.s.angle)*.04;self.dessiner()}
       requestAnimationFrame(boucle);
     })(t0);
+    var cc=$('[data-c-choix]',root);$$('[data-modele]',root).forEach(function(li,i){var b=D.createElement('button');b.type='button';b.setAttribute('data-c',i);b.textContent=li.getAttribute('data-nom');cc.appendChild(b)});
     this.maj();
+    /* sur « Créations », la scène montre une pièce de la maison ; ailleurs, la bague du client */
+    this.pages=SM.pages(root,{defaut:'maison',volet:'.j-volet',mi:330,surPage:function(p,multi){self.vitrine(multi&&p==='creations');if(multi&&p==='maison')$$('[data-j-compte]',root).forEach(function(e){SM.compter(e,+e.getAttribute('data-j-compte'),1300)})}});
+    this.niveau(root,SM.niv('thill'));
   },
+  niveau:function(root,n){var c=this.c,v=this.v;this.pages.montrer('maison',false);c.libre=0;c.yaw=.5;c.pit=.34;c.zoom=1.12;if(n<2){this.sC=this.s=this.neuf();v.yaw=c.yaw;v.pit=c.pit}this.maj()},
+  aller:function(p){this.pages.montrer(p,true)},
+  vitrine:function(on){if(on===!!this.enCrea)return;this.enCrea=on;this.s=on?this.sV:this.sC;if(on)this.creation(this.nC==null?1:this.nC);else{this.plans=SM.TAILLES[this.s.coupe];this.graver();this.maj()}},
+  creation:function(i){
+    var li=$$('[data-modele]',this.root)[i],s=this.sV,r=this.root;this.nC=i;this.sertir(s,li);this.s=s;
+    $('[data-c-nom]',r).textContent=li.getAttribute('data-nom');$('[data-c-desc]',r).textContent=$('span:not(.j-photo)',li).textContent;$('[data-c-prix]',r).textContent=$('em',li).textContent;
+    SM.presse($$('[data-c]',r),function(b){return +b.getAttribute('data-c')===i});
+    this.graver();if(SM.reduit()||!this.sc||!this.sc.sain())this.plans=SM.TAILLES[s.coupe];else this.c.change=performance.now();this.maj();
+    if(s.gravure)this.regarder('gravure');else this.regarder('pierre');
+  },
+  sertir:function(s,li){var m=li.getAttribute('data-modele').split(',');s.metal=m[0];s.pierre=m[1];s.coupe=m[2];s.ct=m[3];s.pave=m[4]==='1';s.gravure=li.getAttribute('data-grav');s.ok=false},
   dessiner:function(){
     var r=this.root,a=this.s.angle*Math.PI/180,c=Math.cos(a),cx=200,cy=250,R=118,ry=44,rx=R*Math.max(.12,Math.abs(c));
     var dos='M'+(cx-rx).toFixed(1)+' '+cy+'A'+rx.toFixed(1)+' '+ry+' 0 0 1 '+(cx+rx).toFixed(1)+' '+cy;
@@ -57,10 +75,10 @@ SM.mq.thill={
   /* ---- la bague en relief ---- */
   relief:function(root){
     var self=this,g=this.GEM.diamant,v=this.v={yaw:.5,pit:.34,gs:.43,pav:0,zoom:1.12,met:this.OR.rose.slice(),abs:[g[0],g[1],g[2]],ior:g[3],fond:[.969,.953,.925],lum:1},c=this.c={yaw:.5,pit:.34,zoom:1.12,libre:0,change:0};
-    this.plans=SM.TAILLES.rond;this.toile=SM.toile(1024,96);this.graver();
-    this.sc=SM.sceneMq(root,'[data-scene-bague]','bague',{desNiv:2,pixels:2.8e5,pixelsPhoto:7e5,min:.4,textures:{uTxt:this.toile},uniformes:function(set,t,dt){
+    this.plans=SM.TAILLES.rond;this.toile=SM.toile(2048,192);this.graver();
+    this.sc=SM.sceneMq(root,'[data-scene-bague]','bague',{desNiv:2,textures:{uTxt:this.toile},uniformes:function(set,t,dt){
       var s=self.s,V=SM.vers,m=performance.now(),O=self.OR[s.metal],G=self.GEM[s.pierre],F=s.lum==='soir'?[.082,.062,.052]:[.969,.953,.925],i,vif=!SM.reduit()&&dt>0;
-      if(vif&&!c.tient&&m>c.libre){c.yaw+=dt*.32;c.pit+=(.30+.10*Math.sin(t*.37)-c.pit)*Math.min(1,dt*.5);c.zoom=self.sc.cv.clientHeight<460?.96:1.12}
+      if(vif&&!c.tient&&m>c.libre){c.yaw+=dt*.46*SM.elan(t,7,3);c.pit+=(.34-.06*SM.pose(t,7,3)-c.pit)*Math.min(1,dt*2);c.zoom=self.sc.cv.clientHeight<460?.96:1.12}
       V(v,'yaw',c.yaw,dt,7);V(v,'pit',c.pit,dt,6);V(v,'zoom',c.zoom,dt,4);
       var cible=s.pierre==='aucune'?0:self.GS[s.ct];if(c.change){if(m-c.change<190&&vif)cible=.05;else{self.plans=SM.TAILLES[s.coupe];c.change=0}}
       V(v,'gs',cible,dt,c.change?16:9);V(v,'pav',s.pave?1:0,dt,8);V(v,'ior',G[3],dt,5);V(v,'lum',s.lum==='soir'?1.06:1,dt,5);
@@ -68,7 +86,7 @@ SM.mq.thill={
       set('uA',[v.yaw,v.pit]);set('uMet',v.met);set('uAbs',v.abs);set('uIor',v.ior);set('uGs',v.gs<.012?0:v.gs);set('uPav',v.pav);set('uPl',self.plans);set('uTxtL',s.gravure.trim()?1.40:0);set('uZoom',v.zoom);set('uFond',v.fond);set('uLum',v.lum);
     },pret:function(){setTimeout(function(){self.photos()},700)}});
     var z=$('[data-scene-bague]',root);
-    SM.glisser(z,{debut:function(){c.tient=true},bouge:function(x,y){c.yaw+=x*5.5;c.pit=Math.max(-.12,Math.min(1.15,c.pit+y*2.4));c.libre=performance.now()+2600;if(SM.reduit())self.sc.demander()},fin:function(){c.tient=false}});
+    SM.glisser(z,{debut:function(){c.tient=true},bouge:function(x,y){if(SM.niv('thill')<2)return;c.yaw+=x*5.5;c.pit=Math.max(-.12,Math.min(1.15,c.pit+y*2.4));c.libre=performance.now()+2600;if(SM.reduit())self.sc.demander()},fin:function(){c.tient=false}});
     if('IntersectionObserver' in window)new IntersectionObserver(function(e){self.dessinVu=e[e.length-1].isIntersecting;if(self.dessinVu)self.dessin()},{rootMargin:'200px'}).observe($('[data-ecrin]',root));else this.dessinVu=true;
   },
   regarder:function(quoi){
@@ -77,14 +95,13 @@ SM.mq.thill={
     else if(quoi==='pierre'){c.yaw=Math.round(this.v.yaw/T)*T+.45;c.pit=.72;c.zoom=1.34}
   },
   graver:function(){
-    var c=this.toile,g=c.getContext('2d'),t=this.s.gravure.trim(),z=74;g.clearRect(0,0,1024,96);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';
+    var c=this.toile,g=c.getContext('2d'),t=this.s.gravure.trim(),z=74;g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,1024,96);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';
     do{g.font='italic '+z+"px 'Instrument Serif',Georgia,serif";z-=3}while(g.measureText(t).width>990&&z>24);g.fillText(t,512,50);if(this.sc)this.sc.texture('uTxt',c);
   },
   tailler:function(k){if(this.s.coupe===k)return;this.s.coupe=k;if(SM.reduit()||!this.sc||!this.sc.sain())this.plans=SM.TAILLES[k];else this.c.change=performance.now();this.maj(true);this.regarder('pierre')},
   modele:function(li){
-    var m=li.getAttribute('data-modele').split(','),s=this.s;s.metal=m[0];s.pierre=m[1];s.ct=m[3];s.pave=m[4]==='1';s.gravure=li.getAttribute('data-grav');s.ok=false;$('[data-gravure]',this.root).value=s.gravure;this.graver();
-    if(s.coupe!==m[2])this.tailler(m[2]);this.maj(true);
-    var a=$('.j-atelier',this.root);if(SM.calqueMq===this.root&&a.scrollIntoView)a.scrollIntoView({behavior:SM.reduit()?'auto':'smooth',block:'start'});
+    this.enCrea=false;var s=this.s=this.sC;this.sertir(s,li);this.plans=SM.TAILLES[s.coupe];$('[data-gravure]',this.root).value=s.gravure;this.graver();this.maj(true);
+    this.pages.montrer('maison',true);
   },
   /* chaque création est photographiée par la même scène */
   tirer:function(cv,W,H,o,fond){
@@ -155,7 +172,7 @@ SM.mq.thill={
     r.setAttribute('data-lumiere',s.lum);$('[data-si-pierre]',r).classList.toggle('sans',s.pierre==='aucune');$$('[data-coupe]',r).forEach(function(b){b.disabled=s.pierre==='aucune'});
     var PI=s.pierre==='aucune'?'Sans pierre':this.NOMS[s.pierre]+' '+s.ct.replace('.',',')+'\u00a0ct, '+this.COUPES[s.coupe];PI=PI.charAt(0).toUpperCase()+PI.slice(1);
     $('[data-d-metal]',r).textContent=this.NOMS[s.metal].replace('or','Or')+(s.pave?', pavé de diamants':'');$('[data-d-pierre]',r).textContent=PI;$('[data-d-tour]',r).textContent='Taille '+s.tour;$('[data-d-grav]',r).textContent=s.gravure.trim()?'«\u00a0'+s.gravure.trim()+'\u00a0»':'Aucune';$('[data-d-prix]',r).textContent=SM.euros(this.prix());
-    if(this.sc)this.sc.animer(1400);this.dessin();
+    if(this.sc)this.sc.animer(1400);if(s===this.sC)this.dessin();
     var c=$('[data-confirmer]',r);c.classList.toggle('ok',s.ok);c.textContent=s.ok?'Rendez-vous confirmé':'Confirmer le rendez-vous';
     r.classList.toggle('reserve',s.ok);
     var rc=$('[data-j-recap]',r);
@@ -167,6 +184,6 @@ SM.mq.thill={
     }else rc.textContent='';
     this.dessiner();
   },
-  raz:function(){if(!this.s)return;this.s=this.neuf(this.s.angle);this.plans=SM.TAILLES.rond;this.fermerMesure();this.graver();$('[data-gravure]',this.root).value='';$('[data-tour]',this.root).value='54';$('[data-j-msg]',this.root).textContent='';this.maj()},
+  raz:function(){if(!this.s)return;this.sC=this.neuf(this.s.angle);this.sV=this.neuf(this.s.angle);this.s=this.sC;this.enCrea=false;this.nC=null;if(this.pages)this.pages.montrer('maison',false);this.plans=SM.TAILLES.rond;this.fermerMesure();this.graver();$('[data-gravure]',this.root).value='';$('[data-tour]',this.root).value='54';$('[data-j-msg]',this.root).textContent='';this.maj()},
   rejouer:function(){}
 };

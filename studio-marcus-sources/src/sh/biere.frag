@@ -29,8 +29,14 @@ float bulles(vec3 p,vec3 d,float L){ /* bulles qui montent, cumulées sur le tra
     vec2 g=vec2((an+r*1.7)*4.2+float(i)*2.3,q.y*3.6-uT*(.55+.3*h1(floor((an+r*1.7)*4.2+float(i)*2.3))));vec2 id=floor(g);vec2 f=fract(g)-.5;f.x+=.22*sin(uT*2.+id.y);float ta=mix(.05,.17,h2(id));
     float e=length(f*vec2(1.,1.15));s+=step(.52,h2(id+3.))*(smoothstep(ta,ta*.6,e)*.35+smoothstep(ta*.42,ta*.9,e)*smoothstep(ta*1.05,ta*.9,e)*.75);}
   return s;}
-vec3 mousse(vec3 p,vec3 n,vec3 d){float v=vn(p.xz*9.+p.y*6.)*.6+vn(p.xy*21.+p.z*13.)*.4;
-  vec3 L=normalize(vec3(-.6,.8,.5));float l=.74+.42*max(0.,dot(n,L));float tr=smoothstep(.56,.70,vn(p.xy*52.+p.z*40.));return uMou*l*(.88+.20*v)-uMou*tr*.10;}
+/* gouttes de fraîcheur sur le verre : position dans la goutte, présence, distance au bord */
+vec4 gouttes(vec2 q,float s,float n){vec2 g=q*s;g.y+=.37*floor(g.x);vec2 id=floor(g);float a=h1(dot(id,vec2(12.989,78.233))+n),b=h1(dot(id,vec2(39.346,11.135))+n+1.7),k=h1(dot(id,vec2(73.156,52.235))+n+4.1);if(k>.66)return vec4(0.);
+  float r=.07+.33*k*k*k*3.4;vec2 f=(fract(g)-.5-(vec2(a,b)-.5)*(1.-2.*r)*.96)/r;f.x*=1.+.10*sin(f.y*2.6+k*30.);float l=dot(f,f);return l<1.?vec4(f,1.,l):vec4(0.);}
+vec3 perle(vec3 c,vec4 g,vec3 lu){float b=smoothstep(1.,.62,g.w);c=mix(c*.50,c*(1.10-.62*g.y)+lu*max(-g.y,0.)*.30,b);return c+vec3(1.,.95,.86)*smoothstep(.14,.03,length(g.xy-vec2(-.34,.42)))*.62;}
+/* la mousse : un dôme mat percé de bulles de toutes tailles */
+float ecume(vec2 q){vec2 i=floor(q),f=fract(q);float m=0.;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(float(x),float(y)),k=i+g;float a=h1(dot(k,vec2(12.989,78.233))),b=h1(dot(k,vec2(39.346,11.135))+1.7),r=.10+.42*a*b;float l=length(g+vec2(a,b)-f)/r;m=max(m,smoothstep(1.,.80,l)*(1.-.55*smoothstep(.78,.35,l)));}return m;}
+vec3 mousse(vec3 p,vec3 n,vec3 d){vec2 q=n.y>.6?p.xz:vec2(atan(p.x,p.z)*.72,p.y);float v=fbm(q*7.),a=ecume(q*26.),b=ecume(q*61.+3.);
+  vec3 L=normalize(vec3(-.6,.8,.5));float l=.70+.46*max(0.,dot(n,L));return uMou*l*(.88+.22*v)*(1.-.20*a-.14*b)+uMou*.05*(a*v);}
 vec4 image(vec2 f){
   vec2 uv=f/uR;vec2 u=(uv-uC.xy)*vec2(uR.x/uR.y,1.)/uC.z*1.62;
   vec3 col=decor(u);
@@ -85,8 +91,8 @@ vec4 image(vec2 f){
   vec3 rr=reflect(d,nE);vec3 refl=ciel(rr);
   col=int_+refl*(.045+.75*fr);
   col+=vec3(1.,.92,.78)*pow(max(0.,dot(rr,normalize(vec3(-.62,.35,.7)))),60.)*.55;
-  float an=atan(p.z,p.x);vec2 gg=vec2(an*9.,p.y*11.);vec2 id=floor(gg);vec2 ff=fract(gg)-.5-(vec2(h2(id),h2(id+4.))-.5)*.5;float ta=mix(.05,.24,h2(id+8.));
-  float gt=smoothstep(ta,ta*.75,length(ff*vec2(1.,.8)))*step(.62,h2(id+2.))*uFe*step(p.y,YB+.25+uNiv*2.3);col=mix(col,col*1.25+.05*smoothstep(-.1,.12,ff.y)*vec3(1.,.9,.7),gt);col+=gt*vec3(.75,.62,.45)*smoothstep(ta*.45,.0,length(ff-vec2(-.05,.07)))*.55;
+  vec2 gq=vec2(atan(p.x,p.z)*.70,p.y);vec4 go=gouttes(gq,8.,3.);if(go.z<.5)go=gouttes(gq+3.7,17.,9.);if(go.z<.5)go=gouttes(gq+1.3,36.,21.);
+  float gs=uFe*step(p.y,YB+.20+uNiv*2.3)*smoothstep(1.,.80,abs(nE.x))*smoothstep(YB+.02,YB+.10,p.y);if(go.z>.5)col=mix(col,perle(col,go,uCol),gs);
   float bord=smoothstep(.020,.004,abs(p.y-YH+.012));col+=vec3(1.,.93,.82)*bord*.38;
   col+=vec3(1.,.86,.62)*smoothstep(.30,.0,abs(nE.x+.72))*.07;
   col=mix(col,1.-exp(-(col-.75)*1.5)*.25,step(.75,col));

@@ -120,6 +120,17 @@ html.js .mq-vinyl.joue .v-bras{animation:v-bras 1.4s cubic-bezier(.5,0,.3,1) .5s
 .v-msg{min-height:1.6em;margin-top:10px;font-size:15px;color:var(--jaune)}
 .v-diag .v-genres{margin:20px 0}
 .v-devis{font-family:var(--serif);font-size:28px;line-height:1.25;min-height:3.75em}
+.v-liens{display:flex;gap:26px;font-size:16px;color:#CFC5B6}
+.v-aller{margin-top:28px}.v-aller .v-btn{padding:15px 26px;font-size:16px}
+/* en Vitrine : une page, les pochettes posées à plat avec leur prix */
+.v-leg{display:grid;grid-template-columns:1fr auto;gap:1px 12px;margin-top:12px;line-height:1.3}
+.v-leg b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:21px}.v-leg span{grid-column:1;font-size:14px;color:#A9A097}
+.v-leg em{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;font-weight:700;font-size:24px;font-stretch:75%;font-variation-settings:"wdth" 75;color:var(--jaune)}
+.mq-vinyl[data-niv="1"] .v-scene{overflow:visible}
+.mq-vinyl[data-niv="1"] .v-page + .v-page{border-top:1px solid rgba(242,232,213,.1);padding-top:64px;padding-bottom:64px}
+.mq-vinyl[data-niv="1"] .v-page:first-of-type{overflow:hidden}
+.mq-vinyl[data-niv="1"] .v-carte{cursor:default;transform:none}
+.mq-vinyl[data-niv="1"] .v-bacs-tete{margin-bottom:28px}
 /* tablette : le titre laisse voir la platine entière et le lecteur */
 @container (min-width:701px) and (max-width:1240px){
   .v-hero{align-items:start}.v-titre{font-size:78px;margin:8px 0 14px}.v-page{padding-top:30px}
@@ -131,7 +142,8 @@ html.js .mq-vinyl.joue .v-bras{animation:v-bras 1.4s cubic-bezier(.5,0,.3,1) .5s
   .v-grille{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @container (max-width:700px){
-  .v-nav{flex-wrap:wrap;padding:14px 16px;gap:8px}
+  .v-nav{flex-wrap:wrap;padding:14px 16px;gap:8px}.v-liens{display:none}
+  .mq-vinyl[data-niv="1"] .v-page + .v-page{padding-top:44px;padding-bottom:44px}.v-leg b{font-size:18px;line-height:1.1}.v-leg em{font-size:20px}
   .v-logo{font-size:22px}
   .v-onglets{order:3;width:100%;justify-content:space-between}
   .v-onglets button{padding:8px 6px;font-size:15px}

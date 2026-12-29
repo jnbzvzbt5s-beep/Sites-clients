@@ -1,6 +1,6 @@
 /* ===== Le vieux site (avant) ===== */
-.vieux{background:#DCD6C4;height:800px;font-family:Verdana,Tahoma,Arial,sans-serif;color:#7E786A;text-align:left;overflow:hidden}
-.vx-page{width:960px;margin:0 auto;background:#EAE5D6;border-collapse:collapse;border:1px solid #BDB49C;transform-origin:0 0}
+.vieux{background:#DCD6C4 radial-gradient(circle at 6px 6px,#CFC6AC 1.6px,transparent 2px) 0 0/24px 24px;height:800px;font-family:Verdana,Tahoma,Arial,sans-serif;color:#7E786A;text-align:left;overflow:hidden}
+.vx-page{width:960px;margin:0;transform:scale(1.333);background:#EAE5D6;border-collapse:collapse;border:1px solid #BDB49C;transform-origin:0 0}
 .vx-bandeau{height:92px;background:linear-gradient(#D8C2A4,#B4977A);border-bottom:3px double #8C7B55;padding:14px 20px;vertical-align:top}
 .vx-titre{display:block;font-family:'Times New Roman',Times,serif;font-size:30px;font-style:italic;color:#5A2E1C;text-shadow:2px 2px 0 #E8DDC0}
 .vx-sous{display:block;font-size:10px;color:#8C7B55;margin-top:4px}
@@ -18,7 +18,9 @@
 .vx-leg{margin:3px 0 0;font-size:9px;color:#A09880}
 .vx-texte p{margin:0 0 8px;color:#8E887A}
 .vx-texte a{color:#551A8B;text-decoration:underline}
-.vx-maj{margin:40px 0 2px;font-size:9px;color:#A09880}
+.vx-prix{border-collapse:collapse;width:100%;margin:0 0 12px}.vx-prix td{border:1px solid #BDB49C;padding:4px 8px;background:#E3DCC8}.vx-prix td:last-child{text-align:right;width:90px}
+.vx-avis{margin:0 0 4px;padding:5px;background:#D8C2A4;text-align:center;color:#5A2E1C;font-weight:bold}
+.vx-maj{margin:14px 0 2px;font-size:9px;color:#A09880}
 .vx-ie{margin:0;font-size:9px;color:#A09880}
 .aa-couche .vieux[data-tel="true"] .vx-page{transform:scale(.406)}
 .aa-couche .vieux[data-tel="true"]{height:720px}
