@@ -436,3 +436,16 @@ html:not(.js) .devis-bloc .chapeau{display:none}
 .rue-silhouette .fen{pointer-events:auto;cursor:pointer;transition:fill .3s}
 .rue-silhouette .fen.eteinte{fill:#2A231B!important;animation:none!important;opacity:.9}
 .rue-silhouette{pointer-events:none}
+
+/* ========== LOGO ========== */
+.logo-neon{position:relative;display:block;width:min(70vw,420px);aspect-ratio:607/300}
+.logo-neon span{position:absolute;inset:0;background:var(--logo-complet) center/contain no-repeat}
+.logo-eteint{opacity:.22;filter:grayscale(1)}
+.logo-allume{filter:drop-shadow(0 0 10px rgba(240,163,68,.55)) drop-shadow(0 0 28px rgba(240,163,68,.3));animation:neon-allume .5s steps(1,end) both}
+.entete-logo{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;color:var(--ivoire)}
+.entete-mono{height:38px;width:auto}
+.entete-mot{height:19px;width:auto}
+.entete.visible .entete-logo{animation:neon-allume .6s steps(1,end) .15s both}
+.pied-logo{display:block;width:180px;height:auto;margin:0 0 18px}
+@media (max-width:420px){.entete-mot{height:16px}.entete-mono{height:32px}}
+@media print{.pied-logo{filter:invert(1) hue-rotate(180deg)}}
