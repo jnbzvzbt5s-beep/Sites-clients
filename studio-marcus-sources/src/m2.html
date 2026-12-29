@@ -1,16 +1,21 @@
-<div class="mq mq-becker" data-mq="becker" data-actif="false">
+<div class="mq mq-becker" data-mq="becker" data-niv="1" data-actif="false">
   <header class="b-nav">
     <span class="b-logo"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="#F2A65A"><circle cx="14" cy="16" r="5"/><circle cx="26" cy="16" r="5"/><circle cx="20" cy="25" r="5"/><circle cx="14" cy="32" r="4"/><circle cx="26" cy="32" r="4"/></g><path d="M20 11q2-6 8-8" stroke="#6E8B3D" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span data-nom-commerce>Cave Becker</span></span>
-    <nav class="b-liens"><button type="button" data-aller="vins">Nos vins</button><button type="button" data-aller="accords">Accords</button><button type="button" data-aller="degustation">Dégustation</button></nav>
+    <nav class="b-liens" data-jusque="1"><button type="button" data-aller="vins">Nos vins</button><button type="button" data-aller="accords">Accords</button><button type="button" data-aller="degustation">Dégustation</button></nav>
+    <div class="b-onglets" data-des="2" role="tablist" aria-label="Pages du site"><button type="button" role="tab" data-pg-btn="domaine" aria-selected="true">Le domaine</button><button type="button" role="tab" data-pg-btn="vins" aria-selected="false">Les vins</button><button type="button" role="tab" data-pg-btn="table" aria-selected="false">À table</button><button type="button" role="tab" data-pg-btn="caveau" aria-selected="false">Le caveau</button><button type="button" role="tab" class="b-o-caisse" data-des="3" data-pg-btn="caisse" aria-selected="false">Ma caisse <i data-b-nb>0</i></button></div>
     <button type="button" class="b-appel" data-demo="appel">Appeler</button>
   </header>
-  <section class="b-hero">
-    <div class="b-ciel" aria-hidden="true">
+  {{BECKER_DEFS}}
+  <span class="b-volet" aria-hidden="true"></span>
+  <section class="b-hero" data-pg="domaine">
+    <div class="b-ciel sc3d" data-b-ciel aria-hidden="true">
+      <canvas></canvas><div class="repli">
       <span class="b-soleil"></span>
       <svg class="b-plan b-plan--1" viewBox="0 0 1280 400" preserveAspectRatio="none"><path d="M0 230Q160 150 330 190T680 160T1010 170T1280 140V400H0z" fill="#7A3A45"/></svg>
       <svg class="b-plan b-plan--2" viewBox="0 0 1280 400" preserveAspectRatio="none"><path d="M0 260Q220 190 450 240T900 210T1280 230V400H0z" fill="#5E2A3E"/>{{BECKER_RANGS1}}</svg>
       <svg class="b-plan b-plan--3" viewBox="0 0 1280 400" preserveAspectRatio="none"><path d="M0 300Q300 250 620 300T1280 280V400H0z" fill="#4A1F35"/><path d="M0 352Q320 332 640 352T1280 342V400H0z" fill="#F5C77A" opacity=".55"/><path d="M0 362Q320 346 640 362T1280 354" stroke="#FFE2A8" stroke-width="2" fill="none" opacity=".7"/></svg>
       <svg class="b-plan b-plan--4" viewBox="0 0 1280 400" preserveAspectRatio="none"><path d="M0 330Q260 290 520 340T1280 320V400H0z" fill="#2A1420"/>{{BECKER_RANGS2}}</svg>
+      </div>
     </div>
     <div class="b-hero-txt">
       <p class="b-sur ch">Vigneron indépendant, Route du Vin, Remich</p>
@@ -18,17 +23,44 @@
       <p class="b-intro ch" style="--d:220ms">Quatre hectares sur les coteaux de la Moselle, vendangés à la main depuis trois générations. Venez goûter au caveau, au pied des vignes.</p>
       <div class="b-btns ch" style="--d:300ms"><button type="button" class="b-btn" data-aller="vins">Découvrir les vins</button><button type="button" class="b-btn b-btn--trait" data-aller="degustation">Venir déguster</button></div>
     </div>
+    <div class="b-temps" data-des="2">
+      <label class="b-heure"><span data-b-heure-nom>Le soir</span><input type="range" min="0" max="3" step="0.01" value="2" aria-label="Heure du jour dans la vallée" data-b-heure></label>
+      <div class="b-saisons" role="group" aria-label="Saison"><button type="button" data-saison="printemps" aria-pressed="false">Printemps</button><button type="button" data-saison="ete" aria-pressed="true">Été</button><button type="button" data-saison="automne" aria-pressed="false">Vendanges</button><button type="button" data-saison="hiver" aria-pressed="false">Hiver</button></div>
+    </div>
   </section>
 
-  <section class="b-vins" data-section="vins">
+  <section class="b-chiffres" data-des="2" data-pg="domaine">
+    <div class="pc" style="--i:0"><b data-b-compte="4">4</b><span>hectares, sur trois coteaux</span></div>
+    <div class="pc" style="--i:1"><b data-b-compte="3">3</b><span>générations sur les mêmes vignes</span></div>
+    <div class="pc" style="--i:2"><b data-b-compte="100">100</b><span>% vendangé à la main</span></div>
+    <blockquote class="pc" style="--i:3">{{ETOILES}}<p>« On venait pour une bouteille, on est repartis avec le coffre plein. »</p><cite>Avis d'exemple</cite></blockquote>
+  </section>
+  <section class="b-annee" data-des="2" data-pg="domaine">
+    <h2 class="b-h2">Une année dans les vignes</h2>
+    <ol><li class="pc" style="--i:1"><b>Février</b><span>La taille, à la main, pied par pied, dans le froid.</span></li><li class="pc" style="--i:2"><b>Juin</b><span>La fleur. Dix jours qui décident de toute la récolte.</span></li><li class="pc" style="--i:3"><b>Fin septembre</b><span>Les vendanges. Vingt personnes, trois semaines, une grande table.</span></li><li class="pc" style="--i:4"><b>Décembre</b><span>Le vin nouveau se goûte au caveau, tiré directement de la cuve.</span></li></ol>
+  </section>
+
+  <div class="b-carte">
+
+  <section class="b-vins" data-section="vins" data-pg="vins table">
     <div class="b-tete"><h2 class="b-h2">Cinq vins, une colline.</h2><p>Tous nos vins sont vendus au caveau et livrés au Luxembourg à partir de six bouteilles.</p></div>
-    {{BECKER_DEFS}}
+    <div class="b-fiche" data-des="2" data-b-fiche>
+      <div class="b-fiche-sc sc3d tourne" data-b-bout><canvas aria-hidden="true"></canvas><div class="repli" data-b-repli></div><p class="b-tourner">Tournez-la du doigt.</p></div>
+      <div class="b-fiche-t" aria-live="polite">
+        <h3 class="b-h3" data-w-nom>Riesling Grand Premier Cru 2021</h3>
+        <p class="b-w-txt" data-w-txt></p>
+        <dl class="b-jauges"><div><dt>Fraîcheur</dt><dd><i data-w-j="0"></i></dd></div><div><dt>Rondeur</dt><dd><i data-w-j="1"></i></dd></div><div><dt>Longueur</dt><dd><i data-w-j="2"></i></dd></div></dl>
+        <dl class="b-infos"><div><dt>Servir à</dt><dd data-w-deg></dd></div><div><dt>Garder</dt><dd data-w-garde></dd></div><div><dt>Le sol</dt><dd data-w-sol></dd></div></dl>
+        <p class="b-w-prix"><b data-w-prix></b> la bouteille</p>
+        <button type="button" class="b-btn" data-des="3" data-w-ajout>Ajouter à ma caisse</button>
+      </div>
+    </div>
     <ul class="b-rang">
       {{BECKER_VINS}}
     </ul>
   </section>
 
-  <section class="b-accords" data-section="accords">
+  <section class="b-accords" data-section="accords" data-pg="table">
     <h2 class="b-h2">Qu'est-ce qu'on mange ?</h2>
     <p class="b-accords-aide">Choisissez un plat, la bonne bouteille s'allume.</p>
     <div class="b-plats" role="group" aria-label="Plats">
@@ -40,14 +72,56 @@
     </div>
     <p class="b-accord-txt" data-accord-txt aria-live="polite">Chaque vin a son plat. Essayez.</p>
   </section>
+  </div>
+  <section class="b-sommelier" data-des="3" data-pg="table">
+    <div><h2 class="b-h2">Le sommelier du site</h2><p>Trois questions, une bouteille.</p>
+      <div class="b-q" role="group" aria-label="C'est pour"><span>C'est pour</span><button type="button" data-q="0" data-v="repas">un repas</button><button type="button" data-q="0" data-v="apero">l'apéritif</button><button type="button" data-q="0" data-v="cadeau">un cadeau</button></div>
+      <div class="b-q" role="group" aria-label="Vous aimez"><span>Vous aimez</span><button type="button" data-q="1" data-v="vif">vif et sec</button><button type="button" data-q="1" data-v="rond">rond et doux</button><button type="button" data-q="1" data-v="rouge">le rouge</button></div>
+      <div class="b-q" role="group" aria-label="Votre budget"><span>Votre budget</span><button type="button" data-q="2" data-v="12">moins de 12 €</button><button type="button" data-q="2" data-v="17">jusqu'à 17 €</button><button type="button" data-q="2" data-v="99">peu importe</button></div>
+    </div>
+    <div class="b-conseil" data-conseil aria-live="polite"><div class="b-conseil-b" data-conseil-b></div><div><p class="b-h3" data-conseil-nom>Répondez, je choisis.</p><p data-conseil-txt>Le conseil change à chaque réponse.</p><button type="button" class="b-btn" data-conseil-ajout hidden>Ajouter à ma caisse</button></div></div>
+  </section>
 
-  <section class="b-degustation" data-section="degustation">
-    <div class="b-verre" aria-hidden="true"><svg viewBox="0 0 200 260"><path d="M50 20h100q6 70-50 100-56-30-50-100z" fill="#F7EFE3" opacity=".12" stroke="#F7EFE3" stroke-opacity=".5" stroke-width="2"/><path class="b-vin-verre" d="M56 60h88q-4 46-44 62-40-16-44-62z" fill="#F2C25E"/><path d="M100 120v100M64 226h72" stroke="#F7EFE3" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/></svg></div>
+  <section class="b-degustation" data-section="degustation" data-pg="caveau">
+    <div class="b-verre" aria-hidden="true"><svg viewBox="0 0 200 300"><defs><linearGradient id="b-vj" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9A8"/><stop offset=".5" stop-color="#F2C25E"/><stop offset="1" stop-color="#C98A2C"/></linearGradient><linearGradient id="b-vr" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".16" stop-color="#fff" stop-opacity=".08"/><stop offset=".84" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity=".34"/></linearGradient><clipPath id="b-vc"><path d="M58 16C46 62 40 92 48 116c8 26 32 40 52 40s44-14 52-40c8-24 2-54-10-100z"/></clipPath></defs><g clip-path="url(#b-vc)"><g class="b-vin-verre"><rect x="-40" y="84" width="280" height="90" fill="url(#b-vj)"/><ellipse cx="100" cy="84" rx="140" ry="9" fill="#FFF0BE"/><g fill="#FFF7DC" opacity=".7"><circle cx="80" cy="120" r="1.6"/><circle cx="112" cy="132" r="1.3"/><circle cx="126" cy="108" r="1.5"/><circle cx="94" cy="104" r="1.2"/></g></g></g><path d="M58 16C46 62 40 92 48 116c8 26 32 40 52 40s44-14 52-40c8-24 2-54-10-100z" fill="url(#b-vr)" stroke="#fff" stroke-opacity=".42" stroke-width="1.4"/><ellipse cx="100" cy="16" rx="42" ry="6" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".6" stroke-width="1.4"/><path d="M64 34c-8 34-12 58-8 76" stroke="#fff" stroke-opacity=".75" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M96 155q3 8 2 40t-3 76q-22 5-42 9 0 7 47 7t47-7q-20-4-42-9-2-44-3-76t2-40z" fill="url(#b-vr)" stroke="#fff" stroke-opacity=".45" stroke-width="1.2"/></svg></div>
     <div>
       <p class="b-sur">Au caveau, le samedi, de 14 h à 18 h</p>
       <h2 class="b-h2">Six vins, 12 €.</h2>
       <p>La dégustation est offerte pour l'achat d'un carton. Groupes et entreprises sur rendez-vous, avec visite des vignes en saison.</p>
-      <button type="button" class="b-btn" data-demo="rdv">Réserver une dégustation</button>
+      <button type="button" class="b-btn" data-jusque="2" data-demo="rdv">Réserver une dégustation</button>
+    </div>
+  </section>
+  <section class="b-reserver" data-des="3" data-pg="caveau">
+    <h2 class="b-h2">Réservez votre table au caveau</h2>
+    <div class="b-res-g">
+      <div>
+        <div class="b-pers"><span>Vous serez</span><button type="button" data-pers="-1" aria-label="Une personne de moins">−</button><b data-pers-nb aria-live="polite">2</b><button type="button" data-pers="1" aria-label="Une personne de plus">+</button></div>
+        <div class="b-q" role="group" aria-label="Langue de la dégustation"><span>En</span><button type="button" data-lg="français" aria-pressed="true">français</button><button type="button" data-lg="luxembourgeois" aria-pressed="false">luxembourgeois</button><button type="button" data-lg="allemand" aria-pressed="false">allemand</button><button type="button" data-lg="anglais" aria-pressed="false">anglais</button></div>
+        <div data-b-agenda></div>
+      </div>
+      <div class="b-billet" data-billet><p class="b-h3">Dégustation</p><p data-billet-txt>Choisissez un jour et une heure.</p><p class="b-w-prix"><b data-billet-prix>24 €</b></p><button type="button" class="b-btn" data-b-reserver>Réserver</button><p class="b-billet-msg" data-billet-msg aria-live="polite"></p></div>
+    </div>
+  </section>
+  <section class="b-venir" data-des="2" data-pg="caveau">
+    <div class="pc" style="--i:1"><h2 class="b-h3">Comment venir</h2><p>Route du Vin, à Remich, entre l'esplanade et les premiers rangs de vigne. Parking dans la cour, arrêt de bus à trois minutes à pied.</p><button type="button" class="b-btn b-btn--trait" data-demo="itineraire">Itinéraire</button></div>
+    <div class="pc" style="--i:2"><h2 class="b-h3">Les horaires</h2><dl><div><dt>Du mercredi au samedi</dt><dd>10 h à 18 h</dd></div><div><dt>Dimanche, lundi et mardi</dt><dd>Fermé</dd></div></dl></div>
+    <div class="pc" style="--i:3"><h2 class="b-h3">Pour les groupes</h2><p>De dix à quarante personnes, visite des vignes comprise d'avril à octobre. Planche de fromages et de charcuterie sur demande.</p><button type="button" class="b-btn b-btn--trait" data-demo="envoi">Demander un devis</button></div>
+  </section>
+
+  <section class="b-caisse" data-section="caisse" data-des="3" data-pg="caisse">
+    <div class="b-c-g">
+      <h2 class="b-h2">Composez votre caisse</h2>
+      <div class="b-q" role="group" aria-label="Taille de la caisse"><button type="button" data-c-t="6" aria-pressed="true">6 bouteilles, 5 % de remise</button><button type="button" data-c-t="12" aria-pressed="false">12 bouteilles, 10 %</button></div>
+      <div class="b-bois" data-bois data-t="6"><div class="b-bois-fond"></div><div class="b-bois-r" data-bois-r></div><div class="b-bois-av"><span data-nom-commerce>Cave Becker</span><small>Remich, Moselle luxembourgeoise</small></div><div class="b-bois-c" aria-hidden="true"></div><p class="b-tampon" data-tampon aria-hidden="true">Réservée</p></div>
+      <p class="b-c-etat" data-c-etat aria-live="polite"></p>
+    </div>
+    <div class="b-c-d">
+      <ul class="b-lignes" data-lignes></ul>
+      <div class="b-q" role="group" aria-label="Retrait ou livraison"><button type="button" data-c-mode="caveau" aria-pressed="true">Retrait au caveau</button><button type="button" data-c-mode="livraison" aria-pressed="false">Livraison</button></div>
+      <div data-c-agenda></div>
+      <dl class="b-compte"><div><dt>Bouteilles</dt><dd data-c-sous></dd></div><div><dt>Remise</dt><dd data-c-rem></dd></div><div data-c-liv-l><dt>Livraison</dt><dd data-c-liv></dd></div><div class="b-tot"><dt>Total</dt><dd data-c-total></dd></div></dl>
+      <button type="button" class="b-btn" data-c-ok>Commander</button>
+      <p class="b-c-msg" data-c-msg aria-live="polite"></p>
     </div>
   </section>
 

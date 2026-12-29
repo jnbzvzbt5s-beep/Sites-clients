@@ -1,4 +1,4 @@
-<div class="mq mq-minett" data-mq="minett" data-actif="false" data-biere="ambree">
+<div class="mq mq-minett" data-mq="minett" data-niv="2" data-actif="false" data-biere="ambree">
   <header class="m-nav">
     <span class="m-logo"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#C2562B"/><path d="M12 34V20h5l2-8h6l2 8h5v14z" fill="#1A1614"/><rect x="20" y="16" width="4" height="6" fill="#E39B2D"/></svg><span data-nom-commerce>Brasserie Minett</span></span>
     <div class="m-onglets" role="tablist" aria-label="Pages du site">
@@ -6,6 +6,7 @@
       <button type="button" role="tab" aria-selected="false" data-onglet="brasserie">Brasserie</button>
       <button type="button" role="tab" aria-selected="false" data-onglet="agenda">Agenda</button>
       <button type="button" role="tab" aria-selected="false" data-onglet="taproom">Taproom</button>
+      <button type="button" role="tab" data-des="3" aria-selected="false" data-onglet="reserver">Réserver</button>
     </div>
     <button type="button" class="m-appel" data-demo="appel">Appeler</button>
   </header>
@@ -28,8 +29,9 @@
           </ul>
         </div>
         <div class="m-service m-c" style="--i:2">
-          <div class="m-verre-zone">
-            <svg class="m-verre" viewBox="0 0 220 340" aria-hidden="true">
+          <div class="m-verre-zone sc3d tourne" data-m-verre>
+            <canvas aria-hidden="true"></canvas>
+            <svg class="m-verre repli" viewBox="0 0 220 340" aria-hidden="true">
               <defs><clipPath id="m-pinte"><path d="M34 30h152l-14 280q-1 12-13 12H61q-12 0-13-12z"/></clipPath></defs>
               <g clip-path="url(#m-pinte)">
                 <rect x="0" y="0" width="220" height="340" fill="#FFF6E0" opacity=".06"/>
@@ -41,6 +43,7 @@
               <path d="M34 30h152l-14 280q-1 12-13 12H61q-12 0-13-12z" fill="none" stroke="#FFF6E0" stroke-opacity=".55" stroke-width="3"/>
               <path d="M52 52l10 240" stroke="#fff" stroke-opacity=".25" stroke-width="6" stroke-linecap="round"/>
             </svg>
+            <p class="m-pencher" aria-hidden="true">Penchez-le.</p>
           </div>
           <dl class="m-fiche">
             <div><dt>Amertume</dt><dd><i class="m-jauge" data-j="ibu"></i><b data-v="ibu">28</b> IBU</dd></div>
@@ -48,6 +51,32 @@
             <div><dt>Couleur</dt><dd><i class="m-jauge" data-j="ebc"></i><b data-v="ebc">32</b> EBC</dd></div>
           </dl>
           <p class="m-note" data-note aria-live="polite">Malt caramel, écorce d'orange, une rondeur de pain grillé.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="m-page" data-page="reserver" data-des="3" role="tabpanel">
+      <div class="m-res">
+        <div class="m-res-g">
+          <h2 class="m-h2 m-c" style="--i:0">Choisissez votre table.</h2>
+          <div class="m-c m-pers" style="--i:1"><span>Vous serez</span><button type="button" data-m-pers="-1" aria-label="Une personne de moins">−</button><b data-m-nb aria-live="polite">2</b><button type="button" data-m-pers="1" aria-label="Une personne de plus">+</button></div>
+          <div class="m-c" style="--i:2" data-m-agenda></div>
+          <div class="m-plan m-c" style="--i:3" data-m-plan>
+            <svg class="m-plan-fond" viewBox="0 0 760 470" aria-hidden="true"><defs><pattern id="m-lattes" width="46" height="190" patternUnits="userSpaceOnUse"><rect width="46" height="190" fill="#2b211b"/><path d="M0 0V190M23 0V190M0 60h23M23 130h23" stroke="#201813" stroke-width="2"/></pattern><radialGradient id="m-cuve" cx=".38" cy=".32"><stop offset="0" stop-color="#FFD9A8"/><stop offset=".35" stop-color="#D9824A"/><stop offset="1" stop-color="#5A2316"/></radialGradient></defs><rect x="4" y="4" width="752" height="462" rx="16" fill="url(#m-lattes)" stroke="#5b4636" stroke-width="4"/><rect x="6" y="6" width="748" height="78" rx="12" fill="#191310"/><path d="M6 84h748" stroke="#E39B2D" stroke-opacity=".5" stroke-width="2" stroke-dasharray="2 8"/><g fill="url(#m-cuve)"><circle cx="58" cy="45" r="28"/><circle cx="128" cy="45" r="28"/><circle cx="198" cy="45" r="28"/><circle cx="268" cy="45" r="28"/></g><g fill="none" stroke="#FFE0B8" stroke-opacity=".5"><circle cx="58" cy="45" r="12"/><circle cx="128" cy="45" r="12"/><circle cx="198" cy="45" r="12"/><circle cx="268" cy="45" r="12"/></g><path d="M470 84h284v96h-46v-50H470z" fill="#8C2F1B"/><path d="M470 84h284v96h-46v-50H470z" fill="none" stroke="#E39B2D" stroke-width="2"/><g fill="#FFD9A0"><circle cx="492" cy="107" r="4"/><circle cx="510" cy="107" r="4"/><circle cx="528" cy="107" r="4"/><circle cx="546" cy="107" r="4"/><circle cx="564" cy="107" r="4"/><circle cx="582" cy="107" r="4"/><circle cx="600" cy="107" r="4"/><circle cx="618" cy="107" r="4"/><circle cx="636" cy="107" r="4"/><circle cx="654" cy="107" r="4"/><circle cx="672" cy="107" r="4"/><circle cx="690" cy="107" r="4"/></g><g font-family="Instrument Sans,sans-serif" font-size="15" font-weight="600" fill="#CDBFA8"><text x="318" y="50">Les cuves</text><text x="560" y="70">Le bar, douze becs</text><text x="640" y="452">L'entrée</text></g><path d="M610 466h110" stroke="#1A1614" stroke-width="8"/><path d="M610 466h110" stroke="#9FBF4A" stroke-width="3"/></svg>
+            <div data-m-tables></div>
+          </div>
+          <p class="m-legende"><span><i class="l"></i>Libre</span><span><i class="p"></i>Trop petite</span><span><i class="o"></i>Occupée</span><span><i class="c"></i>La vôtre</span></p>
+        </div>
+        <div class="m-res-d">
+          <h3 class="m-h3 m-c" style="--i:2">Votre planche</h3>
+          <p class="m-c m-res-aide" style="--i:2">Quatre verres de 12,5 cl, 11 €. Touchez une bière, elle se verse.</p>
+          <div class="m-planche m-c" style="--i:3" data-m-planche></div>
+          <div class="m-choix m-c" style="--i:4" data-m-choix role="group" aria-label="Bières de la planche"></div>
+          <div class="m-ticket m-c" style="--i:5" data-m-ticket>
+            <p data-m-resume aria-live="polite">Choisissez un jour, une heure et une table.</p>
+            <button type="button" class="m-btn" data-m-ok>Réserver</button>
+            <p class="m-msg" data-m-msg aria-live="polite"></p>
+          </div>
         </div>
       </div>
     </section>

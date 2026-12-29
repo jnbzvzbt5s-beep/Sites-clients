@@ -73,6 +73,12 @@ def enseigne(v):
     extra = '<span class="ens-volet"></span>' if v['ens'] == 'led' else ''
     return f'<div class="ens ens--{v["ens"]}" aria-hidden="true"><span class="ens-t">{t}</span>{extra}<span class="ens-projo"></span></div>'
 
+def niveaux(v):
+    if v['n'] > 2: return ''
+    noms = ['Vitrine', 'Vitrine Pro', 'Sur-mesure']; ecart = [250, 50]
+    b = ''.join(f'<button type="button" data-niv-btn="{i+1}" aria-pressed="{"true" if i + 1 == v["n"] else "false"}">{noms[i]}</button>' for i in range(v['n'] - 1, 3))
+    return f'<div class="vt-niv needs-js"><p>La même boutique, en mieux :</p><div class="niveaux" role="group" aria-label="Niveau de la boutique {esc(v["nom"])}">{b}</div><button type="button" class="btn monter" data-monter>Passer en {noms[v["n"]]} <small>+ {ecart[v["n"]-1]} €</small></button></div>'
+
 def vitrine(v, mq):
     amp = ''.join('<i class="on"></i>' if i < v['n'] else '<i></i>' for i in range(3))
     return f'''<article class="vt vt--{v['cote']} grille" id="voir-{v['id']}" data-vt="{v['id']}" style="--lum:{v['lum']}">
@@ -87,10 +93,10 @@ def vitrine(v, mq):
   <div class="vt-plaque">
     <h3 class="vt-nom {v['f']}" data-vt-nom>{esc(v['nom'])}</h3>
     <p class="vt-lieu">{v['lieu']}</p>
-    <p class="vt-formule"><span>{v['formule']}, {v['prix']}</span><span class="ampoules" role="img" aria-label="Niveau {v['n']} sur 3">{amp}</span></p>
+    <p class="vt-formule"><span data-vt-formule>{v['formule']}, {v['prix']}</span><span class="ampoules" role="img" aria-label="Niveau {v['n']} sur 3">{amp}</span></p>
     <p class="vt-desc">{v['desc']}</p>
     <p class="vt-essai">{v['essai']}</p>
-    <a class="btn btn--trait" href="#voir-{v['id']}" data-ouvrir="{v['id']}">Entrer dans la boutique</a>
+    {niveaux(v)}<div class="vt-actions"><a class="btn {'btn--trait' if v['n'] < 3 else 'btn--plein'}" href="#voir-{v['id']}" data-ouvrir="{v['id']}">Entrer dans la boutique</a></div>
   </div>
 </article>'''
 
@@ -109,6 +115,20 @@ def faq():
     for i, (q, r) in enumerate(FAQ):
         o.append(f'<div class="faq-item"><h3 class="faq-q"><button type="button" class="faq-b" aria-expanded="false" aria-controls="faq-r{i}" id="faq-q{i}">{q}<span class="faq-signe" aria-hidden="true"></span></button></h3>'
                  f'<div class="faq-r" id="faq-r{i}" role="region" aria-labelledby="faq-q{i}"><div><p>{r}</p></div></div></div>')
+    return '\n'.join(o)
+
+def mini_glsl(t):
+    t = re.sub(r'/\*.*?\*/', '', t, flags=re.S)
+    t = re.sub(r'//[^\n]*', '', t)
+    t = re.sub(r'\s+', ' ', t)
+    t = re.sub(r' ?([{}()\[\];,=+\-*/<>?:&|!]) ?', r'\1', t)
+    return t.strip()
+
+def shaders():
+    d = os.path.join(S, 'sh'); o = []
+    for f in sorted(os.listdir(d)):
+        if f.endswith('.frag'):
+            o.append('SM.sh.%s=SM.shBruit+%s;' % (f[:-5], json.dumps(mini_glsl(open(os.path.join(d, f), encoding='utf-8').read()), ensure_ascii=False)))
     return '\n'.join(o)
 
 def b64(n):
@@ -137,10 +157,10 @@ def build(out=OUT):
     for k, n in [('LOGO_COMPLET', 'complet.png'), ('LOGO_MONO', 'mono.png'), ('LOGO_MOT', 'mot.png')]:
         body = body.replace('{{%s}}' % k, uri(n))
     body = typo_html(body)
-    css = '\n'.join(lire(n) for n in ['ecrin.css', 'mq.css', 'm1.css', 'm2.css', 'm3.css', 'm4.css', 'm5.css', 'm6.css', 'cameleon.css', 'vieux.css', 'print.css'])
+    css = '\n'.join(lire(n) for n in ['ecrin.css', 'mq.css', 'niveaux.css', 'm1.css', 'm2.css', 'm3.css', 'm4.css', 'm5.css', 'm6.css', 'cameleon.css', 'vieux.css', 'print.css'])
     css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
     css = re.sub(r'\n\s*', '\n', css)
-    js = '\n'.join(lire(n) for n in ['app.js', 'outils.js', 'm1.js', 'm2.js', 'm3.js', 'm4.js', 'm5.js', 'm6.js', 'conf.js', 'devis.js', 'visite.js', 'fin.js'])
+    js = '\n'.join(shaders() if n == 'SHADERS' else lire(n) for n in ['app.js', 'gl.js', 'SHADERS', 'tailles.js', 'outils.js', 'pages.js', 'niveaux.js', 'audio.js', 'm1.js', 'm2.js', 'm3.js', 'm4.js', 'm5.js', 'm6.js', 'hero.js', 'conf.js', 'devis.js', 'visite.js', 'fin.js'])
     LOGO = 'data:image/png;base64,' + base64.b64encode(open(os.path.join(R, 'logo', 'complet.png'), 'rb').read()).decode()
     head = typo_html(lire('head.html')).replace('{{FAVICON}}', 'data:image/png;base64,' + base64.b64encode(open(os.path.join(R, 'logo', 'favicon.png'), 'rb').read()).decode())
     html = f'''<!doctype html>

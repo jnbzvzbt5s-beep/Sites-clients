@@ -13,7 +13,7 @@ vec3 nor(vec2 p,float e){return normalize(vec3(hb(p-vec2(e,0.))-hb(p+vec2(e,0.))
 vec3 ciel(vec3 d){
   float y=max(d.y,0.);vec3 c=mix(cB,cH,pow(clamp(y*2.1,0.,1.),.62));
   float s=max(dot(d,S),0.);
-  c+=cS*(pow(s,6.)*.32+pow(s,40.)*.45)*(1.-nuit);c+=cS*smoothstep(.99925,.99965,s)*mix(4.,.0,nuit);
+  c+=cS*(pow(s,6.)*.32+pow(s,40.)*.45)*(1.-nuit);c=mix(c,vec3(1.,.95,.74)*1.25,smoothstep(.9992,.99965,s)*(1.-nuit));
   /* nuages étirés */
   vec2 q=d.xz/(d.y+.14)*.9;float n=fbm(vec2(q.x*.55+uT*.006,q.y*1.5));float m=smoothstep(.46,.86,n)*smoothstep(.0,.16,d.y);
   c=mix(c,mix(cB*1.05+cS*.25*pow(s,3.),cH*1.15,.25),m*.62);

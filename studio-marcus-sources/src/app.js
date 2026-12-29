@@ -25,6 +25,8 @@ SM.p={};
   var m=lire('metier');if(m&&/^(boulangerie|restaurant|cafe|coiffure|fleuriste|garage|cabinet|boutique|artisan)$/.test(m))SM.p.metier=m;
   var v=lire('ville');if(v)SM.p.ville=v;
   var vt=lire('vitrine');if(vt&&/^(lenz|becker|minett|vinyl|forno|thill)$/.test(vt))SM.p.vitrine=vt;
+  var nv=lire('niveau');if(nv&&/^[123]$/.test(nv))SM.p.niveau=+nv;
+  if(lire('3d')==='non')SM.sansGl=true;
   try{var h=q.get('heure');var mm=h&&/^([01]?\d|2[0-3]):([0-5]\d)$/.exec(h);if(mm)SM.p.heure=[+mm[1],+mm[2]]}catch(e){}
 })();
 
@@ -149,6 +151,7 @@ SM.actifs=function(){
     else a=vus.indexOf(r)>-1;
     var avant=r.getAttribute('data-actif')==='true';
     r.setAttribute('data-actif',a?'true':'false');
+    if(a!==avant&&SM.scenesMaj)SM.scenesMaj(r);
     if(a&&!avant&&!r._vu){r._vu=true;SM.rejouer(r)}
   });
 };
@@ -175,7 +178,7 @@ SM.module('demo',function(){
   D.addEventListener('click',function(e){
     var t=e.target.closest&&e.target.closest('[data-demo],[data-aller]');if(!t)return;
     var root=t.closest('.mq');if(!root)return;
-    if(t.hasAttribute('data-aller')){var cible=$('[data-section="'+t.getAttribute('data-aller')+'"]',root);if(cible)cible.scrollIntoView({behavior:SM.reduit()?'auto':'smooth',block:'start'});return}
+    if(t.hasAttribute('data-aller')){var cible=$('[data-section="'+t.getAttribute('data-aller')+'"]',root),mm=SM.mq[root.getAttribute('data-mq')],pg=cible&&cible.getAttribute('data-pg');if(cible&&pg&&mm&&mm.pages&&+root.getAttribute('data-niv')>1){mm.pages.montrer(pg.split(' ')[0],true);return}if(cible)cible.scrollIntoView({behavior:SM.reduit()?'auto':'smooth',block:'start'});return}
     SM.bulle(SM.fr(msgs[t.getAttribute('data-demo')]||"Démonstration : dans le vrai site, ce bouton fonctionne."));
   });
 });
@@ -209,17 +212,17 @@ SM.module('calque',function(){
   }
   function etiquette(id){
     var i=infos[id],perso=SM.p.nom&&SM.p.vitrine===id;
-    nomE.textContent=(perso?SM.p.nom:i[0])+', '+i[1];
+    nomE.textContent=(perso?SM.p.nom:i[0])+', '+(SM.FORMULES?SM.FORMULES[SM.niv(id)].nom:i[1]);
     menE.textContent=perso?'Démonstration préparée pour '+SM.p.nom:'Commerce imaginaire, démonstration';
     c.setAttribute('aria-label',(perso?SM.p.nom:i[0])+' : boutique en plein écran, démonstration');
   }
-  function rendre(){if(SM.calqueMq&&hote){hote.appendChild(SM.calqueMq);if(SM.visiteReset)SM.visiteReset(SM.calqueMq)}SM.calqueMq=null;hote=null}
+  function rendre(){if(SM.calqueMq&&hote){hote.appendChild(SM.calqueMq);if(SM.visiteReset)SM.visiteReset(SM.calqueMq)}SM.calqueMq=null;hote=null;if(SM.mq.vinyl&&SM.mq.vinyl.silence)SM.mq.vinyl.silence();if(SM.surBoutique)SM.surBoutique(null)}
   function monter(id){
     var mq=mqDe(id);if(!mq)return;
     rendre();
     courant=id;hote=mq.parentNode;SM.calqueMq=mq;
     if(SM.visiteReset)SM.visiteReset(mq);
-    etiquette(id);placer();SM.actifs();SM.rejouer(mq);
+    etiquette(id);if(SM.surBoutique)SM.surBoutique(id);placer();SM.actifs();SM.rejouer(mq);
   }
   function verrou(on){
     var m=$('main'),e=$('.entete'),p=$('.pied');
@@ -257,7 +260,7 @@ SM.module('calque',function(){
   }
   function voisin(d){if(!courant)return;var i=(ordre.indexOf(courant)+d+ordre.length)%ordre.length;monter(ordre[i])}
   SM.ouvrir=ouvrir;SM.fermer=fermer;
-  D.addEventListener('click',function(e){if(!e.isTrusted&&e.target.closest&&e.target.closest('.mq-hote'))return;var t=e.target.closest&&e.target.closest('[data-ouvrir]');if(t&&!c.contains(t)){e.preventDefault();ouvrir(t.getAttribute('data-ouvrir'),t.classList.contains('vt-lien')?t.closest('.vt-cadre'):t)}});
+  D.addEventListener('click',function(e){if(!e.isTrusted&&e.target.closest&&e.target.closest('.mq-hote'))return;var t=e.target.closest&&e.target.closest('[data-ouvrir]');if(t&&!c.contains(t)){e.preventDefault();var ni=+t.getAttribute('data-ouvrir-niv');if(ni&&SM.poserNiveau)SM.poserNiveau(t.getAttribute('data-ouvrir'),ni);ouvrir(t.getAttribute('data-ouvrir'),t.classList.contains('vt-lien')?t.closest('.vt-cadre'):t)}});
   $$('.vt-cadre[data-ouvrir]').forEach(function(v){v.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();ouvrir(v.getAttribute('data-ouvrir'),v)}})});
   $('[data-sortir]',c).addEventListener('click',fermer);
   $('[data-prec]',c).addEventListener('click',function(){voisin(-1)});

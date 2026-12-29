@@ -348,6 +348,9 @@ html:not(.js) .aa{display:none}
 .tarif-demande{align-self:flex-start;margin:0 0 18px;font-size:.85rem;font-weight:600;color:#1A1208;background:var(--sodium);padding:4px 11px;border-radius:999px}
 .tarif-liste{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:9px;color:var(--ivoire)}
 .tarif-liste li{position:relative;padding-left:22px;line-height:1.45}
+html:not(.js) .tarif-voir{display:none}
+.tarif-liste{flex:1;align-content:start}
+.tarif-voir{margin-top:26px;align-self:start;min-height:46px;font-size:.93rem;text-align:center;padding-top:8px;padding-bottom:8px;line-height:1.25}
 .tarif-liste li::before{content:"";position:absolute;left:2px;top:.62em;width:9px;height:1px;background:var(--accent)}
 .inclus{margin-top:clamp(40px,6vh,64px);display:grid;gap:18px;max-width:780px}
 .inclus p{margin:0;color:var(--cendre)}

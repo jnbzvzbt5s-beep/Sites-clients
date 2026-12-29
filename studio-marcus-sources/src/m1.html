@@ -1,21 +1,25 @@
-<div class="mq mq-lenz" data-mq="lenz" data-actif="false" data-couche="ganache">
+<div class="mq mq-lenz" data-mq="lenz" data-niv="1" data-actif="false" data-couche="ganache">
   <header class="l-nav">
     <span class="l-mono" aria-hidden="true">L</span>
     <span class="l-logo" data-nom-commerce>Chocolaterie Lenz</span>
-    <nav class="l-liens"><button type="button" data-aller="bonbon">Le bonbon</button><button type="button" data-aller="collection">La collection</button><button type="button" data-aller="ateliers">Ateliers</button><button type="button" data-aller="venir">Venir</button></nav>
+    <nav class="l-liens" data-jusque="1"><button type="button" data-aller="bonbon">Le bonbon</button><button type="button" data-aller="collection">La collection</button><button type="button" data-aller="ateliers">Ateliers</button><button type="button" data-aller="venir">Venir</button></nav>
+    <div class="l-onglets" data-des="2" role="tablist" aria-label="Pages du site"><button type="button" role="tab" data-pg-btn="maison" aria-selected="true">Maison</button><button type="button" role="tab" data-pg-btn="collection" aria-selected="false">Collection</button><button type="button" role="tab" data-pg-btn="ateliers" aria-selected="false">Ateliers</button><button type="button" role="tab" data-pg-btn="avis" aria-selected="false">Avis</button><button type="button" role="tab" data-pg-btn="boutique" aria-selected="false">Boutique</button><button type="button" role="tab" class="l-o-coffret" data-des="3" data-pg-btn="coffret" aria-selected="false">Mon coffret</button></div>
     <button type="button" class="l-appel" data-demo="appel">Appeler</button>
   </header>
+  <span class="l-volet" aria-hidden="true"></span>
 
-  <section class="l-hero" data-section="bonbon">
+  <section class="l-hero" data-section="bonbon" data-pg="maison">
+    <div class="l-fond sc3d" data-l-fond aria-hidden="true"><canvas></canvas></div>
     <div class="l-coulure" aria-hidden="true">{{LENZ_COULURE}}</div>
     <div class="l-paillettes" aria-hidden="true"><i style="--x:8%;--y:62%;--r:20deg;--d:0s"></i><i style="--x:41%;--y:18%;--r:-30deg;--d:1.2s"></i><i style="--x:52%;--y:78%;--r:45deg;--d:2.1s"></i><i style="--x:88%;--y:22%;--r:10deg;--d:.6s"></i><i style="--x:70%;--y:90%;--r:-12deg;--d:1.7s"></i><i style="--x:28%;--y:88%;--r:60deg;--d:2.6s"></i></div>
     <div class="l-hero-txt">
       <p class="l-sur ch">Maître chocolatier, Grand-Rue, Luxembourg-Ville</p>
       <h1 class="l-titre ch" style="--d:120ms">Le chocolat, <em>fait à la main.</em></h1>
       <p class="l-intro ch" style="--d:220ms">Fèves choisies au Pérou et à Madagascar, torréfiées dans l'atelier derrière la boutique. Chaque bonbon passe entre trois paires de mains avant votre boîte.</p>
-      <div class="l-btns ch" style="--d:300ms"><button type="button" class="l-btn" data-aller="collection">Voir la collection</button><button type="button" class="l-btn l-btn--trait" data-aller="ateliers">Réserver un atelier</button></div>
+      <div class="l-btns ch" style="--d:300ms"><button type="button" class="l-btn" data-aller="collection">Voir la collection</button><button type="button" class="l-btn l-btn--trait" data-jusque="2" data-aller="ateliers">Réserver un atelier</button><button type="button" class="l-btn l-btn--trait" data-des="3" data-aller="coffret">Composer un coffret</button></div>
     </div>
     <div class="l-coupe ch" style="--d:160ms">
+      <div class="l-place" data-l-place>
       <svg class="l-bonbon" viewBox="0 0 400 330" aria-hidden="true">
         <defs><clipPath id="l-interieur"><path d="M66 252Q66 86 200 86Q334 86 334 252Z"/></clipPath></defs>
         <ellipse cx="200" cy="300" rx="170" ry="16" fill="#000" opacity=".35"/>
@@ -28,6 +32,8 @@
         </g>
         <path class="l-feuille" d="M168 62l14-10 18 6 16-8 12 12-20 4-14-2-12 6z" fill="#E7C36A"/>
       </svg>
+      <p class="l-tourner" data-des="2">Tournez-le du doigt.</p>
+      </div>
       <ul class="l-couches">
         <li><button type="button" data-couche-btn="coque" aria-pressed="false"><b>La coque</b><span>Noir 70 %, Pérou</span></button></li>
         <li><button type="button" data-couche-btn="ganache" aria-pressed="true"><b>La ganache</b><span>Vanille de Tahiti</span></button></li>
@@ -39,14 +45,32 @@
     </div>
   </section>
 
-  <section class="l-collection" data-section="collection">
+  <section class="l-chiffres" data-des="2" data-pg="maison">
+    <div class="pc" style="--i:0"><b data-l-compte="72">72</b><span>heures entre la fève et le bonbon</span></div>
+    <div class="pc" style="--i:1"><b data-l-compte="12">12</b><span>recettes, renouvelées à chaque saison</span></div>
+    <div class="pc" style="--i:2"><b data-l-compte="3">3</b><span>paires de mains pour chaque pièce</span></div>
+    <blockquote class="pc" style="--i:3">{{ETOILES}}<p>« Le praliné craque, puis tout fond. On a fini la boîte dans la voiture. »</p><cite>Avis d'exemple</cite></blockquote>
+  </section>
+
+  <section class="l-collection" data-section="collection" data-pg="collection">
     <div class="l-tete"><h2 class="l-h2">La collection d'hiver</h2><p>Douze bonbons, renouvelés à chaque saison. La boîte de douze : 24 €.</p></div>
+    <div class="l-vedette" data-des="2">
+      <div class="l-vedette-sc" data-l-vedette><div class="l-place l-place--v" data-l-place-v></div></div>
+      <div class="l-fiche" aria-live="polite">
+        <h3 class="l-h3" data-f-nom>Grand cru Pérou</h3>
+        <p class="l-f-sous" data-f-sous>Noir 70 %, fruits rouges</p>
+        <p data-f-txt></p>
+        <dl class="l-jauges"><div><dt>Cacao</dt><dd><i data-f-j="0"></i></dd></div><div><dt>Douceur</dt><dd><i data-f-j="1"></i></dd></div><div><dt>Croquant</dt><dd><i data-f-j="2"></i></dd></div></dl>
+        <p class="l-f-all" data-f-all></p>
+        <button type="button" class="l-btn" data-des="3" data-f-ajout>Ajouter à mon coffret</button>
+      </div>
+    </div>
     <ul class="l-grille">
       {{LENZ_BONBONS}}
     </ul>
   </section>
 
-  <section class="l-ateliers" data-section="ateliers">
+  <section class="l-ateliers" data-section="ateliers" data-pg="ateliers">
     <div class="l-atelier-carte">
       <p class="l-sur">Le samedi, de 10 h à 12 h</p>
       <h2 class="l-h2">Atelier tablette</h2>
@@ -55,6 +79,63 @@
       <button type="button" class="l-btn" data-demo="rdv">Réserver une place</button>
     </div>
     <div class="l-tablette" aria-hidden="true">{{LENZ_TABLETTE}}<span class="note-photo">Votre photo</span></div>
+  </section>
+  <section class="l-seances" data-des="2" data-pg="ateliers">
+    <h2 class="l-h3">Trois autres façons de mettre la main au chocolat</h2>
+    <ul>
+      <li class="pc" style="--i:1"><b>Truffes en famille</b><span>Le mercredi, de 14 h à 16 h. Dès six ans, 30 € pour un adulte et un enfant.</span></li>
+      <li class="pc" style="--i:2"><b>Accords chocolat et vin</b><span>Un vendredi par mois, à 19 h. Cinq chocolats, cinq vins de la Moselle, 55 €.</span></li>
+      <li class="pc" style="--i:3"><b>Équipes et entreprises</b><span>Sur demande, jusqu'à seize personnes, avec un coffret à emporter.</span></li>
+    </ul>
+  </section>
+
+  <section class="l-avis" data-des="2" data-pg="avis">
+    <h2 class="l-h2 pc">Ce que les gens en disent</h2>
+    <p class="l-avis-note pc" style="--i:1">Avis d'exemple : les vrais prendront leur place, reliés à votre fiche Google.</p>
+    <ul>
+      <li class="pc" style="--i:2">{{ETOILES}}<p>« J'ai offert le coffret de seize à mon père. Il a caché la boîte. »</p><span>Camille, Luxembourg-Ville</span></li>
+      <li class="pc" style="--i:3">{{ETOILES}}<p>« Le bonbon au Riesling vaut le détour à lui tout seul. »</p><span>João, Bertrange</span></li>
+      <li class="pc" style="--i:4">{{ETOILES}}<p>« Atelier du samedi avec ma fille : tablier, chocolat partout, fou rire. »</p><span>Sandra, Mamer</span></li>
+    </ul>
+  </section>
+
+  <section class="l-boutique" data-des="2" data-pg="boutique">
+    <div class="pc">
+      <h2 class="l-h2">Passez nous voir</h2>
+      <dl class="l-horaires"><div><dt>Lundi et dimanche</dt><dd>Fermé</dd></div><div><dt>Du mardi au vendredi</dt><dd>10 h à 19 h</dd></div><div><dt>Samedi</dt><dd>10 h à 19 h</dd></div></dl>
+      <div class="l-plan" role="img" aria-label="Plan : la boutique se trouve Grand-Rue, à Luxembourg-Ville"><svg viewBox="0 0 520 240" preserveAspectRatio="xMidYMid slice"><rect width="520" height="240" fill="#2A170F"/><g fill="#3B2216"><rect x="14" y="14" width="126" height="72" rx="6"/><rect x="164" y="14" width="96" height="72" rx="6"/><rect x="284" y="14" width="142" height="72" rx="6"/><rect x="450" y="14" width="90" height="72" rx="6"/><rect x="14" y="116" width="84" height="110" rx="6"/><rect x="122" y="116" width="150" height="52" rx="6"/><rect x="122" y="184" width="150" height="50" rx="6"/><rect x="296" y="116" width="106" height="110" rx="6"/><rect x="426" y="116" width="110" height="110" rx="6"/></g><path d="M0 101H520" stroke="#D4A35A" stroke-width="3" opacity=".75"/><text x="300" y="96" fill="#F1D08A" font-size="13" font-family="Instrument Sans,sans-serif">Grand-Rue</text><g transform="translate(212 92)"><circle r="26" fill="#D4A35A" opacity=".25" class="l-onde"/><path d="M0 8c-9-11-14-17-14-25a14 14 0 0 1 28 0c0 8-5 14-14 25z" fill="#F1D08A"/><circle cy="-17" r="5" fill="#1B0F0A"/></g></svg></div>
+    </div>
+    <div class="l-form pc" style="--i:1">
+      <h3 class="l-h3">Une question, une commande spéciale ?</h3>
+      <label>Votre nom<input type="text" maxlength="60" autocomplete="off"></label>
+      <label>Votre message<textarea rows="4" maxlength="500"></textarea></label>
+      <button type="button" class="l-btn" data-demo="envoi">Envoyer</button>
+    </div>
+  </section>
+
+  <section class="l-coffret" data-section="coffret" data-des="3" data-pg="coffret">
+    <div class="l-cof-g">
+      <div class="l-cof-tete"><h2 class="l-h2">Composez votre coffret</h2>
+      <div class="l-tailles" role="group" aria-label="Taille du coffret"><button type="button" data-cof-t="9" aria-pressed="true">9 bonbons, 19 €</button><button type="button" data-cof-t="16" aria-pressed="false">16 bonbons, 32 €</button></div></div>
+      <div class="l-boite" data-boite data-t="9" data-ruban="or">
+        <div class="l-fondb"><div class="l-cases" data-cases></div></div>
+        <div class="l-couvercle" aria-hidden="true"><span class="l-couv-nom" data-nom-commerce>Chocolaterie Lenz</span><i class="l-rub l-rub--v"></i><i class="l-rub l-rub--h"></i><svg class="l-noeud" viewBox="0 0 120 80"><path d="M60 40C40 8 8 6 10 32c2 22 34 18 50 8zM60 40c20-32 52-34 50-8-2 22-34 18-50 8z"/><path d="M58 42L36 76l12-4 6 8 10-34zM62 42l22 34-12-4-6 8-10-34z"/><rect x="50" y="30" width="20" height="20" rx="6"/></svg></div>
+        <p class="l-carte" data-carte hidden></p>
+      </div>
+      <p class="l-cof-etat" data-cof-etat aria-live="polite">Touchez un bonbon pour le poser dans la boîte.</p>
+    </div>
+    <div class="l-cof-d">
+      <div class="l-palette-t"><p>Les bonbons</p><button type="button" class="l-lien" data-cof-surprise>Remplissez pour moi</button></div>
+      <div class="l-palette" data-palette></div>
+      <div class="l-reglages">
+        <div class="l-rubans" role="group" aria-label="Ruban"><span>Ruban</span><button type="button" data-ruban-btn="or" aria-pressed="true" aria-label="Or" style="--r:#D4A35A"></button><button type="button" data-ruban-btn="framboise" aria-pressed="false" aria-label="Framboise" style="--r:#B8325A"></button><button type="button" data-ruban-btn="creme" aria-pressed="false" aria-label="Crème" style="--r:#F5E9DA"></button><button type="button" data-ruban-btn="sapin" aria-pressed="false" aria-label="Sapin" style="--r:#3E6B4A"></button></div>
+        <label class="l-mot">Mot à joindre, 2 €<input type="text" maxlength="60" placeholder="Joyeux anniversaire, Papa !" autocomplete="off" data-cof-mot></label>
+      </div>
+      <div class="l-tailles" role="group" aria-label="Retrait ou livraison"><button type="button" data-cof-mode="retrait" aria-pressed="true">Retrait en boutique</button><button type="button" data-cof-mode="livraison" aria-pressed="false">Livraison, 6 €</button></div>
+      <div data-cof-agenda></div>
+      <div class="l-caisse"><p><span>Total</span><b data-cof-total>19 €</b></p><button type="button" class="l-btn" data-cof-ok>Commander</button></div>
+      <p class="l-cof-msg" data-cof-msg aria-live="polite"></p>
+    </div>
   </section>
 
   <footer class="l-venir" data-section="venir">

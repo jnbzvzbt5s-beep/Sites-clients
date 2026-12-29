@@ -136,9 +136,5 @@ vec3 rendu(vec2 f){
   return col;}
 vec4 image(vec2 f){
   vec3 c=vec3(0.);
-#ifdef PHOTO
-  for(int i=0;i<4;i++){vec2 o=vec2(mod(float(i),2.),floor(float(i)*.5))*.5-.25;c+=clamp(rendu(f+o),0.,4.);}c*=.25;
-#else
   c=clamp(rendu(f),0.,4.);
-#endif
   return vec4(c,1.);}

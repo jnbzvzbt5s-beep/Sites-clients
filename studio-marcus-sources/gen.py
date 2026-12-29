@@ -36,7 +36,7 @@ def _lenz_bonbons():
              'coeur': '<path d="M35 60C10 44 8 26 18 18c8-6 15-2 17 4 2-6 9-10 17-4 10 8 8 26-17 42z" fill="{c}"/>'}
     o = []
     for i, (n, d, f, c, deco) in enumerate(B):
-        o.append(f'<li class="l-bb" style="--i:{i}"><svg viewBox="0 0 70 70" aria-hidden="true">{forme[f].format(c=c)}<g>{deco}</g><ellipse cx="26" cy="20" rx="10" ry="4" fill="#fff" opacity=".12" transform="rotate(-25 26 20)"/></svg><b>{n}</b><span>{d}</span></li>')
+        o.append(f'<li class="l-bb" style="--i:{i}"><button type="button" data-bb="{i}" disabled aria-pressed="false"><svg viewBox="0 0 70 70" aria-hidden="true">{forme[f].format(c=c)}<g>{deco}</g><ellipse cx="26" cy="20" rx="10" ry="4" fill="#fff" opacity=".12" transform="rotate(-25 26 20)"/></svg><b>{n}</b><span>{d}</span></button></li>')
     return '\n'.join(o)
 G['LENZ_BONBONS'] = _lenz_bonbons
 
@@ -44,6 +44,9 @@ def _lenz_tablette():
     cases = ''.join(f'<rect x="{30+c*84}" y="{40+r*84}" width="76" height="76" rx="6" fill="#3B1F14"/><rect x="{34+c*84}" y="{44+r*84}" width="68" height="10" rx="4" fill="#5A2E1C" opacity=".7"/>' for r in range(3) for c in range(5))
     return f'<svg viewBox="0 0 480 340" preserveAspectRatio="xMidYMid slice"><rect width="480" height="340" fill="#1B0F0A"/><rect x="22" y="32" width="430" height="262" rx="12" fill="#2A140C" transform="rotate(-6 240 170)"/><g transform="rotate(-6 240 170)">{cases}</g><g fill="#E7C36A" opacity=".9"><path d="M330 70l10-6 12 4 9-5 8 8-14 3-10-1z"/><circle cx="120" cy="250" r="3"/><circle cx="146" cy="232" r="2"/><circle cx="380" cy="230" r="2.5"/></g></svg>'
 G['LENZ_TABLETTE'] = _lenz_tablette
+
+ETOILES = '<span class="etoiles" role="img" aria-label="Cinq étoiles sur cinq">' + '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6.2L19 8l-5 4.3 1.6 6.7L10 15.4 4.4 19 6 12.3 1 8l6.4-.8z"/></svg>' * 5 + '</span>'
+G['ETOILES'] = lambda: ETOILES
 
 # ===== M2 Becker =====
 def _rangs(y0, y1, n, col, op):
@@ -67,11 +70,22 @@ def _becker_vins():
     o = []
     for i, (k, n, d, p, f, verre, lab) in enumerate(VINS):
         bulles = '<g fill="#FFF3D0" opacity=".7"><circle cx="46" cy="200" r="2"/><circle cx="54" cy="176" r="1.5"/><circle cx="48" cy="152" r="1.8"/></g>' if k == 'cremant' else ''
-        o.append(f'''<li class="b-bout" data-vin="{k}" style="--i:{i}"><svg viewBox="0 0 100 270" aria-hidden="true"><ellipse cx="50" cy="262" rx="34" ry="5" fill="#000" opacity=".3"/><path d="{form[f]}" fill="{verre}"/><path d="{form[f]}" fill="url(#b-reflet)" opacity=".5"/><rect x="42" y="18" width="16" height="22" rx="2" fill="#D4A35A"/><rect x="28" y="150" width="44" height="58" rx="3" fill="{lab}"/><path d="M34 166h32M38 176h24M40 190h20" stroke="#2A1420" stroke-width="2"/>{bulles}</svg><b>{n}</b><span>{d}</span><em>{p}</em></li>''')
+        cap = {'flute': ('M43.5 24h13v46h-13z', 24), 'cremant': ('M42.5 22h15v44l3 22h-21l3-22z', 22), 'bourgogne': ('M43 24h14v40h-14z', 24)}[f]
+        capc = 'b-cap-r' if k == 'pinotnoir' else 'b-cap-v' if k == 'rivaner' else 'b-cap'
+        o.append(f'''<li class="b-bout" data-vin="{k}" style="--i:{i}"><button type="button" data-vin-btn="{k}" disabled aria-pressed="false"><svg viewBox="0 0 100 270" aria-hidden="true"><ellipse cx="50" cy="262" rx="34" ry="5" fill="#000" opacity=".3"/><path d="{form[f]}" fill="{verre}"/><path d="{form[f]}" fill="url(#b-ombre)"/><path d="{form[f]}" fill="url(#b-reflet)" opacity=".75"/>{bulles}<path d="{cap[0]}" fill="url(#{capc})"/><rect x="42" y="20" width="16" height="8" rx="2.5" fill="url(#{capc})"/><path d="M42 29.5h16" stroke="#000" stroke-opacity=".35"/><path d="M27.5 151q22.500-3 45 0v56q-22.500 4-45 0z" fill="{lab}"/><path d="M27.5 151q22.500-3 45 0v56q-22.500 4-45 0z" fill="url(#b-ombre)" opacity=".5"/><path d="M31 155q19-2.500 38 0v48q-19 3-38 0z" fill="none" stroke="#2A1420" stroke-width=".8" opacity=".6"/><path d="M34 169q8-7 16-2t16-3" fill="none" stroke="#8A3A2E" stroke-width="1.4"/><circle cx="60" cy="162" r="2.2" fill="#C4522F"/><path d="M36 181h28M40 188h20M43 195h14" stroke="#2A1420" stroke-width="2" opacity=".85"/></svg><b>{n}</b><span>{d}</span><em>{p}</em></button></li>''')
     defs = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="b-reflet" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity=".35"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient></defs></svg>'
     return '\n'.join(o)
 G['BECKER_VINS'] = _becker_vins
-G['BECKER_DEFS'] = lambda: '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="b-reflet" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity=".35"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient></defs></svg>'
+def _bd():
+    def g(i, c): return f'<linearGradient id="{i}" x1="0" x2="1">' + ''.join(f'<stop offset="{o}" stop-color="{k}" stop-opacity="{a}"/>' for o, k, a in c) + '</linearGradient>'
+    return ('<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'
+        + g('b-reflet', [(0, '#fff', 0), ('.17', '#fff', 0), ('.2', '#FFF6DC', '.5'), ('.29', '#FFF6DC', '.22'), ('.33', '#fff', 0), ('.8', '#fff', 0), ('.85', '#FFF0D0', '.28'), ('.9', '#fff', 0)])
+        + g('b-ombre', [(0, '#0b0608', '.75'), ('.16', '#0b0608', '.22'), ('.45', '#0b0608', 0), ('.72', '#0b0608', '.12'), (1, '#0b0608', '.78')])
+        + g('b-cap', [(0, '#6d4a1c', 1), ('.25', '#F3D28A', 1), ('.45', '#C9994A', 1), ('.8', '#A87A34', 1), (1, '#5c3c14', 1)])
+        + g('b-cap-r', [(0, '#2a0710', 1), ('.25', '#B4475A', 1), ('.45', '#7A1E30', 1), (1, '#2a0710', 1)])
+        + g('b-cap-v', [(0, '#22300f', 1), ('.25', '#A9C07A', 1), ('.45', '#66803A', 1), (1, '#22300f', 1)])
+        + '</defs></svg>')
+G['BECKER_DEFS'] = _bd
 
 # ===== M3 Minett =====
 def _minett_usine():
@@ -116,7 +130,7 @@ def _cover(i):
 def _vinyl_pochettes():
     o = []
     for i, (g, a, t, an, p, e) in enumerate(ALBUMS):
-        o.append(f'''<li class="v-poch" data-g="{g}" style="--i:{i}"><button type="button" class="v-carte" aria-pressed="false" aria-label="{a}, {t} : retourner la pochette"><span class="v-face v-recto"><svg viewBox="0 0 100 100" aria-hidden="true">{_cover(i)}</svg></span><span class="v-face v-verso"><small>{g.capitalize() if g != 'electro' else 'Électro'}, {an}</small><b>{t}</b><span>{a}</span><em>{p}</em><small>{e}</small></span></button></li>''')
+        o.append(f'''<li class="v-poch" data-g="{g}" style="--i:{i}"><button type="button" class="v-carte" aria-pressed="false" aria-label="{a}, {t} : retourner la pochette"><span class="v-face v-recto"><svg viewBox="0 0 100 100" aria-hidden="true">{_cover(i)}</svg></span><span class="v-face v-verso"><small>{g.capitalize() if g != 'electro' else 'Électro'}, {an}</small><b>{t}</b><span>{a}</span><em>{p}</em><small>{e}</small></span></button><div class="v-sous" data-des="3">{f'<button type="button" data-ecoute="{i}">Écouter</button>' if i < 4 else ''}<button type="button" data-cote="{i}" aria-pressed="false">Mettre de côté</button></div></li>''')
     return '\n'.join(o)
 G['VINYL_POCHETTES'] = _vinyl_pochettes
 

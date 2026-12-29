@@ -12,12 +12,12 @@ SM.sh['{sc}']=SM.shBruit+{json.dumps(src)};
 {pre}
 var s=SM.scene(document.getElementById('c'),'{sc}',{{dprMax:1,pixelsPhoto:4e6,textures:window.TEX||null,uniformes:function(set,t0){{var t={t};set('uT',t);{uni}}}}});s.demarrer();
 </script>'''
-open(f'{R}/dev/banc.html','w').write(html)
+open(f'{R}/tmp/banc{os.getpid()}.html','w').write(html)
 js=f'''const pw=require('playwright');(async()=>{{const b=await pw['{mot}'].launch('{mot}'==='chromium'?{{executablePath:'/opt/pw-browsers/chromium-1243/chrome-linux64/chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}}:{{}});
 const p=await b.newPage({{viewport:{{width:{w},height:{h}}}}});p.on('console',m=>console.log(m.type(),m.text()));p.on('pageerror',e=>console.log('ERR',e.message));
-const t0=Date.now();await p.goto('file://{R}/dev/banc.html');await p.waitForFunction(()=>s.mort||s.images>0,null,{{timeout:120000}});await p.waitForTimeout(400);
+const t0=Date.now();await p.goto('file://{R}/tmp/banc{os.getpid()}.html');await p.waitForFunction(()=>s.mort||s.images>0,null,{{timeout:120000}});await p.waitForTimeout(400);
 await p.screenshot({{path:'{out}',timeout:120000}});console.log(await p.evaluate(()=>s.mort?'MORT':'ok '+s.images),Date.now()-t0+'ms');await b.close()}})()'''
-open(f'{R}/dev/banc.run.js','w').write(js)
+open(f'{R}/tmp/banc{os.getpid()}.run.js','w').write(js)
 env=dict(os.environ,NODE_PATH=f'{R}/node_modules')
 if mot=='webkit': env['PLAYWRIGHT_BROWSERS_PATH']=f'{R}/pw'
-print(subprocess.run(['node',f'{R}/dev/banc.run.js'],env=env,capture_output=True,text=True,timeout=300).stdout[-3000:])
+print(subprocess.run(['node',f'{R}/tmp/banc{os.getpid()}.run.js'],env=env,capture_output=True,text=True,timeout=300).stdout.replace('GPU stall','')[-3000:])

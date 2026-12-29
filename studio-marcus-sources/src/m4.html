@@ -1,4 +1,4 @@
-<div class="mq mq-vinyl" data-mq="vinyl" data-actif="false" data-joue="oui">
+<div class="mq mq-vinyl" data-mq="vinyl" data-niv="2" data-actif="false" data-joue="oui" data-son="non">
   <header class="v-nav">
     <span class="v-logo"><i aria-hidden="true"></i><span data-nom-commerce>Vinyl Galerie</span></span>
     <div class="v-onglets" role="tablist" aria-label="Pages du site">
@@ -20,18 +20,21 @@
           <p class="v-intro v-c" style="--i:2">Quatre mille vinyles d'occasion triés à la main, des nouveautés chaque vendredi, et un atelier qui remet en route la platine de vos parents.</p>
           <div class="v-lecture v-c" style="--i:3">
             <p class="v-en-cours">Sur la platine : <b data-titre>Moselle Blues</b> <span data-artiste>Trio Kaiser, 1972</span></p>
-            <div class="v-egal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="v-egal" data-jusque="2" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
             <div class="v-commandes"><button type="button" class="v-btn" data-lecture aria-pressed="true">Pause</button><button type="button" class="v-btn v-btn--trait" data-suivant>Morceau suivant</button></div>
+            <div class="v-reglages" data-des="3"><div class="v-tours" role="group" aria-label="Vitesse"><button type="button" data-tours="33" aria-pressed="true">33 tours</button><button type="button" data-tours="45" aria-pressed="false">45 tours</button></div><label class="v-vol">Volume<input type="range" min="0" max="1" step="0.01" value="0.8" data-vol></label></div>
           </div>
         </div>
-        <div class="v-platine v-c" style="--i:2" aria-hidden="true">
-          <div class="v-socle">
+        <div class="v-platine sc3d tourne v-c" style="--i:2" aria-hidden="true" data-v-platine>
+          <canvas></canvas>
+          <div class="v-socle repli">
             <span class="v-plateau"></span>
             <span class="v-disque"><span class="v-etiquette"><b>VG</b><small>Face A</small></span></span>
             <span class="v-bras"><span class="v-tete"></span></span>
             <span class="v-pivot"></span>
             <span class="v-bouton v-bouton--a"></span><span class="v-bouton v-bouton--b"></span>
           </div>
+          <p class="v-gratte" data-des="3" data-gratte>Freinez le disque du doigt.</p>
         </div>
       </div>
     </section>
@@ -47,6 +50,10 @@
       <ul class="v-grille">
         {{VINYL_POCHETTES}}
       </ul>
+      <div class="v-panier" data-des="3" data-panier>
+        <div><h3 class="v-h3">Mis de côté</h3><ul data-pan-liste></ul><p class="v-pan-vide" data-pan-vide>Rien pour l'instant. Touchez « Mettre de côté » sous une pochette.</p><p class="v-pan-total"><span>À régler en boutique</span><b data-pan-total>0 €</b></p></div>
+        <div><div data-v-agenda></div><button type="button" class="v-btn" data-pan-ok>Réserver ces disques</button><p class="v-msg" data-pan-msg aria-live="polite"></p></div>
+      </div>
     </section>
 
     <section class="v-page" data-page="concerts" role="tabpanel">
@@ -70,6 +77,14 @@
           <li class="v-c" style="--i:4"><span>Réglage complet</span><b>45 €</b></li>
           <li class="v-c" style="--i:5"><span>Nettoyage de disques, par 10</span><b>15 €</b></li>
         </ul>
+      </div>
+      <div class="v-diag v-c" style="--i:5" data-des="3" data-diag>
+        <div>
+          <h3 class="v-h3">Qu'est-ce qu'elle a, votre platine ?</h3>
+          <div class="v-genres" role="group" aria-label="Symptôme"><button type="button" data-panne="courroie" aria-pressed="false">Elle ne tourne plus</button><button type="button" data-panne="cellule" aria-pressed="false">Le son grésille</button><button type="button" data-panne="reglage" aria-pressed="false">Le bras saute</button><button type="button" data-panne="cable" aria-pressed="false">Un seul côté joue</button><button type="button" data-panne="menage" aria-pressed="false">Elle dort au grenier</button></div>
+          <p class="v-devis" data-diag-txt aria-live="polite">Choisissez un symptôme, je vous dis ce que ça coûte.</p>
+        </div>
+        <div><div data-d-agenda></div><button type="button" class="v-btn" data-diag-ok>Déposer ma platine</button><p class="v-msg" data-diag-msg aria-live="polite"></p></div>
       </div>
     </section>
   </div>

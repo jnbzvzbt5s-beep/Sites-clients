@@ -57,14 +57,14 @@
   <div class="cadre">
     <div class="rue-entree">
       <h2 class="titre" id="rue-titre">La rue des vitrines.</h2>
-      <p class="chapeau">Six commerces imaginaires, trois formules. Chaque vitrine est un vrai site : entrez-y.</p>
+      <p class="chapeau">Six commerces imaginaires, trois formules. Chaque vitrine est un vrai site : entrez-y, puis faites-la monter de niveau sous vos yeux.</p>
     </div>
 
     <div class="palier palier--1">
       <div class="plaque-formule">
         <h3 class="plaque-nom">Vitrine</h3><p class="plaque-prix">299 €</p>
         <span class="ampoules" role="img" aria-label="Niveau 1 sur 3"><i class="on"></i><i></i><i></i></span>
-        <p class="plaque-texte">La beauté immobile. Une page où tout est à sa place : qui vous êtes, où vous trouver, quand venir.</p>
+        <p class="plaque-texte">La beauté immobile. Une page où tout est à sa place : qui vous êtes, où vous trouver, quand venir. Ces deux boutiques peuvent passer en Vitrine Pro, puis en Sur-mesure.</p>
       </div>
     </div>
     {{VT:lenz}}
@@ -74,7 +74,7 @@
       <div class="plaque-formule">
         <h3 class="plaque-nom">Vitrine Pro</h3><p class="plaque-prix">549 €</p>
         <span class="ampoules" role="img" aria-label="Niveau 2 sur 3"><i class="on"></i><i class="on"></i><i></i></span>
-        <p class="plaque-texte">La beauté qui bouge. Plusieurs pages, vos chiffres, vos avis, et un site qui guide le regard.</p>
+        <p class="plaque-texte">La beauté qui bouge. Plusieurs pages, vos chiffres, vos avis, et un site qui guide le regard. Ces deux boutiques peuvent passer en Sur-mesure.</p>
       </div>
     </div>
     {{VT:minett}}
@@ -169,17 +169,20 @@
         <div class="tarif-tete"><h3 class="tarif-nom">Vitrine</h3><span class="ampoules" role="img" aria-label="Niveau 1 sur 3"><i class="on"></i><i></i><i></i></span></div>
         <p class="tarif-prix">299 €</p>
         <ul class="tarif-liste"><li>Une page complète, pensée d'abord pour le téléphone</li><li>Horaires, contact et plan d'accès</li><li>Galerie de photos</li><li>Nom de domaine et hébergement la première année</li><li>En ligne en 7 jours</li></ul>
+        <a class="btn btn--trait tarif-voir" href="#voir-lenz" data-ouvrir="lenz" data-ouvrir-niv="1">Voir la Chocolaterie Lenz en Vitrine</a>
       </article>
       <article class="tarif tarif--lumiere">
         <div class="tarif-tete"><h3 class="tarif-nom">Vitrine Pro</h3><span class="ampoules" role="img" aria-label="Niveau 2 sur 3"><i class="on"></i><i class="on"></i><i></i></span></div>
         <p class="tarif-prix">549 €</p>
         <p class="tarif-demande">Le plus demandé</p>
         <ul class="tarif-liste"><li>Jusqu'à 5 pages</li><li>Animations sur mesure</li><li>Carte, catalogue ou prestations avec prix</li><li>Avis clients et chiffres mis en avant</li><li>Un moment signature animé, conçu pour votre commerce</li><li>Formulaire de contact vers votre e-mail</li><li>2 langues</li><li>Fiche Google et référencement local</li></ul>
+        <a class="btn btn--trait tarif-voir" href="#voir-lenz" data-ouvrir="lenz" data-ouvrir-niv="2">La même en Vitrine Pro</a>
       </article>
       <article class="tarif tarif--cuivre">
         <div class="tarif-tete"><h3 class="tarif-nom">Sur-mesure</h3><span class="ampoules" role="img" aria-label="Niveau 3 sur 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
         <p class="tarif-prix">599 €</p>
         <ul class="tarif-liste"><li>Tout ce que contient la Vitrine Pro</li><li>Réservation ou prise de rendez-vous en ligne</li><li>Commande en ligne, à emporter ou en livraison</li><li>Paiement en ligne par lien sécurisé</li><li>4 langues</li><li>Une heure de prise en main</li></ul>
+        <a class="btn btn--trait tarif-voir" href="#voir-lenz" data-ouvrir="lenz" data-ouvrir-niv="3">La même en Sur-mesure</a>
       </article>
     </div>
     <div class="inclus">
@@ -259,12 +262,15 @@
 <div class="calque" data-calque role="dialog" aria-modal="true" aria-label="Boutique" hidden>
   <div class="calque-barre">
     <div class="calque-id"><span class="calque-nom" data-calque-nom></span><span class="calque-mention" data-calque-mention></span></div>
+    <div class="niveaux" role="group" aria-label="Niveau de la boutique" data-niveaux><button type="button" data-niv-btn="1" aria-pressed="true">Vitrine</button><button type="button" data-niv-btn="2" aria-pressed="false">Vitrine Pro</button><button type="button" data-niv-btn="3" aria-pressed="false">Sur-mesure</button></div>
     <div class="bascule" role="group" aria-label="Format d'affichage"><button type="button" aria-pressed="true" data-mode="ordi">Ordinateur</button><button type="button" aria-pressed="false" data-mode="tel">Téléphone</button></div>
     <button type="button" class="btn btn--trait calque-sortir" data-sortir>Sortir</button>
   </div>
   <div class="calque-scene" data-scene><div class="calque-cadre" data-calque-cadre></div></div>
   <div class="calque-pied">
     <button type="button" class="btn btn--trait" data-prec>Boutique précédente</button>
+    <div class="calque-milieu"><button type="button" class="btn monter" data-monter>Passer en Vitrine Pro</button><a class="btn btn--plein veux" data-veux href="mailto:studio.marcus.web@gmail.com" hidden>Je veux cette version</a></div>
     <button type="button" class="btn btn--trait" data-suiv>Boutique suivante</button>
   </div>
+  <p class="sr" role="status" data-niv-dit></p>
 </div>
