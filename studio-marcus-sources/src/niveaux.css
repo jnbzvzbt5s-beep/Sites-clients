@@ -1,13 +1,6 @@
 /* ========== NIVEAUX : la même boutique, en trois formules ========== */
 .mq[data-niv="1"] [data-des],.mq[data-niv="2"] [data-des="3"],.mq:not([data-niv="1"]) [data-jusque="1"],.mq[data-niv="3"] [data-jusque="2"],.mq .hors{display:none!important}
 html.js .mq .pg-vu .pc{animation:mq-pose .6s cubic-bezier(.2,.7,.2,1) calc(var(--i,0) * 80ms + 60ms) both}
-/* scènes 3D : le dessin de repli tient la place tant que l'image n'est pas prête */
-.sc3d{position:relative}
-.sc3d > canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s}
-.sc3d.avec-gl > canvas{opacity:1}
-.sc3d.avec-gl > .repli{visibility:hidden}
-.sc3d.tourne{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
-.sc3d.tourne.glisse{cursor:grabbing}
 /* agenda partagé : chaque boutique règle ses couleurs */
 .ag{display:grid;gap:8px}
 .mq .ag .ag-lib{font-size:13px;font-weight:600;opacity:.75;margin-top:6px}
@@ -20,8 +13,8 @@ html.js .mq .pg-vu .pc{animation:mq-pose .6s cubic-bezier(.2,.7,.2,1) calc(var(-
 .mq .ag button:disabled{opacity:.32;cursor:not-allowed;text-decoration:line-through}
 .mq .tressaut{animation:mq-tressaut .38s ease-out}
 @keyframes mq-tressaut{35%{transform:scale(1.13) rotate(-1.5deg)}}
-.etoiles{display:inline-flex;gap:3px}
-.etoiles svg{width:16px;height:16px;fill:currentColor}
+.etoiles{display:inline-flex}
+.etoiles svg{width:92px;height:16px;fill:currentColor}
 @container (max-width:700px){.ag-heures{grid-template-columns:repeat(4,1fr)}.ag-jours{gap:4px}.mq .ag button{padding:8px 2px}}
 
 /* juste après un changement de formule, tout est déjà en place */

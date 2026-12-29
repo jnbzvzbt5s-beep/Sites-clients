@@ -8,7 +8,7 @@ const MIN={lenz:1,becker:1,minett:2,vinyl:2,forno:3,thill:3};
   await Promise.all(L.map(async w=>{
     const c=await b.newContext({viewport:{width:w,height:w<700?844:w<900?1100:820},reducedMotion:'reduce',hasTouch:true}),p=await c.newPage();
     p.on('pageerror',e=>console.log('ERR',e.message));
-    await p.goto('file://'+require('path').resolve(__dirname,'../../index.html')+'?3d=non');await p.waitForTimeout(300);
+    await p.goto('file://'+require('path').resolve(__dirname,'../../index.html')+'');await p.waitForTimeout(300);
     const r=await p.evaluate(async MIN=>{
       const out=[],att=ms=>new Promise(r=>setTimeout(r,ms)),calque=document.querySelector('[data-calque]');
       for(const id of Object.keys(MIN))for(let n=MIN[id];n<=3;n++){
@@ -20,7 +20,7 @@ const MIN={lenz:1,becker:1,minett:2,vinyl:2,forno:3,thill:3};
           const R=mq.getBoundingClientRect(),lieu=id+' '+n+' '+(tabs[k]?tabs[k].textContent.trim().slice(0,14):'-');
           const dejaVu=new Set();
           mq.querySelectorAll('*').forEach(e=>{
-            if(!e.getClientRects().length||e.closest('svg')&&e.tagName!=='svg'||e.closest('[aria-hidden="true"],.sc3d,.repli,.sr'))return;
+            if(!e.getClientRects().length||e.closest('svg')&&e.tagName!=='svg'||e.closest('[aria-hidden="true"],.dess-x,.repli,.sr'))return;
             const s=getComputedStyle(e);if(s.visibility==='hidden'||s.pointerEvents==='none'&&s.position==='absolute')return;
             // dans un rail qui défile, dépasser est voulu
             for(let q=e.parentElement;q&&q!==mq;q=q.parentElement){const o=getComputedStyle(q).overflowX;if(o==='auto'||o==='scroll')return}

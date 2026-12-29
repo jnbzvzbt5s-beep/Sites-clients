@@ -8,7 +8,7 @@ OUT = os.path.join(R, '..', 'index.html')
 NB = ' '
 
 # Les trois prix du site : ils ne sont écrits qu'ici
-PRIX = [299, 549, 890]
+PRIX = [299, 449, 649]
 
 def lire(n, defaut=''):
     p = os.path.join(S, n)
@@ -38,6 +38,44 @@ def typo_html(h):
             out.append(typo(p))
     return ''.join(out)
 
+def serrer(h):
+    """dernière main : même page, moins d'octets. Guillemets inutiles, valeurs par défaut des dégradés, couleurs courtes"""
+    def balise(m):
+        nom, corps, fin = m.group(1), m.group(2), m.group(3); at = re.findall(r'([^\s=/"]+)(?:="([^"]*)")?', corps); o, long = [], []
+        for k, v in at:
+            if nom == 'linearGradient' and ((k in ('x1', 'y1', 'y2') and v in ('0', '0%')) or (k == 'x2' and v in ('1', '100%') and 'userSpaceOnUse' not in corps)): continue
+            if nom == 'radialGradient' and k in ('cx', 'cy', 'r') and v in ('50%', '.5') and 'userSpaceOnUse' not in corps: continue
+            if nom == 'stop' and k == 'offset' and re.fullmatch(r'0?\.?0*%?', v): continue
+            if nom == 'stop' and k == 'offset' and v in ('1.00', '100%'): v = '1'
+            if k in ('fill', 'stroke', 'stop-color', 'opacity', 'stop-opacity', 'stroke-width', 'offset', 'r'):
+                v = re.sub(r'^#(.)\1(.)\2(.)\3$', r'#\1\2\3', v); v = re.sub(r'^0(\.\d+)$', r'\1', v); v = re.sub(r'^(\.\d*[1-9])0+$', r'\1', v)
+            if v == '': o.append(k)
+            elif re.search(r'[\s"\'=<>`]|/$', v): long.append(f'{k}="{v}"')
+            else: o.append(f'{k}={v}')
+        o += long; s = ' '.join(o)
+        return f'<{nom}' + (' ' + s if s else '') + ((' ' if s and not long else '') + '/>' if fin else '>')
+    # hors d'un formulaire, type="button" ne change rien
+    Q = re.split(r'(<form\b.*?</form>)', h, flags=re.S)
+    for i in range(0, len(Q), 2): Q[i] = Q[i].replace(' type="button"', '').replace(' focusable="false"', '')
+    h = ''.join(Q)
+    P = re.split(r'(<script\b.*?</script>|<style\b.*?</style>)', h, flags=re.S)
+    for i in range(0, len(P), 2):
+        P[i] = re.sub(r'<([a-zA-Z][\w-]*)((?:\s+[^\s=/"<>]+(?:="[^"]*")?)*)\s*(/?)>', balise, P[i])
+        P[i] = re.sub(r'<svg\b.*?</svg>', lambda m: re.sub(r'>\s+<', '><', m.group(0)), P[i], flags=re.S)
+        P[i] = re.sub(r'\n\s+', '\n', P[i])
+    return ''.join(P)
+
+def presser(js):
+    """le JavaScript passe par terser quand il est installé (npm i terser dans ce dossier) ; sans lui, la page marche pareil, 20 Ko plus lourde"""
+    import subprocess
+    for d in (R, '/home/user/sm'):
+        b = os.path.join(d, 'node_modules', '.bin', 'terser')
+        if os.path.exists(b):
+            r = subprocess.run([b, "-c", "passes=3,unsafe_arrows=true,ecma=2017", "-m", "--ecma", "2017"], input=js, capture_output=True, text=True)
+            if r.returncode: raise SystemExit("terser : " + r.stderr[:900])
+            return r.stdout.strip()
+    return js
+
 VT = [
  dict(id='lenz', nom='Chocolaterie Lenz', f='f-lenz', ens='laque', lum='#D4A35A', cote='g',
       lieu='Chocolatier à Luxembourg-Ville', formule='Vitrine', prix=PRIX[0], n=1,
@@ -56,7 +94,7 @@ VT = [
       desc="Le client compose sa pizza ingrédient par ingrédient, la regarde cuire au feu de bois, choisit son créneau et commande. En français, en allemand, en anglais et en portugais."),
  dict(id='thill', nom='Maison Thill', f='f-thill', ens='marbre', lum='#E3C58F', cote='d',
       lieu='Joaillier à Vianden', formule='Sur-mesure', prix=PRIX[2], n=3,
-      desc="La bague se compose en direct : métal, pierre, carats, gravure. Elle pivote sous les doigts, le prix suit, et le rendez-vous se réserve dans la foulée."),
+      desc="La bague se compose en direct : métal, pierre, carats, gravure. La pierre brille sous le doigt, le prix suit, et le rendez-vous se réserve dans la foulée."),
 ]
 
 def esc(s):
@@ -107,26 +145,13 @@ def faq():
                  f'<div class="faq-r" id="faq-r{i}" role="region" aria-labelledby="faq-q{i}"><div><p>{r}</p></div></div></div>')
     return '\n'.join(o)
 
-def mini_glsl(t):
-    t = re.sub(r'/\*.*?\*/', '', t, flags=re.S)
-    t = re.sub(r'//[^\n]*', '', t)
-    t = re.sub(r'\s+', ' ', t)
-    t = re.sub(r' ?([{}()\[\];,=+\-*/<>?:&|!]) ?', r'\1', t)
-    return t.strip()
-
-def shaders():
-    d = os.path.join(S, 'sh'); o = []
-    for f in sorted(os.listdir(d)):
-        if f.endswith('.frag'):
-            o.append('SM.sh.%s=SM.shBruit+%s;' % (f[:-5], json.dumps(mini_glsl(open(os.path.join(d, f), encoding='utf-8').read()), ensure_ascii=False)))
-    return '\n'.join(o)
-
 def b64(n):
     return base64.b64encode(open(os.path.join(R, 'fonts', n), 'rb').read()).decode()
 
 FONTS = f'''@font-face{{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,{b64('iserif.woff2')}) format('woff2')}}
 @font-face{{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,{b64('iserif-i.woff2')}) format('woff2')}}
-@font-face{{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-stretch:75% 100%;font-display:swap;src:url(data:font/woff2;base64,{b64('isans.woff2')}) format('woff2')}}
+@font-face{{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-stretch:100%;font-display:swap;src:url(data:font/woff2;base64,{b64('isans.woff2')}) format('woff2')}}
+@font-face{{font-family:'Instrument Sans';font-style:normal;font-weight:700;font-stretch:75%;font-display:swap;src:url(data:font/woff2;base64,{b64('isans-c.woff2')}) format('woff2')}}
 @font-face{{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,{b64('fraunces.woff2')}) format('woff2')}}'''
 
 MQS = ['lenz', 'becker', 'minett', 'vinyl', 'forno', 'thill']
@@ -139,12 +164,12 @@ def mockup(i):
     return h if h else f'<div class="mq" data-mq="{i}"><p style="padding:40px">{i}</p></div>'
 
 def build(out=OUT):
-    body = lire('body.html')
+    body = gen.remplir(lire('body.html'))
     for v in VT:
         body = body.replace('{{VT:%s}}' % v['id'], vitrine(v, mockup(v['id'])))
     body = body.replace('{{CAMELEON}}', lire('cameleon.html')).replace('{{VIEUX}}', lire('vieux.html')).replace('{{FAQ}}', faq()).replace('{{CHANTIER}}', lire('chantier.html'))
     L = json.load(open(os.path.join(R, 'logo', 'logo.json')))
-    defs = ('<svg class="lg-defs" aria-hidden="true"><defs>'
+    defs = ('<svg class="lg-defs" aria-hidden="true"><defs><path id="i-et" d="M10 1l2.6 6.2L19 8l-5 4.3 1.6 6.7L10 15.4 4.4 19 6 12.3 1 8l6.4-.8z"/><g id="i-et5">' + ''.join(f'<use href="#i-et" x="{i * 23.75:g}"/>' for i in range(5)) + '</g>'
       f'<path id="lg-sm" class="lg-c" fill-rule="evenodd" d="{L["sm"]}"/><path id="lg-mot" class="lg-c" fill-rule="evenodd" d="{L["mot"]}"/>'
       f'<path id="lg-or" class="lg-o" d="{L["orbite"]}{L["e1"]}"/><path id="lg-filet" class="lg-o" d="{L["e2"]}M139.5 276h137.6v2.5H139.5zM329.6 276h138.6v2.5H329.6z"/></defs></svg>')
     body = body.replace('{{LOGO_DEFS}}', defs)
@@ -153,9 +178,10 @@ def build(out=OUT):
     css = '\n'.join(lire(n) for n in ['ecrin.css', 'mq.css', 'niveaux.css', 'film.css', 'recu.css', 'chantier.css', 'm1.css', 'm2.css', 'm3.css', 'm4.css', 'm5.css', 'm6.css', 'cameleon.css', 'vieux.css', 'print.css'])
     css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
     css = re.sub(r'\n\s*', '\n', css)
-    js = '\n'.join(shaders() if n == 'SHADERS' else lire(n) for n in ['app.js', 'gl.js', 'SHADERS', 'tailles.js', 'outils.js', 'pages.js', 'niveaux.js', 'audio.js', 'm1.js', 'm2.js', 'm3.js', 'm4.js', 'm5.js', 'm6.js', 'hero.js', 'chantier.js', 'conf.js', 'devis.js', 'visite.js', 'film.js', 'recu.js', 'fin.js'])
+    js = '\n'.join(lire(n) for n in ['app.js', 'dessin.js', 'vallee.js', 'outils.js', 'pages.js', 'niveaux.js', 'audio.js', 'm1.js', 'm2.js', 'm3.js', 'm4.js', 'm5.js', 'm6.js', 'hero.js', 'chantier.js', 'conf.js', 'devis.js', 'visite.js', 'film.js', 'recu.js', 'fin.js'])
     js = re.sub(r'(?m)^[ \t]*(//.*|/\*(?:(?!\*/).)*\*/[ \t]*)$', '', js)
-    js = re.sub(r'\n\s*', '\n', js)
+    for i, p in enumerate(PRIX): js = js.replace('{{P%d}}' % (i + 1), str(p))
+    js = presser(re.sub(r'\n\s*', '\n', js))
     head = typo_html(lire('head.html')).replace('{{FAVICON}}', 'data:image/png;base64,' + base64.b64encode(open(os.path.join(R, 'logo', 'favicon.png'), 'rb').read()).decode())
     html = f'''<!doctype html>
 <html lang="fr">
@@ -167,7 +193,7 @@ def build(out=OUT):
 </style>
 </head>
 <body>
-{body}
+{serrer(body)}
 <script>
 {js}
 </script>

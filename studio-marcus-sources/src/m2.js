@@ -6,16 +6,15 @@ SM.mq.becker={
     fromage:[['pinotnoir'],"Le Pinot noir : ses tanins souples tiennent tête aux fromages affinés."],
     quetsche:[['cremant'],"Le Crémant : ses bulles fines allègent la tarte, et c'est une fête."],
     apero:[['cremant','rivaner'],"Le Crémant pour trinquer, le Rivaner pour la deuxième tournée."]},
-  /* n : étiquette, d : dessous, p : prix, f : forme, g : verre, v : vin, c : capsule, j : jauges, t : texte */
+  /* p : prix, v : couleur du vin, j : jauges, t : texte */
   V:{
-    rivaner:{n:'Rivaner',d:'2023',p:9.5,f:0,g:[1.5,.75,2.6],v:[.75,.66,.16],c:[.36,.50,.20],j:[.85,.35,.4],deg:'8 °C',garde:"À boire jeune",sol:'Marnes légères',t:"Fleur de sureau, raisin frais, une finale nette. C'est le vin qu'on ouvre sans attendre une occasion.",s:{repas:1,apero:3,cadeau:0,vif:3,rond:1,rouge:0}},
-    pinotgris:{n:'Pinot gris',d:'2022',p:13,f:0,g:[1.4,.8,2.5],v:[.82,.58,.14],c:[.72,.46,.20],j:[.4,.9,.65],deg:'10 °C',garde:"Cinq ans",sol:'Marnes profondes',t:"Poire mûre, miel, une pointe de fumé. Il a la rondeur qu'il faut pour les plats en sauce.",s:{repas:3,apero:1,cadeau:1,vif:0,rond:3,rouge:0}},
-    riesling:{n:'Riesling',d:'Grand Premier Cru 2021',p:19,f:0,g:[1.6,.72,2.8],v:[.78,.66,.12],c:[.82,.60,.24],j:[.95,.4,.95],deg:'9 °C',garde:"Dix ans et plus",sol:'Calcaire coquillier',t:"Citron confit, pierre mouillée, une longueur qui surprend. La parcelle la plus raide du domaine, et la plus fière.",s:{repas:2,apero:1,cadeau:3,vif:3,rond:0,rouge:0}},
-    cremant:{n:'Crémant',d:'de Luxembourg, brut',p:16,f:1,g:[2.2,1.1,3.2],v:[.80,.62,.16],c:[.86,.64,.28],b:1,j:[.75,.6,.6],deg:'7 °C',garde:"Trois ans",sol:'Assemblage de trois coteaux',t:"Des bulles fines, de la brioche, de la pomme. Deux ans sur lattes dans la cave, sous la maison.",s:{repas:0,apero:3,cadeau:3,vif:2,rond:2,rouge:0}},
-    pinotnoir:{n:'Pinot noir',d:'2021',p:21,f:2,g:[1.1,3.4,3.0],v:[.56,.05,.07],c:[.42,.07,.12],j:[.55,.7,.75],deg:'15 °C',garde:"Sept ans",sol:'Coteau plein sud',t:"Cerise noire, épices douces, des tanins souples. Élevé un an en fût, dans la partie fraîche du caveau.",s:{repas:3,apero:0,cadeau:2,vif:1,rond:1,rouge:5}}
+    rivaner:{p:9.5,v:'#EAD98A',j:[.85,.35,.4],deg:'8 °C',garde:"À boire jeune",sol:'Marnes légères',t:"Fleur de sureau, raisin frais, une finale nette. C'est le vin qu'on ouvre sans attendre une occasion.",s:{repas:1,apero:3,cadeau:0,vif:3,rond:1,rouge:0}},
+    pinotgris:{p:13,v:'#EDC873',j:[.4,.9,.65],deg:'10 °C',garde:"Cinq ans",sol:'Marnes profondes',t:"Poire mûre, miel, une pointe de fumé. Il a la rondeur qu'il faut pour les plats en sauce.",s:{repas:3,apero:1,cadeau:1,vif:0,rond:3,rouge:0}},
+    riesling:{p:19,v:'#E8CB5A',j:[.95,.4,.95],deg:'9 °C',garde:"Dix ans et plus",sol:'Calcaire coquillier',t:"Citron confit, pierre mouillée, une longueur qui surprend. La parcelle la plus raide du domaine, et la plus fière.",s:{repas:2,apero:1,cadeau:3,vif:3,rond:0,rouge:0}},
+    cremant:{p:16,v:'#EBCB74',j:[.75,.6,.6],deg:'7 °C',garde:"Trois ans",sol:'Assemblage de trois coteaux',t:"Des bulles fines, de la brioche, de la pomme. Deux ans sur lattes dans la cave, sous la maison.",s:{repas:0,apero:3,cadeau:3,vif:2,rond:2,rouge:0}},
+    pinotnoir:{p:21,v:'#7E1228',j:[.55,.7,.75],deg:'15 °C',garde:"Sept ans",sol:'Coteau plein sud',t:"Cerise noire, épices douces, des tanins souples. Élevé un an en fût, dans la partie fraîche du caveau.",s:{repas:3,apero:0,cadeau:2,vif:1,rond:1,rouge:5}}
   },
   ORDRE:['rivaner','pinotgris','riesling','cremant','pinotnoir'],
-  SAISON:{printemps:[[.32,.46,.12],[.46,.54,.20],[.46,.33,.22],0,.75],ete:[[.24,.34,.10],[.36,.42,.13],[.46,.32,.22],0,1],automne:[[.70,.32,.08],[.78,.52,.12],[.42,.27,.18],0,1],hiver:[[.30,.24,.18],[.34,.28,.20],[.40,.30,.24],1,.2]},
   HEURES:["L'aube",'Midi','Le soir','La nuit'],
   nom:function(k){var b=$('.b-bout[data-vin="'+k+'"] b',this.root);return b?b.textContent:k},
   init:function(root){
@@ -26,75 +25,50 @@ SM.mq.becker={
       if(b.hasAttribute('data-vin-btn')){self.fiche(b.getAttribute('data-vin-btn'));if(self.pages.courante()!=='vins')self.pages.montrer('vins',true);return}
       if(b.hasAttribute('data-saison')){self.saison(b.getAttribute('data-saison'));self.c.auto=false}
     });
-    // parallaxe : suit le défilement du conteneur qui porte la maquette
-    var plans=$$('.b-plan',root),soleil=$('.b-soleil',root),hero=$('.b-hero',root),att=false,sc=null;
-    function maj(){att=false;var r=hero.getBoundingClientRect(),c=sc?sc.getBoundingClientRect():{top:0};var y=Math.max(0,c.top-r.top);
-      plans.forEach(function(p,i){p.style.setProperty('--py',(y*(.08+i*.1)).toFixed(1)+'px')});soleil.style.setProperty('--py-s',(y*.45).toFixed(1)+'px');self.c.def=Math.min(1,y/(r.height||1))}
-    function brancher(){var n=root.parentElement&&root.parentElement.closest('.calque-cadre,.telephone-ecran');if(n===sc)return;if(sc)sc.removeEventListener('scroll',onScroll);sc=n;if(sc)sc.addEventListener('scroll',onScroll,{passive:true});maj()}
+    /* la vallée : l'heure et la saison redonnent chaque teinte du dessin */
+    var ciel=$('[data-b-ciel]',root),va=$('.va',ciel),hero=$('.b-hero',root),att=false,sc=null,T=SM.vallee.saison;
+    function copie(o){var r={};Object.keys(o).forEach(function(k){r[k]=o[k].slice?o[k].slice():o[k]});return r}
+    function maj(){att=false;var r=hero.getBoundingClientRect(),y=Math.max(0,(sc?sc.getBoundingClientRect().top:0)-r.top);if(y<r.height)ciel.style.transform=y>1?'translateY('+(y*.34).toFixed(1)+'px)':''}
     function onScroll(){if(!att){att=true;requestAnimationFrame(maj)}}
-    this.brancher=brancher;
-    // la vallée
-    var S=this.SAISON.ete;
-    this.v={h:2,px:0,py:0,def:0,neige:0,feuil:1,a:S[0].slice(),b:S[1].slice(),s:S[2].slice()};
-    this.c={h:2,px:0,py:0,def:0,s:S,auto:true,t:0};
-    this.ciel=SM.sceneMq(root,'[data-b-ciel]','vallee',{desNiv:2,uniformes:function(set,t,dt){
-      var v=self.v,c=self.c,V=SM.vers,i;
+    this.brancher=function(){var n=root.parentElement&&root.parentElement.closest('.calque-cadre,.telephone-ecran');if(n===sc)return;if(sc)sc.removeEventListener('scroll',onScroll);sc=n;if(sc)sc.addEventListener('scroll',onScroll,{passive:true});maj()};
+    this.v={h:2,x:0,y:0,s:copie(T('ete'))};this.c={h:2,x:0,y:0,s:T('ete'),auto:true,t:0};
+    var pose='',plans=$$('.va-p',va),K=[0,1,3,6,10,16],px='';
+    this.ciel=SM.boucle(root,ciel,function(t,dt){
+      var v=self.v,c=self.c,V=SM.vers,k,i;
       if(c.auto&&SM.niv('becker')>1&&!SM.reduit()){c.t+=dt;var J=[2,2.75,1.75,1],q=c.t/8.5,z=Math.floor(q),f=Math.max(0,(q-z)*8.5-6.2)/2.3;f=f*f*(3-2*f);c.h=J[z%4]+(J[(z+1)%4]-J[z%4])*f;self.curseur()}
-      V(v,'h',c.h,dt,3);V(v,'px',c.px,dt,3);V(v,'py',c.py,dt,3);V(v,'def',c.def,dt,8);V(v,'neige',c.s[3],dt,1.6);V(v,'feuil',c.s[4],dt,1.6);
-      for(i=0;i<3;i++){V(v.a,i,c.s[0][i],dt,1.6);V(v.b,i,c.s[1][i],dt,1.6);V(v.s,i,c.s[2][i],dt,1.6)}
-      set('uP',[v.px,v.py]);set('uH',v.h);set('uVert',v.a);set('uVert2',v.b);set('uSol',v.s);set('uNeige',v.neige);set('uFeuil',v.feuil);
-      set('uAv',(SM.niv('becker')>1?.12:0)+v.def*.5);
-    }});
-    SM.pointeur(hero,function(x,y){if(SM.niv('becker')>1){self.c.px=x*1.1;self.c.py=-y}});
+      V(v,'h',c.h,dt,3.4);V(v.s,'neige',c.s.neige,dt,2.4);['a','b','s','t1','t2','ch'].forEach(function(n){for(i=0;i<3;i++)V(v.s[n],i,c.s[n][i],dt,2.4)});
+      var cle=v.h.toFixed(2)+v.s.neige.toFixed(2)+Math.round(v.s.a[0])+Math.round(v.s.t2[1]);
+      if(cle!==pose){pose=cle;var o=SM.vallee(v.h,v.s);for(k in o)va.style.setProperty(k,o[k])}
+      V(v,'x',c.x,dt,3);V(v,'y',c.y,dt,3);var g=v.x.toFixed(2)+v.y.toFixed(2);if(g!==px){px=g;plans.forEach(function(p,i){if(K[i])p.setAttribute('transform','translate('+(-v.x*K[i]).toFixed(1)+' '+(-v.y*K[i]*.4).toFixed(1)+')')})}
+    },2);
+    if(SM.fin())SM.pointeur(hero,function(x,y,e){if(e.pointerType==='mouse'&&SM.niv('becker')>1){self.c.x=x;self.c.y=y}});
     var cur=this.cur=$('[data-b-heure]',root);
-    cur.addEventListener('input',function(){self.c.auto=false;self.c.h=+cur.value;self.curseur(true);if(SM.reduit()&&self.ciel)self.ciel.demander()});
-    // la bouteille
-    var z=$('[data-b-bout]',root),R=this.V.riesling;
-    this.bv={yaw:-.35,pit:.09,f:0,niv:2.4,b:0,g:R.g.slice(),v:R.v.slice(),c:R.c.slice(),mont:0};this.bc={yaw:-.35,pit:.09,k:'riesling',libre:0};
-    this.toile=SM.toile(1536,1024);this.etiquette('riesling');
-    this.bo=SM.sceneMq(root,z,'bouteille',{desNiv:2,apartir:2,textures:{uTxt:this.toile},uniformes:function(set,t,dt){
-      var v=self.bv,c=self.bc,W=self.V[c.k],V=SM.vers,i;
-      if(performance.now()>c.libre&&!SM.reduit())c.yaw+=(SM.pose(t,6.5,2.4)*.42-c.yaw)*(1-Math.exp(-dt*3));
-      V(v,'yaw',c.yaw,dt,8);V(v,'pit',c.pit,dt,8);V(v,'f',W.f,dt,5);V(v,'b',W.b||0,dt,4);V(v,'niv',W.f===1?2.2:W.f===2?2.28:2.4,dt,5);
-      for(i=0;i<3;i++){V(v.g,i,W.g[i],dt,5);V(v.v,i,W.v[i],dt,5);V(v.c,i,W.c[i],dt,5)}
-      var r=z.getBoundingClientRect(),k=Math.min(.40,.40*r.width/(r.height||1)*1.35);
-      set('uC',[.5,.5,k]);set('uFond',[.16,.07,.10]);set('uHalo',SM.mel([.95,.50,.24],v.v,.35));
-      set('uA',[v.yaw,v.pit]);set('uF',v.f);set('uAbs',v.g);set('uVin',v.v);set('uCap',v.c);set('uNiv',v.niv);set('uBul',v.b);
-    }});
-    SM.glisser(z,{debut:function(){self.bc.libre=1e12},bouge:function(x,y){self.bc.yaw-=x*5;self.bc.pit=Math.max(.0,Math.min(.5,self.bc.pit+y*.8));if(SM.reduit()&&self.bo)self.bo.demander()},fin:function(){self.bc.libre=performance.now()+2400}});
-    SM.polices(function(){self.etiquette(self.bc.k)});
+    cur.addEventListener('input',function(){self.c.auto=false;self.c.h=+cur.value;self.curseur(true);self.ciel.demander()});
+    /* la bouteille se penche et le verre se remplit */
+    this.bc={k:'riesling'};this.z=$('[data-b-bout]',root);
+    this.z.addEventListener('click',function(){self.verser()});
+    function noms(){var n=SM.p.nom&&SM.p.vitrine==='becker'?SM.p.nom:'Cave Becker';$$('[data-et-nom]',root).forEach(function(t){SM.nomme(t,n)})}
+    noms();SM.polices(noms);
     this.pages=SM.pages(root,{defaut:'domaine',volet:'.b-volet',mi:320,surPage:function(p,multi){
       if(multi&&p==='domaine')$$('[data-b-compte]',root).forEach(function(e){SM.compter(e,+e.getAttribute('data-b-compte'),1400)});
       if(p!=='table'&&multi)self.raz(root,true);
-      if(self.bo&&p==='vins')self.bo.demander();
+      if(p==='vins'&&multi)setTimeout(function(){self.verser()},500);
     }});
     $('[data-w-ajout]',root).addEventListener('click',function(){self.ajouter(self.bc.k,this)});
     this.sommelier(root);this.reserver(root);this.caisse(root);
     this.fiche('riesling');this.niveau(root,SM.niv('becker'));
   },
-  /* étiquette dessinée, au nom du commerce */
-  etiquette:function(k){
-    var c=this.toile,g=c.getContext('2d'),W=this.V[k],nom=SM.p.nom&&SM.p.vitrine==='becker'?SM.p.nom:'Cave Becker',i;
-    var SE="'Instrument Serif',Georgia,serif",FR="Fraunces,Georgia,serif";
-    g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,768,512);g.fillStyle='#F6EAD2';g.beginPath();var x=8,y=8,w=752,h=496,r=20;g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.fill();
-    g.strokeStyle='#B07F3C';g.lineWidth=5;g.strokeRect(32,32,704,448);g.lineWidth=1.5;g.strokeRect(42,42,684,428);
-    // les coteaux gravés
-    g.strokeStyle='#8A4A3A';g.lineWidth=2;
-    for(i=0;i<9;i++){g.beginPath();for(var q=0;q<=640;q+=16){var yy=226-i*5-Math.sin(q*.0082+i*.12)*26-Math.sin(q*.021+1)*9;q?g.lineTo(64+q,yy):g.moveTo(64,yy)}g.stroke()}
-    g.fillStyle='#D9705A';g.beginPath();g.arc(628,128,26,0,7);g.fill();
-    function cale(t,police,max,taille){do{g.font=police.replace('#',taille);taille-=2}while(g.measureText(t).width>max&&taille>18);g.fillText(t,384,0)}
-    g.textAlign='center';g.fillStyle='#4A1F35';
-    g.save();g.translate(0,112);cale(nom,"600 #px "+FR,360,46);g.restore();
-    g.save();g.translate(0,340);cale(W.n,"#px "+SE,640,124);g.restore();
-    g.save();g.translate(0,408);cale(W.d,"#px "+SE,620,46);g.restore();
-    g.save();g.translate(0,452);cale('Remich, Moselle luxembourgeoise',"#px "+SE,600,30);g.restore();
-    if(this.bo)this.bo.texture('uTxt',c);
+  verser:function(){
+    var z=this.z;clearTimeout(this.tV);clearTimeout(this.tV2);
+    if(SM.reduit()){z.style.setProperty('--plein',1);return}
+    z.classList.add('vide');z.style.setProperty('--plein',0);z.classList.remove('verse');void z.offsetWidth;z.classList.remove('vide');z.classList.add('verse');
+    this.tV=setTimeout(function(){z.style.setProperty('--plein',1)},780);this.tV2=setTimeout(function(){z.classList.remove('verse')},2500);
   },
   curseur:function(main){
     var c=this.c,l=$('[data-b-heure-nom]',this.root),n=this.HEURES[Math.round(Math.max(0,Math.min(3,c.h)))],t=SM.fr(n);
     if(!main)this.cur.value=c.h;if(l.textContent!==t)l.textContent=t;this.cur.setAttribute('aria-valuetext',n);
   },
-  saison:function(k){this.c.s=this.SAISON[k];SM.presse($$('[data-saison]',this.root),function(b){return b.getAttribute('data-saison')===k});if(this.ciel)this.ciel.demander()},
+  saison:function(k){this.c.s=SM.vallee.saison(k);SM.presse($$('[data-saison]',this.root),function(b){return b.getAttribute('data-saison')===k});this.ciel.demander()},
   heure:function(h){this.c.auto=false;this.c.h=h;this.curseur()},
   niveau:function(root,n){
     $$('[data-vin-btn]',root).forEach(function(b){b.disabled=n<2});
@@ -102,13 +76,14 @@ SM.mq.becker={
   },
   aller:function(p){this.pages.montrer(p,true)},
   fiche:function(k){
-    var r=this.root,W=this.V[k],self=this;this.bc.k=k;this.etiquette(k);
+    var r=this.root,W=this.V[k],self=this;this.bc.k=k;
     SM.presse($$('[data-vin-btn]',r),function(b){return b.getAttribute('data-vin-btn')===k});
     $('[data-w-nom]',r).textContent=this.nom(k);$('[data-w-txt]',r).textContent=SM.fr(W.t);
     W.j.forEach(function(v,i){$('[data-w-j="'+i+'"]',r).style.setProperty('--v',v)});
     $('[data-w-deg]',r).textContent=W.deg.replace(' ','\u00a0');$('[data-w-garde]',r).textContent=W.garde;$('[data-w-sol]',r).textContent=W.sol;$('[data-w-prix]',r).textContent=SM.euros(W.p);
-    var z=$('[data-b-repli]',r);z.textContent='';z.appendChild($('.b-bout[data-vin="'+k+'"] svg',r).cloneNode(true));
-    this.bc.libre=0;if(!SM.reduit()&&this.bv)this.bv.yaw+=1.9;if(this.bo)this.bo.demander();
+    clearTimeout(this.tV);clearTimeout(this.tV2);this.z.classList.remove('verse');
+    $('[data-w-use]',r).setAttribute('href','#bt-'+k);this.z.style.setProperty('--vin',W.v);this.z.style.setProperty('--plein',1);this.z.classList.toggle('bulles',k==='cremant');
+    this.z.classList.remove('neuf');void this.z.offsetWidth;this.z.classList.add('neuf');
   },
   plat:function(root,p){
     var a=this.ACC[p];if(!a)return;

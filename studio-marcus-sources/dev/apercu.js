@@ -1,0 +1,5 @@
+/* node dev/apercu.js <fichier.svg|html> <sortie.png> <largeur> <hauteur> [échelle] : photo d'un dessin seul */
+const {chromium}=require('playwright'),fs=require('fs');const [,,f,o,w,h,s='1']=process.argv;
+(async()=>{const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium'});const p=await b.newPage({viewport:{width:+w,height:+h},deviceScaleFactor:+s});
+const F=['iserif','iserif-i','isans','fraunces'].map((n,i)=>`@font-face{font-family:'${['Instrument Serif','Instrument Serif','Instrument Sans','Fraunces'][i]}';font-style:${i==1?'italic':'normal'};font-weight:${i>1?'100 900':'400'};src:url(data:font/woff2;base64,${fs.readFileSync('/home/user/sm/fonts/'+n+'.woff2').toString('base64')})}`).join('');
+await p.setContent(`<style>${F}body{margin:0;background:${process.env.FOND||'#0E0B09'}}svg{display:block;width:100vw;height:100vh}</style>`+fs.readFileSync(f,'utf8'));await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(+(process.env.ATT||200));await p.screenshot({path:o});await b.close()})()

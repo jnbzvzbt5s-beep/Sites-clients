@@ -7,19 +7,11 @@
     <button type="button" class="p-appel" data-demo="appel" data-t="appeler">Appeler</button>
   </header>
 
+  {{FORNO_DEFS}}
   <span class="p-volet" aria-hidden="true"></span>
 
   <section class="p-hero" data-pg="maison">
-    <div class="p-four sc3d" aria-hidden="true" data-four>
-      <canvas></canvas>
-      <svg class="repli" viewBox="0 0 420 380">
-        <path d="M20 380V190a190 170 0 0 1 380 0v190z" fill="#3A2420"/>
-        <g fill="none" stroke="#2A1814" stroke-width="3">{{FORNO_BRIQUES}}</g>
-        <path d="M80 380V220a130 120 0 0 1 260 0v160z" fill="#120B09"/>
-        <g class="p-flammes"><path class="p-fl p-fl--1" d="M140 380c-10-60 30-80 20-140 40 40 60 90 40 140z" fill="#FF6A2A"/><path class="p-fl p-fl--2" d="M190 380c-14-70 40-110 30-170 50 60 70 120 40 170z" fill="#FF8A3D"/><path class="p-fl p-fl--3" d="M240 380c-6-50 24-70 18-120 34 36 46 80 30 120z" fill="#FFB347"/><path class="p-fl p-fl--4" d="M200 380c-4-40 16-56 12-90 24 26 32 60 20 90z" fill="#FFE08A"/></g>
-        <g class="p-braises" fill="#FFB347"><circle cx="170" cy="300" r="3"/><circle cx="230" cy="280" r="2"/><circle cx="260" cy="310" r="2.5"/><circle cx="150" cy="320" r="2"/></g>
-      </svg>
-    </div>
+    <div class="p-four" aria-hidden="true" data-four>{{FORNO_FOUR}}</div>
     <div class="p-hero-txt">
       <p class="p-sur ch" data-t="hero_sur">Pizzeria au feu de bois, Dudelange</p>
       <h1 class="p-titre ch" style="--d:100ms" data-t="hero_titre">Votre pizza, au feu de bois.</h1>
@@ -44,19 +36,8 @@
   </section>
 
   <section class="p-atelier" data-des="2" data-pg="carte composer">
-    <div class="p-plan sc3d" data-plan>
-      <canvas aria-hidden="true"></canvas>
-      <div class="p-pelle repli" aria-hidden="true">
-        <span class="p-lueur"></span>
-        <svg class="p-pizza" viewBox="0 0 300 300">
-          <ellipse cx="150" cy="292" rx="120" ry="7" fill="#000" opacity=".3"/>
-          <circle class="p-croute" cx="150" cy="150" r="142"/>
-          <circle class="p-sauce" cx="150" cy="150" r="124"/>
-          <g class="p-gratine" fill="#B8752E"><circle cx="110" cy="100" r="7"/><circle cx="190" cy="120" r="5"/><circle cx="150" cy="200" r="8"/><circle cx="90" cy="170" r="5"/><circle cx="210" cy="190" r="6"/></g>
-          {{FORNO_GARNITURES}}
-          <g class="p-bulles-croute" fill="#8A4A1E"><circle cx="40" cy="120" r="4"/><circle cx="250" cy="70" r="5"/><circle cx="268" cy="190" r="4"/><circle cx="80" cy="262" r="5"/></g>
-        </svg>
-      </div>
+    <div class="p-plan" data-plan>
+      {{FORNO_PLANCHE}}
       <p class="p-minuteur" data-minuteur aria-live="polite"></p>
       <p class="p-part" data-t="part" aria-hidden="true">Touchez une part.</p>
     </div>
@@ -115,10 +96,10 @@
   <section class="p-carte" data-section="carte" data-pg="carte">
     <h2 class="p-h2" data-t="carte_titre">Les classiques</h2>
     <ul class="p-classiques">
-      <li data-recette="margherita" data-r-base="tomate" data-r-ing="mozza"><canvas class="p-vig" width="8" height="8" aria-hidden="true"></canvas><b data-t="c1">Margherita</b><span data-t="c1_d">Tomate, mozzarella fior di latte, basilic.</span><em>12,50 €</em><button type="button" class="p-prendre" data-des="3" data-prendre="margherita" data-t="prendre">Partir de celle-ci</button></li>
-      <li data-recette="diavola" data-r-base="tomate" data-r-ing="mozza salami"><canvas class="p-vig" width="8" height="8" aria-hidden="true"></canvas><b data-t="c2">Diavola</b><span data-t="c2_d">Tomate, mozzarella, salami piquant.</span><em>14,50 €</em><button type="button" class="p-prendre" data-des="3" data-prendre="diavola" data-t="prendre">Partir de celle-ci</button></li>
-      <li data-recette="bianca" data-r-base="creme" data-r-ing="mozza roquette burrata"><canvas class="p-vig" width="8" height="8" aria-hidden="true"></canvas><b data-t="c3">Bianca</b><span data-t="c3_d">Crème, mozzarella, roquette, burrata.</span><em>17,50 €</em><button type="button" class="p-prendre" data-des="3" data-prendre="bianca" data-t="prendre">Partir de celle-ci</button></li>
-      <li data-recette="minett" data-r-base="tomate" data-r-ing="mozza jambon champi oignons"><canvas class="p-vig" width="8" height="8" aria-hidden="true"></canvas><b data-t="c4">La Minett</b><span data-t="c4_d">Tomate, mozzarella, jambon, champignons, oignons rouges.</span><em>17 €</em><button type="button" class="p-prendre" data-des="3" data-prendre="minett" data-t="prendre">Partir de celle-ci</button></li>
+      <li data-recette="margherita" data-r-base="tomate" data-r-ing="mozza">{{FORNO_VIG_MARGHERITA}}<b data-t="c1">Margherita</b><span data-t="c1_d">Tomate, mozzarella fior di latte, basilic.</span><em>12,50 €</em><button type="button" class="p-prendre" data-des="3" data-prendre="margherita" data-t="prendre">Partir de celle-ci</button></li>
+      <li data-recette="diavola" data-r-base="tomate" data-r-ing="mozza salami">{{FORNO_VIG_DIAVOLA}}<b data-t="c2">Diavola</b><span data-t="c2_d">Tomate, mozzarella, salami piquant.</span><em>14,50 €</em><button type="button" class="p-prendre" data-des="3" data-prendre="diavola" data-t="prendre">Partir de celle-ci</button></li>
+      <li data-recette="bianca" data-r-base="creme" data-r-ing="mozza roquette burrata">{{FORNO_VIG_BIANCA}}<b data-t="c3">Bianca</b><span data-t="c3_d">Crème, mozzarella, roquette, burrata.</span><em>17,50 €</em><button type="button" class="p-prendre" data-des="3" data-prendre="bianca" data-t="prendre">Partir de celle-ci</button></li>
+      <li data-recette="minett" data-r-base="tomate" data-r-ing="mozza jambon champi oignons">{{FORNO_VIG_MINETT}}<b data-t="c4">La Minett</b><span data-t="c4_d">Tomate, mozzarella, jambon, champignons, oignons rouges.</span><em>17 €</em><button type="button" class="p-prendre" data-des="3" data-prendre="minett" data-t="prendre">Partir de celle-ci</button></li>
     </ul>
   </section>
 

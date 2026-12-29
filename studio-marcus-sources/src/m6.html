@@ -1,4 +1,4 @@
-<div class="mq mq-thill" data-mq="thill" data-niv="3" data-actif="false" data-metal="rose" data-pierre="diamant">
+<div class="mq mq-thill" data-mq="thill" data-niv="3" data-actif="false" data-metal="rose" data-pierre="diamant" data-forme="rond" data-paves="non">
   <header class="j-nav">
     <span class="j-logo"><span class="j-mono" aria-hidden="true">MT</span><span data-nom-commerce>Maison Thill</span></span>
     <nav class="j-liens" data-jusque="1"><button type="button" data-aller="creations">Créations</button><button type="button" data-aller="metier">L'atelier</button><button type="button" data-aller="venir">Venir</button></nav>
@@ -7,6 +7,7 @@
   </header>
 
   <span class="j-volet" aria-hidden="true"></span>
+  {{THILL_DEFS}}
 
   <section class="j-atelier" data-section="atelier" data-pg="maison creations">
     <div class="j-tete ch" data-pg="maison">
@@ -14,35 +15,9 @@
       <h1 class="j-titre">Une bague à votre image<span data-des="3">, dessinée devant vous</span>.</h1>
     </div>
     <div class="j-grille">
-      <div class="j-scene sc3d ch" style="--d:120ms" data-scene-bague data-pas-fleches>
-        <canvas aria-hidden="true"></canvas>
-        <svg class="j-bague repli" viewBox="0 0 400 400" aria-hidden="true">
-          <defs>
-            <linearGradient id="j-m-jaune" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#FBEDB5"/><stop offset=".45" stop-color="#D9B25F"/><stop offset="1" stop-color="#A8822F"/></linearGradient>
-            <linearGradient id="j-m-rose" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#FBE0D2"/><stop offset=".45" stop-color="#E3A68C"/><stop offset="1" stop-color="#B5735A"/></linearGradient>
-            <linearGradient id="j-m-blanc" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#DCD9D2"/><stop offset="1" stop-color="#A9A49A"/></linearGradient>
-            <path id="j-arc-gravure" d="M100 250Q200 320 300 250"/>
-          </defs>
-          <ellipse cx="200" cy="356" rx="120" ry="12" fill="#3A2A22" opacity=".18"/>
-          <path class="j-dos" d="M82 250A118 44 0 0 1 318 250" stroke="url(#j-m-rose)" fill="none" stroke-width="22" stroke-linecap="round"/>
-          <g class="j-pierre" transform="translate(200 176)">
-            <path class="j-griffes" d="M-22 26l-6-20M22 26l6-20M-26 4l-10-4M26 4l10-4" stroke-width="5" stroke-linecap="round" fill="none"/>
-            <g class="j-gemme">
-              <polygon class="j-f1" points="0,-34 24,-24 34,0 24,24 0,34 -24,24 -34,0 -24,-24"/>
-              <polygon class="j-f2" points="0,-34 24,-24 0,-12 -24,-24"/>
-              <polygon class="j-f3" points="34,0 24,24 12,0 24,-24"/>
-              <polygon class="j-f2" points="0,34 -24,24 0,12 24,24"/>
-              <polygon class="j-f3" points="-34,0 -24,-24 -12,0 -24,24"/>
-              <polygon class="j-f4" points="0,-12 12,0 0,12 -12,0"/>
-              <path d="M-14-22l8 4" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
-            </g>
-          </g>
-          <path class="j-face" d="M82 250A118 44 0 0 0 318 250" stroke="url(#j-m-rose)" fill="none" stroke-width="24" stroke-linecap="round"/>
-          <path class="j-reflet" d="" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/>
-          <text class="j-gravure"><textPath href="#j-arc-gravure" startOffset="50%" text-anchor="middle" data-gravure-svg></textPath></text>
-          <g class="j-eclats" fill="#fff"><path d="M150 70l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path d="M262 92l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M240 40l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z"/><path d="M128 140l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
-        </svg>
-        <p class="j-aide" data-des="2" data-pg="maison">Faites tourner la bague du doigt.</p>
+      <div class="j-scene ch" style="--d:120ms" data-scene-bague data-pas-fleches>
+        {{THILL_BAGUE}}
+        <p class="j-aide" data-des="2" data-pg="maison">Promenez la lumière du doigt.</p>
         <div class="j-lumiere" data-des="2" role="group" aria-label="Lumière"><button type="button" data-lum="jour" aria-pressed="true">En plein jour</button><button type="button" data-lum="soir" aria-pressed="false">À la bougie</button></div>
       </div>
 
@@ -133,15 +108,7 @@
       <button type="button" class="j-btn j-btn--plein" data-confirmer>Confirmer le rendez-vous</button>
     </div>
     <div class="j-ecrin" data-ecrin>
-      <figure class="j-dessin" data-dessin><canvas width="8" height="8" aria-hidden="true"></canvas><figcaption><b>Votre dessin</b><dl><div><dt>Métal</dt><dd data-d-metal></dd></div><div><dt>Pierre</dt><dd data-d-pierre></dd></div><div><dt>Doigt</dt><dd data-d-tour></dd></div><div><dt>Gravure</dt><dd data-d-grav></dd></div><div><dt>Prix</dt><dd data-d-prix></dd></div></dl></figcaption><span class="j-cachet" aria-hidden="true">Réservé</span></figure>
-      <svg class="j-boite" viewBox="0 0 300 260" aria-hidden="true">
-        <ellipse cx="150" cy="238" rx="120" ry="10" fill="#000" opacity=".25"/>
-        <rect x="40" y="130" width="220" height="100" rx="14" fill="#6E1F2E"/>
-        <rect x="56" y="140" width="188" height="40" rx="10" fill="#4A1420"/>
-        <path d="M118 158a32 18 0 0 1 64 0" fill="none" stroke="url(#j-m-rose)" stroke-width="9" class="j-ecrin-bague"/>
-        <circle cx="150" cy="140" r="8" fill="#F4F1EA" class="j-ecrin-gemme"/>
-        <g class="j-couvercle"><rect x="40" y="70" width="220" height="64" rx="14" fill="#8A2A3C"/><rect x="56" y="80" width="188" height="10" rx="5" fill="#A23A4E" opacity=".7"/></g>
-      </svg>
+      <figure class="j-dessin" data-dessin><svg viewBox="40 50 320 312" aria-hidden="true"><use href="#j-vive"/></svg><figcaption><b>Votre dessin</b><dl><div><dt>Métal</dt><dd data-d-metal>Or rose</dd></div><div><dt>Pierre</dt><dd data-d-pierre>Diamant 0,5 ct, taille brillant</dd></div><div><dt>Doigt</dt><dd data-d-tour>Taille 54</dd></div><div><dt>Gravure</dt><dd data-d-grav>Aucune</dd></div><div><dt>Prix</dt><dd data-d-prix>2 320 €</dd></div></dl></figcaption><span class="j-cachet" aria-hidden="true">Réservé</span></figure>
       <p class="j-recap" data-j-recap aria-live="polite"></p>
     </div>
   </section>

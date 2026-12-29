@@ -14,7 +14,7 @@
 .vx-contenu{border-collapse:collapse;width:100%}
 .vx-contenu td{vertical-align:top}
 .vx-photo{width:200px;padding-right:12px}
-.vx-pixels{display:grid;grid-template-columns:repeat(16,1fr);width:192px;height:132px;border:2px outset #CFC5A8;image-rendering:pixelated;filter:saturate(.6) contrast(.85)}
+.vx-pixels{display:block;box-sizing:border-box;width:192px;height:132px;border:2px outset #CFC5A8;filter:saturate(.6) contrast(.85)}
 .vx-leg{margin:3px 0 0;font-size:9px;color:#A09880}
 .vx-texte p{margin:0 0 8px;color:#8E887A}
 .vx-texte a{color:#551A8B;text-decoration:underline}

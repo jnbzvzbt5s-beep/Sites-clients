@@ -15,7 +15,7 @@ const F={
   const b=await mot.launch(mot===chromium?{executablePath:'/opt/pw-browsers/chromium',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}:{});
   const c=await b.newContext({viewport:T,hasTouch:app!=='ordi',isMobile:mot===chromium&&app!=='ordi',reducedMotion:process.env.REDUIT?'reduce':'no-preference'});
   const p=await c.newPage();const err=[];p.on('pageerror',e=>err.push('ERR '+e.message));p.on('console',m=>{if(m.type()==='error')err.push(m.text())});
-  await p.goto('file://'+require('path').resolve(__dirname,'../../index.html')+''+(process.env.Q||'?3d=non')+'#boutiques');await p.evaluate(()=>{try{SM.finIntro&&SM.finIntro()}catch(e){}});await p.waitForTimeout(300);
+  await p.goto('file://'+require('path').resolve(__dirname,'../../index.html')+''+(process.env.Q||'')+'#boutiques');await p.evaluate(()=>{try{SM.finIntro&&SM.finIntro()}catch(e){}});await p.waitForTimeout(300);
   await p.evaluate(i=>{SM.poserNiveau(i,3);SM.ouvrir(i)},id);await p.waitForTimeout(700);
   await p.evaluate(`(()=>{const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];return (${F[id].toString()})($('.mq[data-mq="${id}"]'))})()`);
   await p.waitForTimeout(+att);

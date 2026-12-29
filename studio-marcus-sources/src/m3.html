@@ -30,20 +30,8 @@
           </ul>
         </div>
         <div class="m-service m-c" style="--i:2">
-          <div class="m-verre-zone sc3d tourne" data-m-verre>
-            <canvas aria-hidden="true"></canvas>
-            <svg class="m-verre repli" viewBox="0 0 220 340" aria-hidden="true">
-              <defs><clipPath id="m-pinte"><path d="M34 30h152l-14 280q-1 12-13 12H61q-12 0-13-12z"/></clipPath></defs>
-              <g clip-path="url(#m-pinte)">
-                <rect x="0" y="0" width="220" height="340" fill="#FFF6E0" opacity=".06"/>
-                <g class="m-liquide"><rect x="0" y="70" width="220" height="270" class="m-biere-fond"/><rect x="0" y="70" width="70" height="270" fill="#fff" opacity=".08"/>
-                  <g class="m-bulles" fill="#FFF6E0">{{MINETT_BULLES}}</g>
-                  <g class="m-mousse" fill="#FFF6E0"><circle cx="30" cy="70" r="22"/><circle cx="70" cy="62" r="26"/><circle cx="112" cy="66" r="24"/><circle cx="152" cy="60" r="26"/><circle cx="192" cy="68" r="22"/><rect x="0" y="62" width="220" height="24"/></g>
-                </g>
-              </g>
-              <path d="M34 30h152l-14 280q-1 12-13 12H61q-12 0-13-12z" fill="none" stroke="#FFF6E0" stroke-opacity=".55" stroke-width="3"/>
-              <path d="M52 52l10 240" stroke="#fff" stroke-opacity=".25" stroke-width="6" stroke-linecap="round"/>
-            </svg>
+          <div class="m-verre-zone" data-m-verre data-verse="ambree">
+            {{MINETT_VERRE}}
             <p class="m-pencher" data-des="2" aria-hidden="true">Penchez-le.</p>
           </div>
           <dl class="m-fiche" data-des="2">

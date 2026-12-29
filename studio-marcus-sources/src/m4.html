@@ -27,15 +27,8 @@
             <div class="v-reglages" data-des="3"><div class="v-tours" role="group" aria-label="Vitesse"><button type="button" data-tours="33" aria-pressed="true">33 tours</button><button type="button" data-tours="45" aria-pressed="false">45 tours</button></div><label class="v-vol">Volume<input type="range" min="0" max="1" step="0.01" value="0.8" data-vol></label></div>
           </div>
         </div>
-        <div class="v-platine sc3d tourne v-c" style="--i:2" aria-hidden="true" data-v-platine>
-          <canvas></canvas>
-          <div class="v-socle repli">
-            <span class="v-plateau"></span>
-            <span class="v-disque"><span class="v-etiquette"><b>VG</b><small>Face A</small></span></span>
-            <span class="v-bras"><span class="v-tete"></span></span>
-            <span class="v-pivot"></span>
-            <span class="v-bouton v-bouton--a"></span><span class="v-bouton v-bouton--b"></span>
-          </div>
+        <div class="v-platine v-c" style="--i:2" aria-hidden="true" data-v-platine>
+          <div class="v-socle" data-v-socle>{{VINYL_PLATINE}}</div>
           <p class="v-gratte" data-des="3" data-gratte>Freinez le disque du doigt.</p>
         </div>
       </div>

@@ -5,12 +5,12 @@ SM.BASE={lenz:1,becker:1,minett:2,vinyl:2,forno:3,thill:3};
 SM.NOMS={lenz:'Chocolaterie Lenz',becker:'Cave Becker',minett:'Brasserie Minett',vinyl:'Vinyl Galerie',forno:'Forno Nero',thill:'Maison Thill'};
 /* ce que la formule apporte : une phrase, et le bouton qui y mène */
 SM.CHANGE={
-  lenz:{2:["Cinq pages, et le bonbon tourne sous le doigt.",'Voir la collection','collection'],3:["Le client remplit son coffret et le commande.",'Composer un coffret','coffret']},
+  lenz:{2:["Cinq pages, et le bonbon s'ouvre sous le doigt.",'Voir la collection','collection'],3:["Le client remplit son coffret et le commande.",'Composer un coffret','coffret']},
   becker:{2:["Quatre pages, et la vallée passe de l'aube à la nuit.",'Voir les vins','vins'],3:["Le client compose sa caisse, la remise se calcule seule.",'Composer une caisse','caisse']},
   minett:{2:["Quatre pages, et le verre se remplit de la bière choisie.",'Voir la brasserie','brasserie'],3:["Le client réserve sa table sur le plan de la salle.",'Réserver une table','reserver']},
   vinyl:{2:["Quatre pages, la platine tourne et les pochettes se retournent.",'Voir les bacs','bacs'],3:["La platine joue vraiment, et le client met ses disques de côté.",'Choisir un disque','bacs']},
-  forno:{2:["Quatre pages, deux langues, et chaque pizza se regarde en volume.",'Voir la carte','carte'],3:["Le client compose sa pizza, la fait cuire et la commande.",'Composer une pizza','composer']},
-  thill:{2:["Quatre pages, et chaque bague tourne sous le doigt.",'Voir les créations','creations'],3:["Le client dessine sa bague, le prix suit, il prend rendez-vous.",'Prendre rendez-vous','venir']}
+  forno:{2:["Quatre pages, deux langues, et chaque pizza passe au feu devant vous.",'Voir la carte','carte'],3:["Le client compose sa pizza, la fait cuire et la commande.",'Composer une pizza','composer']},
+  thill:{2:["Quatre pages, et la pierre brille sous le doigt.",'Voir les créations','creations'],3:["Le client dessine sa bague, le prix suit, il prend rendez-vous.",'Prendre rendez-vous','venir']}
 };
 SM.niv=function(id){var r=$('.mq[data-mq="'+id+'"]');return r?+r.getAttribute('data-niv')||1:1};
 SM.module('niveaux',function(){
@@ -94,7 +94,7 @@ SM.module('niveaux',function(){
   SM.surBoutique=function(id){
     var av=courant;courant=id;taire();
     if(av&&av!==id&&SM.niv(av)!==SM.BASE[av])poser(av,SM.BASE[av]);
-    if(id){coins();dock.classList.remove('court')}else SM.contextes.forEach(function(s){s.demander()});
+    if(id){coins();dock.classList.remove('court')}else SM.boucles.forEach(function(s){s.demander()});
   };
   dock.addEventListener('click',function(e){
     if(e.target.closest('[data-dock-plus]')){dock.classList.remove('court');$('[data-vers]',dock).focus({preventScroll:true});return}

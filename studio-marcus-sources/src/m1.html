@@ -6,10 +6,10 @@
     <div class="l-onglets" data-des="2" role="tablist" aria-label="Pages du site"><button type="button" role="tab" data-pg-btn="maison" aria-selected="true">Maison</button><button type="button" role="tab" data-pg-btn="collection" aria-selected="false">Collection</button><button type="button" role="tab" data-pg-btn="ateliers" aria-selected="false">Ateliers</button><button type="button" role="tab" data-pg-btn="avis" aria-selected="false">Avis</button><button type="button" role="tab" data-pg-btn="boutique" aria-selected="false">Boutique</button><button type="button" role="tab" class="l-o-coffret" data-des="3" data-pg-btn="coffret" aria-selected="false">Mon coffret</button></div>
     <button type="button" class="l-appel" data-demo="appel">Appeler</button>
   </header>
+  {{LENZ_DEFS}}
   <span class="l-volet" aria-hidden="true"></span>
 
   <section class="l-hero" data-section="bonbon" data-pg="maison">
-    <div class="l-fond sc3d" data-l-fond aria-hidden="true"><canvas></canvas></div>
     <div class="l-coulure" aria-hidden="true">{{LENZ_COULURE}}</div>
     <div class="l-paillettes" aria-hidden="true"><i style="--x:8%;--y:62%;--r:20deg;--d:0s"></i><i style="--x:41%;--y:18%;--r:-30deg;--d:1.2s"></i><i style="--x:52%;--y:78%;--r:45deg;--d:2.1s"></i><i style="--x:88%;--y:22%;--r:10deg;--d:.6s"></i><i style="--x:70%;--y:90%;--r:-12deg;--d:1.7s"></i><i style="--x:28%;--y:88%;--r:60deg;--d:2.6s"></i></div>
     <div class="l-hero-txt">
@@ -20,19 +20,8 @@
     </div>
     <div class="l-coupe ch" style="--d:160ms">
       <div class="l-place" data-l-place>
-      <svg class="l-bonbon" viewBox="0 0 400 330" aria-hidden="true">
-        <defs><clipPath id="l-interieur"><path d="M66 252Q66 86 200 86Q334 86 334 252Z"/></clipPath></defs>
-        <ellipse cx="200" cy="300" rx="170" ry="16" fill="#000" opacity=".35"/>
-        <g class="l-c l-c--sable" data-c="sable"><rect x="36" y="254" width="328" height="26" rx="10" fill="#D9A86A"/><g fill="#B98444"><circle cx="70" cy="266" r="3"/><circle cx="130" cy="270" r="2.5"/><circle cx="196" cy="264" r="3"/><circle cx="262" cy="271" r="2.5"/><circle cx="330" cy="265" r="3"/></g></g>
-        <g class="l-c l-c--coque" data-c="coque"><path d="M40 254Q40 60 200 60Q360 60 360 254Z" fill="#2A140C"/><path d="M78 120Q130 70 200 68" fill="none" stroke="#6B3C26" stroke-width="7" stroke-linecap="round" opacity=".8"/></g>
-        <g clip-path="url(#l-interieur)">
-          <g class="l-c l-c--praline" data-c="praline"><rect x="60" y="196" width="280" height="60" fill="#B7773E"/><g fill="#E0B070"><circle cx="90" cy="214" r="4"/><circle cx="120" cy="232" r="3"/><circle cx="152" cy="210" r="3.5"/><circle cx="186" cy="238" r="4"/><circle cx="222" cy="215" r="3"/><circle cx="254" cy="236" r="4"/><circle cx="288" cy="212" r="3.5"/><circle cx="316" cy="234" r="3"/></g></g>
-          <g class="l-c l-c--ganache" data-c="ganache"><rect x="60" y="80" width="280" height="118" fill="#5A2E1C"/><path d="M60 140Q130 124 200 140T340 136" fill="none" stroke="#7A4430" stroke-width="3" opacity=".7"/></g>
-          <g class="l-c l-c--coeur" data-c="coeur"><ellipse cx="200" cy="152" rx="66" ry="30" fill="#B8325A"/><g fill="#E46A8C"><circle cx="176" cy="146" r="4"/><circle cx="214" cy="160" r="3"/><circle cx="232" cy="144" r="3.5"/></g></g>
-        </g>
-        <path class="l-feuille" d="M168 62l14-10 18 6 16-8 12 12-20 4-14-2-12 6z" fill="#E7C36A"/>
-      </svg>
-      <p class="l-tourner" data-des="2">Tournez-le du doigt.</p>
+      {{LENZ_BONBON}}
+      <p class="l-tourner" data-des="2">Touchez-le : il s'ouvre.</p>
       </div>
       <ul class="l-couches">
         <li><button type="button" data-couche-btn="coque" aria-pressed="false"><b>La coque</b><span>Noir 70 %, Pérou</span></button></li>
@@ -55,7 +44,7 @@
   <section class="l-collection" data-section="collection" data-pg="collection">
     <div class="l-tete"><h2 class="l-h2">La collection d'hiver</h2><p>Douze bonbons, renouvelés à chaque saison. La boîte de douze : 24 €.</p></div>
     <div class="l-vedette" data-des="2">
-      <div class="l-vedette-sc" data-l-vedette><div class="l-place l-place--v" data-l-place-v></div></div>
+      <div class="l-vedette-sc" data-l-vedette aria-hidden="true">{{LENZ_VEDETTE}}</div>
       <div class="l-fiche" aria-live="polite">
         <h3 class="l-h3" data-f-nom>Grand cru Pérou</h3>
         <p class="l-f-sous" data-f-sous>Noir 70 %, fruits rouges</p>

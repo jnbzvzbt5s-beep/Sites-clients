@@ -32,7 +32,7 @@ SM.module('film',function(){
       await dire(j,"Une chocolaterie, en Vitrine à {{P1}} €. Une page où tout est à sa place.",3300);
       await dire(j,"Le visiteur touche le bonbon, et le bonbon s'ouvre.",300);await touche(j,'[data-couche-btn="coeur"]',1100);await touche(j,'[data-couche-btn="praline"]',1200);
       await monte(j,2,"La boutique grandit : on passe en Vitrine Pro, à {{P2}} €.");
-      await dire(j,"Cinq pages. Chaque bonbon a la sienne, et tourne sous le doigt.",300);await touche(j,'[data-pg-btn="collection"]',900);await touche(j,'[data-bb="4"]',1300);await touche(j,'[data-bb="9"]',1500);
+      await dire(j,"Cinq pages. Chaque bonbon a sa fiche, et s'ouvre en deux.",300);await touche(j,'[data-pg-btn="collection"]',900);await touche(j,'[data-bb="4"]',1300);await touche(j,'[data-bb="9"]',1500);
       await dire(j,"Les avis et les chiffres de la maison rassurent le client.",200);await touche(j,'[data-pg-btn="avis"]',2300);
       await monte(j,3,"Dernière marche : le Sur-mesure, à {{P3}} €.");
       await dire(j,"Le client remplit son coffret, case par case.",200);await touche(j,'[data-pg-btn="coffret"]',900);

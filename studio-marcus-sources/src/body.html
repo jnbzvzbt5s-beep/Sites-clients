@@ -17,7 +17,7 @@
 
 <main id="contenu">
 <div class="ouverture">
-<div class="rue-3d" data-rue-3d aria-hidden="true"><canvas></canvas></div>
+<div class="rue-decor" data-rue-decor aria-hidden="true"><div class="ru-cam">{{RUE}}</div></div>
 <section class="hero" id="haut" data-accent="#F0A344" aria-labelledby="hero-titre">
   <div class="cadre">
     <h1 class="hero-h1" id="hero-titre"><span class="hero-heure" data-heure>Vos clients vous cherchent.</span><span class="hero-suite" data-suite>Qu'est-ce qu'ils trouvent ?</span></h1>
@@ -29,23 +29,6 @@
       <a class="btn btn--plein" href="#rue" data-bouton-principal>Entrer dans la rue</a>
       <a class="btn btn--trait needs-js" href="#vitrine">Mettre mon nom sur une vitrine</a>
     </div>
-  </div>
-  <div class="rue-silhouette" aria-hidden="true">
-    <svg viewBox="0 0 1440 280" preserveAspectRatio="xMidYMax slice">
-      <path fill="#0F0C09" d="M0 280V150l40-44h8v-18h14v18l46 44v-12h70V92l58-62 58 62v46h36v-58l24-30h112l24 30v58h18V112l64-56 64 56v24h60V70l30-34 30 34v6h10l44-40 44 40v70h30v-48l70-66 70 66v18h40V84l56-50 56 50v54h44V98l40-40h82l40 40v40h26v-62l36-34 36 34v38l46-38 50 42v108z"/>
-      <path fill="#0B0907" d="M0 280v-78h1440v78z"/>
-      <g fill="#120E0B"><rect x="232" y="64" width="20" height="16"/><rect x="583" y="66" width="18" height="14"/><rect x="848" y="60" width="16" height="16"/><rect x="1003" y="70" width="18" height="14"/><rect x="1313" y="72" width="16" height="14"/></g>
-      <rect class="fen" x="136" y="160" width="14" height="20" rx="1"/>
-      <rect class="fen" x="508" y="120" width="12" height="18" rx="1"/>
-      <rect class="fen" x="728" y="150" width="14" height="20" rx="1"/>
-      <rect class="fen" x="1038" y="108" width="12" height="18" rx="1"/>
-      <rect class="fen" x="1236" y="140" width="14" height="20" rx="1"/>
-      <rect class="fen fen--rose" x="360" y="112" width="12" height="18" rx="1"/>
-      <rect class="fen fen--vert" x="860" y="118" width="14" height="20" rx="1"/>
-      <rect class="fen fen--creme" x="1122" y="150" width="12" height="18" rx="1"/>
-      <rect class="fen fen--safran" x="626" y="118" width="12" height="18" rx="1"/>
-      <g class="croix" transform="translate(958 150)"><path d="M-4-14h8v10h10v8H4v10h-8V4h-10v-8h10z"/></g>
-    </svg>
   </div>
 </section>
 
@@ -119,7 +102,7 @@
       </form>
       <div class="conf-rendu needs-js">
         <div class="conf-enseigne">
-          <div class="conf-neon" data-conf-neon aria-label="Votre commerce" role="img"><canvas aria-hidden="true"></canvas><span class="neon"></span></div>
+          <div class="conf-neon" data-conf-neon aria-label="Votre commerce" role="img"><canvas data-n-mur aria-hidden="true"></canvas><canvas class="conf-lum" data-n-lum aria-hidden="true"></canvas><span class="neon"></span></div>
           <div class="conf-tubes"><div class="conf-pastilles" role="group" aria-label="Couleur du néon"><button type="button" data-tube="" aria-pressed="true" aria-label="Couleur du métier"><i style="--t:conic-gradient(#FF5A36,#F0A344,#6FD58A,#FF6FA3,#FF5A36)"></i></button><button type="button" data-tube="#FF9A2E" aria-pressed="false" aria-label="Ambre"><i style="--t:#FF9A2E"></i></button><button type="button" data-tube="#FF3B2A" aria-pressed="false" aria-label="Rouge"><i style="--t:#FF3B2A"></i></button><button type="button" data-tube="#FF4F9A" aria-pressed="false" aria-label="Rose"><i style="--t:#FF4F9A"></i></button><button type="button" data-tube="#46E08A" aria-pressed="false" aria-label="Vert"><i style="--t:#46E08A"></i></button><button type="button" data-tube="#FFE2B0" aria-pressed="false" aria-label="Blanc chaud"><i style="--t:#FFE2B0"></i></button></div><button type="button" class="conf-garder" data-garder hidden>Garder l'image de l'enseigne</button></div>
         </div>
         <div class="conf-cam">

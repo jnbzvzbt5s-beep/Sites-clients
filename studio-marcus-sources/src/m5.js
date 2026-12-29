@@ -48,7 +48,16 @@ SM.mq.forno={
       if(t.hasAttribute('data-ret')){s.panier.splice(+t.getAttribute('data-ret'),1);s.ok=false;self.suivre(false);self.maj(true);return}
       if(t.hasAttribute('data-prendre')){self.recette(t.closest('[data-recette]'));return}
     });
-    this.relief(root);
+    var z=this.plan=$('[data-plan]',root),pz=$('.p-pizza',z),fo=$('[data-four]',root);
+    this.entiere();
+    // une part se détache, et la suivante attend ; à la huitième, la pizza revient entière
+    pz.addEventListener('click',function(e){
+      if(self.s.etat!=='cuit')return;
+      var r=pz.getBoundingClientRect(),k=400/Math.min(r.width,r.height),x=(e.clientX-r.left-r.width/2)*k,y=(e.clientY-r.top-r.height/2)*k;
+      if(Math.hypot(x,y)<150*({26:.84,36:1.14}[self.s.taille]||1))self.part(Math.floor((Math.atan2(y,x)/6.28318+1)*8)%8);
+    });
+    // un doigt sur le four attise le feu
+    fo.addEventListener('pointerdown',function(){fo.classList.remove('attise');void fo.offsetWidth;fo.classList.add('attise');clearTimeout(self.tF);self.tF=setTimeout(function(){fo.classList.remove('attise')},1700)});
     this.creneaux();this.maj();
     /* sur la carte, la scène montre un classique ; dans l'atelier, la pizza du client */
     this.pages=SM.pages(root,{defaut:'maison',volet:'.p-volet',mi:330,surPage:function(p,multi){self.vitrine(multi&&p==='carte')}});
@@ -57,17 +66,17 @@ SM.mq.forno={
   niveau:function(root,n){if(n<3&&(this.sC.langue==='en'||this.sC.langue==='pt')||n<2)this.sC.langue=this.sV.langue='fr';this.pages.montrer('maison',false);this.maj()},
   aller:function(p){this.pages.montrer(p,true)},
   vitrine:function(on){
-    if(on===!!this.enCarte)return;this.enCarte=on;this.s=on?this.sV:this.sC;this.cib=[0,0,0,0,0,0,0,0];$('[data-plan]',this.root).classList.remove('entamee');
+    if(on===!!this.enCarte)return;this.enCarte=on;this.s=on?this.sV:this.sC;this.entiere();
     if(on)this.vedette(this.vk||'margherita',true);else{clearTimeout(this.tV);this.sV.etat='cuit';this.maj()}
   },
   /* un classique se garnit, passe au feu et fume : quatre secondes */
   vedette:function(k,anim){
     var s=this.sV,self=this,li=$('[data-recette="'+k+'"]',this.root);this.vk=k;s.ing={};s.base=li.getAttribute('data-r-base');
     li.getAttribute('data-r-ing').split(' ').forEach(function(x){s.ing[x]=+$('[data-ing-btn="'+x+'"]',self.root).getAttribute('data-prix')});s.basilic=k==='margherita';
-    clearTimeout(this.tV);this.cib=[0,0,0,0,0,0,0,0];$('[data-plan]',this.root).classList.remove('entamee');
+    clearTimeout(this.tV);this.entiere();
     if(!anim||SM.reduit()){s.etat='cuit';this.maj();return}
-    s.etat='cru';if(this.v)this.v.cuit=0;this.maj(true);
-    this.tV=setTimeout(function(){s.etat='four';if(!self.enCarte)return;self.maj();self.sc.animer(1700);self.tV=setTimeout(function(){s.etat='cuit';if(!self.enCarte)return;self.sortie=performance.now();self.maj();self.sc.animer(9500)},1500)},1300);
+    s.etat='cru';$$('.p-ing',this.plan).forEach(function(g){g.classList.remove('on')});void this.plan.offsetWidth;this.maj(true);
+    this.tV=setTimeout(function(){s.etat='four';if(!self.enCarte)return;self.maj();self.tV=setTimeout(function(){s.etat='cuit';if(!self.enCarte)return;self.maj()},1500)},1300);
   },
   L:function(){var L=T[this.s.langue];if(this.s.langue!=='fr')return L;var o={};for(var k in L)o[k]=k==='loc'?L[k]:SM.fr(L[k]);return o},
   prix:function(v){var L=T[this.s.langue];try{return new Intl.NumberFormat(L.loc,{style:'currency',currency:'EUR',minimumFractionDigits:v%1?2:0,maximumFractionDigits:2}).format(v).replace(/\u202f/g,'\u00a0')}catch(e){return SM.euros(v)}},
@@ -83,58 +92,21 @@ SM.mq.forno={
     li.getAttribute('data-r-ing').split(' ').forEach(function(k){var b=$('[data-ing-btn="'+k+'"]',self.root);s.ing[k]=+b.getAttribute('data-prix')});this.change();
     this.pages.montrer('composer',true);
   },
-  /* ---- la pizza et le four en relief ---- */
-  RANG:{mozza:[1,9],salami:[7,7],jambon:[3,6],champi:[2,8],oignons:[6,8],poivrons:[5,8],olives:[4,8],basilic:[10,5],roquette:[8,8],burrata:[9,1]},
-  semer:function(k,deja){
-    var R=this.RANG[k],t=R[0],g=t*7919+13,pts=[],i,j,b,A,q,x,y,d,m,av=deja.filter(function(p){return p.t!==1&&p.t!==9});
-    function h(){g=(g*16807)%2147483647;return g/2147483647}
-    for(i=0;i<R[1];i++){b=null;for(j=0;j<14;j++){A=h()*6.283;q=Math.sqrt(h())*.65;x=Math.cos(A)*q;y=Math.sin(A)*q;m=9;pts.forEach(function(p){m=Math.min(m,Math.hypot(p.x-x,p.y-y))});av.forEach(function(p){m=Math.min(m,Math.hypot(p.x-x,p.y-y)*1.5)});if(!b||m>b.m)b={x:x,y:y,m:m}}
-      if(t===9)b={x:0,y:0};pts.push({k:k,t:t,x:b.x,y:b.y,r:h()*6.28,dl:i*48})}
-    return pts;
+  /* ---- les parts : le dessin garde les tranches restantes, celle qu'on touche s'envole ---- */
+  entiere:function(){this.reste=[1,1,1,1,1,1,1,1];this.decouper();this.plan.classList.remove('entamee')},
+  decouper:function(){
+    var d='',i;function c(a){a*=Math.PI/4;return (260*Math.cos(a)).toFixed(1)+' '+(260*Math.sin(a)).toFixed(1)}
+    for(i=0;i<8;i++)if(this.reste[i])d+='M0 0L'+c(i-.01)+'L'+c(i+.5)+'L'+c(i+1.01)+'z';
+    $('[data-reste]',this.plan).setAttribute('d',this.reste.indexOf(0)<0?'M-260-260H260V260H-260z':d||'M0 0z');
   },
-  accorder:function(){
-    var s=this.s,G=this.garni,self=this,m=performance.now(),fixe=SM.reduit()||!this.sc||!this.sc.sain(),veut=Object.keys(s.ing);if(s.basilic&&s.ing.mozza)veut.push('basilic');
-    G.forEach(function(p){if(veut.indexOf(p.k)<0&&!p.fin)p.fin=fixe?1:m});
-    veut.forEach(function(k){if(G.some(function(p){return p.k===k&&!p.fin}))return;var l=self.semer(k,G.filter(function(p){return !p.fin}));l.forEach(function(p){p.nee=fixe?-1e9:m+p.dl;G.push(p)})});
-    var ordre=Object.keys(this.RANG);G.sort(function(a,b){return ordre.indexOf(a.k)-ordre.indexOf(b.k)});
-  },
-  poser:function(l,m){
-    var a=this.uG,n=0;a.fill(0);
-    l.forEach(function(p){if(n>63)return;var c=0;if(p.fin){c=Math.pow((m-p.fin)/260,2);if(c>=1)return}else if(p.nee>0){var u=(m-p.nee)/360;if(u<0)return;c=u<1?1-u*u:0}a[n*4]=p.x;a[n*4+1]=p.y;a[n*4+2]=p.r;a[n*4+3]=p.t+Math.min(.93,c*.93);n++});return a;
-  },
-  SAUCE:{tomate:[.74,.135,.06],creme:[.95,.89,.76]},
-  relief:function(root){
-    var self=this,v=this.v={cuit:0,four:0,coupe:0,vap:0,tai:.88,sau:[.74,.135,.06],feu:1};
-    this.garni=[];this.parts=[0,0,0,0,0,0,0,0];this.cib=[0,0,0,0,0,0,0,0];this.uG=new Float32Array(256);this.uG.mat=true;this.uPa=new Float32Array(8);this.uPa.mat=true;
-    var TAI={26:.76,31:.87,36:.98};
-    this.sc=SM.sceneMq(root,'[data-plan]','pizza',{desNiv:9,uniformes:function(set,t,dt){
-      var s=self.s,V=SM.vers,m=performance.now(),S=self.SAUCE[s.base],i;
-      V(v,'four',s.etat==='four'?1:0,dt,s.etat==='four'?3:1.6);
-      if(s.etat==='four')v.cuit=Math.min(1,v.cuit+dt/2.7);else V(v,'cuit',s.etat==='cuit'?1:0,dt,5);
-      V(v,'coupe',s.etat==='cuit'&&(m-(self.sortie||0)>700||SM.reduit())?1:0,dt,5);V(v,'vap',s.etat==='cuit'&&m-(self.sortie||0)<9000&&!SM.reduit()?1:0,dt,1.4);
-      V(v,'tai',TAI[s.taille],dt,7);for(i=0;i<3;i++)V(v.sau,i,S[i],dt,6);for(i=0;i<8;i++){V(self.parts,i,self.cib[i],dt,5);self.uPa[i]=self.parts[i]}
-      self.garni=self.garni.filter(function(p){return !p.fin||m-p.fin<260});
-      set('uG',self.poser(self.garni,m));set('uTai',v.tai);set('uSau',v.sau);set('uCuit',v.cuit);set('uFour',v.four);set('uCoupe',v.coupe);set('uFond',[.15,.135,.125]);set('uVap',v.vap);set('uPa',self.uPa);
-    },pret:function(){setTimeout(function(){self.vignettes()},900)}});
-    this.feu=SM.sceneMq(root,'[data-four]','four',{desNiv:2,fluide:true,uniformes:function(set,t,dt,s){
-      SM.vers(v,'feu',1,dt,1.1);var a=s.cv.width/(s.cv.height||1);
-      set('uC',[a>1.25?.57:.5,.30,Math.min(.5,.47*a)]);set('uFeu',v.feu);set('uFond',[.11,.098,.09]);
-    }});
-    $('[data-four]',root).addEventListener('pointerdown',function(){v.feu=2;self.feu.demander()});
-    var z=$('[data-plan]',root);
-    z.addEventListener('click',function(e){
-      if(self.s.etat!=='cuit'||!self.sc.sain())return;var r=z.getBoundingClientRect(),m=Math.min(r.width,r.height),x=(e.clientX-r.left-r.width/2)*2/m*1.16,y=-(e.clientY-r.top-r.height/2)*2/m*1.16;
-      if(Math.hypot(x,y)>v.tai*1.06)return;var i=((Math.floor((Math.atan2(y,x)+Math.PI/8)/(Math.PI/4))%8)+8)%8;
-      if(self.cib[i])return;self.cib[i]=1;z.classList.add('entamee');if(self.cib.every(function(q){return q}))setTimeout(function(){self.cib=[0,0,0,0,0,0,0,0];self.sc.animer(1200)},900);self.sc.animer(1200);
-    });
-  },
-  vignettes:function(){
-    var self=this,l=$$('[data-recette]',this.root);if(!this.sc.sain()||this.vigOk)return;this.vigOk=true;
-    (function suite(){var li=l.shift();if(!li)return;if(!self.sc.sain()){self.vigOk=false;return}
-      var G=[];li.getAttribute('data-r-ing').split(' ').concat(li.getAttribute('data-recette')==='margherita'?['basilic']:[]).forEach(function(k){self.semer(k,G).forEach(function(p){G.push(p)})});
-      var ok=self.sc.photo($('.p-vig',li),360,360,function(set){self.uPa.fill(0);set('uG',self.poser(G,0));set('uTai',.94);set('uSau',self.SAUCE[li.getAttribute('data-r-base')]);set('uCuit',.92);set('uFour',0);set('uCoupe',0);set('uVap',0);set('uPa',self.uPa)});
-      if(ok)li.classList.add('vu');setTimeout(suite,220);
-    })();
+  part:function(i){
+    if(!this.reste[i])return;var self=this,z=$('[data-parts]',this.plan),a=(i+.5)*Math.PI/4;this.reste[i]=0;this.decouper();this.plan.classList.add('entamee');
+    if(!SM.reduit()){
+      var g=D.createElementNS('http://www.w3.org/2000/svg','g'),u=D.createElementNS('http://www.w3.org/2000/svg','use');
+      u.setAttribute('href','#p-tout');u.setAttribute('clip-path','url(#pw'+i+')');g.setAttribute('class','p-envol');g.style.setProperty('--x',(Math.cos(a)*120).toFixed(0)+'px');g.style.setProperty('--y',(Math.sin(a)*120).toFixed(0)+'px');g.appendChild(u);z.appendChild(g);
+      setTimeout(function(){g.remove()},760);
+    }
+    if(this.reste.indexOf(1)<0){clearTimeout(this.tE);this.tE=setTimeout(function(){if(self.reste.indexOf(1)<0){self.entiere();$$('.p-ing.on',self.plan).forEach(function(g){g.classList.remove('on');void g.getBoundingClientRect();g.classList.add('on')})}},900)}
   },
   /* ---- le suivi : quatre étapes, puis le scooter sur le plan ---- */
   suivre:function(on){
@@ -164,14 +136,14 @@ SM.mq.forno={
     var t=Math.ceil((h*60+m+25)/15)*15,j=SM.aujourdhui(),i,v,l=[],q;this.slots=l;this.jourSlot=null;
     for(i=0;i<6&&!l.length;i++){q=new Date(j.getTime()+i*864e5);if(q.getUTCDay()===1||SM.ferie(q))continue;[[705,840],[1095,1320]].forEach(function(o){for(v=Math.max(o[0],i?0:t);v<=o[1]&&l.length<6;v+=15)l.push([Math.floor(v/60),v%60])});if(l.length&&i)this.jourSlot=q}
   },
-  change:function(k){var s=this.s;if(s.etat!=='cru'){s.etat='cru';clearInterval(this.minu);this.cib=[0,0,0,0,0,0,0,0]}if(!s.ing.mozza)s.basilic=false;s.vierge=false;s.ok=false;s.creneau=null;this.suivre(false);this.maj(true,k)},
+  change:function(k){var s=this.s;if(s.etat!=='cru'){s.etat='cru';clearInterval(this.minu);this.entiere()}if(!s.ing.mozza)s.basilic=false;s.vierge=false;s.ok=false;s.creneau=null;this.suivre(false);this.maj(true,k)},
   enfourner:function(){
     var s=this.s,self=this,r=this.root,m=$('[data-minuteur]',r),L=this.L();
     if(s.etat==='four')return;
-    s.etat='four';s.vierge=false;s.ok=false;this.suivre(false);this.maj();if(this.sc)this.sc.animer(3300);
+    s.etat='four';s.vierge=false;s.ok=false;this.suivre(false);this.maj();
     if(SM.reduit()){s.etat='cuit';m.textContent=L.prete;this.maj();return}
     var t0=Date.now();clearInterval(this.minu);
-    this.minu=setInterval(function(){var e=Math.min(1,(Date.now()-t0)/3000),sec=Math.round(90*(1-e));m.textContent=Math.floor(sec/60)+':'+(sec%60<10?'0':'')+sec%60;if(e>=1){clearInterval(self.minu);s.etat='cuit';self.sortie=performance.now();if(self.sc)self.sc.animer(11000);m.textContent=self.L().prete;self.maj()}},80);
+    this.minu=setInterval(function(){var e=Math.min(1,(Date.now()-t0)/3000),sec=Math.round(90*(1-e));m.textContent=Math.floor(sec/60)+':'+(sec%60<10?'0':'')+sec%60;if(e>=1){clearInterval(self.minu);s.etat='cuit';m.textContent=self.L().prete;self.maj()}},80);
   },
   commander:function(){
     var s=this.s,L=this.L(),r=this.root,msg=$('[data-p-msg]',r);
@@ -201,11 +173,10 @@ SM.mq.forno={
     $$('[data-base-btn]',r).forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-base-btn')===s.base?'true':'false')});
     $$('[data-mode-btn]',r).forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-mode-btn')===s.mode?'true':'false')});
     $$('[data-ing-btn]',r).forEach(function(b){var k=b.getAttribute('data-ing-btn');b.setAttribute('aria-pressed',s.ing[k]?'true':'false');$('small',b).textContent='+'+self.prix(+b.getAttribute('data-prix'))});
-    $$('.p-ing',r).forEach(function(g){var k=g.getAttribute('data-ing'),on=!!s.ing[k];if(on&&k===nouveau){g.classList.remove('on');void g.getBoundingClientRect()}g.classList.toggle('on',on)});
+    $$('.p-ing',r).forEach(function(g){var k=g.getAttribute('data-ing'),on=k==='basilic'?!!(s.basilic&&s.ing.mozza):!!s.ing[k];if(on&&k===nouveau){g.classList.remove('on');void g.getBoundingClientRect()}g.classList.toggle('on',on)});
     if(this.jourSlot)$('[data-t="creneau"]',r).textContent=L.creneau+', '+new Intl.DateTimeFormat(L.loc,{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(this.jourSlot);
     var cb=$('[data-creneaux]',r);cb.textContent='';
     this.slots.forEach(function(sl){var b=D.createElement('button');b.type='button';var v=sl[0]+':'+sl[1];b.setAttribute('data-creneau',v);b.setAttribute('aria-pressed',s.creneau===v?'true':'false');b.textContent=self.heure(sl[0],sl[1]);cb.appendChild(b)});
-    this.accorder();if(this.sc)this.sc.animer(1100);
     var ul=$('[data-p-panier]',r);ul.textContent='';
     s.panier.forEach(function(p,i){var li=D.createElement('li'),a=D.createElement('span'),e=D.createElement('em'),x=D.createElement('button');a.textContent=p.taille+'\u00a0cm, '+(p.base==='creme'?L.creme:L.tomate).toLowerCase()+(p.ing.length?', '+p.ing.map(function(k){return L['i_'+k].toLowerCase()}).join(', '):'');e.textContent=self.prix(p.prix);x.type='button';x.setAttribute('data-ret',i);x.textContent=L.retirer;li.appendChild(a);li.appendChild(e);li.appendChild(x);ul.appendChild(li)});
     r.classList.toggle('p-plusieurs',s.panier.length>0);
@@ -222,7 +193,7 @@ SM.mq.forno={
     if(s.etat==='cru'&&!s.ok)msg.textContent='';
     var fb=$('[data-enfourner]',r);fb.textContent=s.etat==='four'?L.cuisson:L.enfourner;
   },
-  raz:function(){if(!this.s)return;clearInterval(this.minu);clearTimeout(this.tV);var l=this.s.langue;this.sC=this.neuf(l);this.sV=this.neuf(l);this.sV.etat='cuit';this.vk=null;this.enCarte=false;this.s=this.sC;if(this.pages)this.pages.montrer('maison',false);this.garni=[];this.parts=[0,0,0,0,0,0,0,0];this.cib=[0,0,0,0,0,0,0,0];this.suivre(false);this.maj()},
+  raz:function(){if(!this.s)return;clearInterval(this.minu);clearTimeout(this.tV);var l=this.s.langue;this.sC=this.neuf(l);this.sV=this.neuf(l);this.sV.etat='cuit';this.vk=null;this.enCarte=false;this.s=this.sC;if(this.pages)this.pages.montrer('maison',false);this.entiere();this.suivre(false);this.maj()},
   rejouer:function(){}
 };
 })();

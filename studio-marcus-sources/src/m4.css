@@ -1,6 +1,6 @@
 /* ===== M4 VINYL GALERIE : le disquaire ===== */
 .mq-vinyl{--noir:#121011;--papier:#F2E8D5;--orange:#FF6B2C;--jaune:#FFD23F;--rose:#FF4F8B;--vert:#3DDC97;--violet:#9B5DE5;--lab:#FF4F8B;background:var(--noir);color:var(--papier);font-family:var(--sans);font-size:16px;line-height:1.55}
-.mq-vinyl .v-titre,.mq-vinyl .v-h2,.mq-vinyl .v-logo,.mq-vinyl .v-affiches h3,.mq-vinyl .v-onglets button{font-family:var(--sans);font-weight:700;font-stretch:75%;font-variation-settings:"wdth" 75;text-transform:uppercase}
+.mq-vinyl .v-titre,.mq-vinyl .v-h2,.mq-vinyl .v-logo,.mq-vinyl .v-affiches h3,.mq-vinyl .v-onglets button{font-family:var(--sans);font-weight:700;font-stretch:75%;text-transform:uppercase}
 .v-nav{position:relative;z-index:5;display:flex;align-items:center;gap:24px;padding:18px 48px;border-bottom:1px solid rgba(242,232,213,.1)}
 .v-logo{display:flex;align-items:center;gap:10px;font-size:26px;letter-spacing:.02em;margin-right:auto}
 .v-logo i{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,var(--rose) 0 22%,var(--noir) 23% 28%,#2B2728 29%);box-shadow:inset 0 0 0 1px rgba(242,232,213,.2)}
@@ -33,29 +33,22 @@ html.js .mq-vinyl .v-page.vu .v-c{animation:v-entre .7s cubic-bezier(.2,.8,.2,1)
 .v-commandes{display:flex;gap:10px}
 .v-btn{padding:11px 20px;border-radius:999px;background:var(--rose);color:var(--noir);font-weight:700;font-size:14px}
 .v-btn--trait{background:transparent;color:var(--papier);box-shadow:inset 0 0 0 1.5px rgba(242,232,213,.4)}
-.v-platine{display:grid;place-items:center;min-height:600px;margin:-20px -48px -20px -30px}
-.v-platine > canvas{-webkit-mask-image:radial-gradient(66% 62% at 50% 50%,#000 66%,transparent 100%);mask-image:radial-gradient(66% 62% at 50% 50%,#000 66%,transparent 100%)}
+.v-platine{position:relative;display:grid;place-items:center;min-height:600px;margin:-20px -10px -20px 0}
 .v-gratte{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-family:var(--serif);font-style:italic;font-size:20px;color:var(--jaune);opacity:0;transition:opacity .4s;pointer-events:none}
 .mq-vinyl[data-son="oui"] .v-gratte,.mq-vinyl[data-son="attente"] .v-gratte{opacity:1}
-.v-socle{position:relative;width:100%;max-width:540px;aspect-ratio:1.18;border-radius:22px;background:linear-gradient(145deg,#3A2A20,#22180F);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 40px 70px -20px rgba(0,0,0,.8),0 0 120px -30px color-mix(in srgb,var(--lab) 60%,transparent)}
-.v-plateau{position:absolute;left:7%;top:8%;width:76%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#8B8580,#4A4542 70%,#2C2826);box-shadow:0 6px 16px rgba(0,0,0,.6)}
-.v-disque{position:absolute;left:9%;top:10%;width:72%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#0E0D0D 0 1.5px,#1E1C1C 1.5px 3px);box-shadow:inset 0 0 0 4px #0A0909}
-.mq-vinyl.joue .v-disque{animation:v-tourne 1.8s linear infinite}
-.mq-vinyl[data-joue="non"] .v-disque{animation-play-state:paused}
-.v-disque::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,rgba(255,255,255,0) 0 10%,rgba(255,255,255,.14) 14%,rgba(255,255,255,0) 20% 60%,rgba(255,255,255,.1) 64%,rgba(255,255,255,0) 70%)}
-@keyframes v-tourne{to{transform:rotate(360deg)}}
-.v-etiquette{position:absolute;left:33%;top:33%;width:34%;height:34%;border-radius:50%;background:var(--lab);display:grid;place-content:center;text-align:center;color:var(--noir);transition:background-color .5s;box-shadow:inset 0 0 0 3px rgba(0,0,0,.15)}
-.v-etiquette b{font-size:24px;line-height:1;font-weight:700;font-stretch:75%;font-variation-settings:"wdth" 75}
-.v-etiquette small{font-size:11px;font-weight:600}
-.v-etiquette::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#C9C2BA}
-.v-pivot{position:absolute;right:9%;top:10%;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,#D6CFC6,#8E8780 60%,#4E4844);box-shadow:0 4px 10px rgba(0,0,0,.6)}
-.v-bras{position:absolute;right:calc(9% + 23px);top:calc(10% + 27px);width:8px;height:62%;border-radius:4px;background:linear-gradient(90deg,#8E8780,#E6DFD6,#8E8780);transform-origin:50% 0;transform:rotate(-8deg);transition:transform 1s cubic-bezier(.5,0,.3,1);z-index:2}
-.v-tete{position:absolute;left:-10px;bottom:-14px;width:26px;height:38px;border-radius:5px;background:linear-gradient(90deg,#2C2826,#5A5450);transform:rotate(24deg)}
-.mq-vinyl[data-joue="oui"] .v-bras{transform:rotate(22deg)}
-html.js .mq-vinyl.joue .v-bras{animation:v-bras 1.4s cubic-bezier(.5,0,.3,1) .5s both}
-@keyframes v-bras{from{transform:rotate(-8deg)}}
-.v-bouton{position:absolute;bottom:8%;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,#E6DFD6,#8E8780);box-shadow:0 3px 6px rgba(0,0,0,.6)}
-.v-bouton--a{right:9%}.v-bouton--b{right:calc(9% + 40px);background:radial-gradient(circle,var(--jaune),#B8901A)}
+/* la platine, vue de dessus : fond, couronne du son, disque, reflets fixes, bras */
+.v-socle{position:relative;width:100%;max-width:600px;aspect-ratio:600/520;border-radius:24px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.v-socle::before{content:"";position:absolute;inset:-8%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--lab) 34%,transparent),transparent);transition:background .6s}
+.v-socle svg{position:absolute;overflow:visible}
+.v-fond,.v-son{inset:0;width:100%;height:100%}
+.v-disque,.v-lustre{left:8.333%;top:8.654%;width:66.667%;height:auto}
+.v-disque{transform:rotate(20deg);will-change:transform}
+.v-bras{left:73.333%;top:2.885%;width:20%;height:auto;transform-origin:50% 23.68%;will-change:transform;pointer-events:none}
+.mq-vinyl:not([data-niv="1"]) .v-disque{cursor:grab}.v-lustre,.v-son{pointer-events:none}
+.v-son path{stroke:var(--lab);stroke-width:7;stroke-linecap:round;transition:stroke .5s}
+.v-l-nom{font-weight:700;letter-spacing:.06em}.v-l-titre{font-family:var(--serif);font-style:italic}.v-l-art{font-weight:600}.v-l-pt{font-weight:500;font-size:7px}
+.v-temoin{fill:#6A3A2A;transition:fill .4s}[data-joue="oui"] .v-temoin{fill:#FF6B4A}
+.v-t33,.v-t45{fill:#4A3428}.v-t33,[data-t="45"] .v-t45{fill:#FFD23F}[data-t="45"] .v-t33{fill:#4A3428}
 .v-h2{font-size:76px;line-height:.9;letter-spacing:-.01em}
 .v-bacs-tete{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:10px}
 .v-genres{display:flex;flex-wrap:wrap;gap:6px}
@@ -74,7 +67,7 @@ html.js .mq-vinyl.joue .v-bras{animation:v-bras 1.4s cubic-bezier(.5,0,.3,1) .5s
 .v-verso{transform:rotateY(180deg);background:var(--papier);color:var(--noir);display:grid;align-content:center;justify-items:start;gap:4px;padding:16px;text-align:left}
 .v-verso b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:24px;line-height:1.1}
 .v-verso span{font-weight:600;font-size:14px}
-.v-verso em{font-style:normal;font-weight:700;font-size:28px;font-stretch:75%;font-variation-settings:"wdth" 75;color:var(--orange);margin-top:6px}
+.v-verso em{font-style:normal;font-weight:700;font-size:28px;font-stretch:75%;color:var(--orange);margin-top:6px}
 .v-verso small{font-size:12px;color:#6A625A}
 @media (hover:hover) and (pointer:fine){.v-carte:hover{transform:translateY(-6px) rotateZ(-2deg)}.v-carte[aria-pressed="true"]:hover{transform:rotateY(180deg) translateY(-6px)}.v-onglets button:hover{color:var(--papier)}}
 .v-affiches{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
@@ -99,7 +92,7 @@ html.js .mq-vinyl.joue .v-bras{animation:v-bras 1.4s cubic-bezier(.5,0,.3,1) .5s
 .v-vol input::-moz-range-track{height:5px;border-radius:9px;background:linear-gradient(90deg,var(--rose),rgba(242,232,213,.35))}
 .v-vol input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8.5px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#D6CFC6 50%,#8E8780);box-shadow:0 2px 6px rgba(0,0,0,.6)}
 .v-vol input::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#D6CFC6}
-.mq-vinyl .v-h3{font-weight:700;font-stretch:75%;font-variation-settings:"wdth" 75;text-transform:uppercase;font-size:38px;line-height:1.05}
+.mq-vinyl .v-h3{font-weight:700;font-stretch:75%;text-transform:uppercase;font-size:38px;line-height:1.05}
 .v-sous{display:flex;gap:6px;margin-top:12px}
 .mq .v-sous button{flex:1;padding:9px 6px;border-radius:99px;font-size:13.5px;font-weight:600;text-align:center;box-shadow:inset 0 0 0 1px rgba(242,232,213,.28);transition:background-color .2s,color .2s;white-space:nowrap}
 .mq .v-sous button[data-ecoute]{flex:0 0 auto;padding:9px 14px;background:var(--papier);color:var(--noir);box-shadow:none}
@@ -114,7 +107,7 @@ html.js .mq-vinyl.joue .v-bras{animation:v-bras 1.4s cubic-bezier(.5,0,.3,1) .5s
 .mq .v-panier li button{font-size:13.5px;color:#CFC5B6;text-decoration:underline;text-underline-offset:3px;padding:10px 0}
 .v-pan-vide{margin:18px 0;color:#CFC5B6}.v-pan-vide[hidden]{display:none}
 .v-pan-total{display:flex;justify-content:space-between;align-items:end;padding-top:14px;border-top:2px solid var(--papier)}
-.v-pan-total b{font-size:44px;line-height:1;font-weight:700;font-stretch:75%;font-variation-settings:"wdth" 75;color:var(--jaune)}
+.v-pan-total b{font-size:44px;line-height:1;font-weight:700;font-stretch:75%;color:var(--jaune)}
 .v-panier .v-btn,.v-diag .v-btn{width:100%;margin-top:18px;padding:15px 20px;font-size:16px;text-align:center}
 .v-btn.ok{background:var(--vert)}
 .v-msg{min-height:1.6em;margin-top:10px;font-size:15px;color:var(--jaune)}
@@ -125,7 +118,7 @@ html.js .mq-vinyl.joue .v-bras{animation:v-bras 1.4s cubic-bezier(.5,0,.3,1) .5s
 /* en Vitrine : une page, les pochettes posées à plat avec leur prix */
 .v-leg{display:grid;grid-template-columns:1fr auto;gap:1px 12px;margin-top:12px;line-height:1.3}
 .v-leg b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:21px}.v-leg span{grid-column:1;font-size:14px;color:#A9A097}
-.v-leg em{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;font-weight:700;font-size:24px;font-stretch:75%;font-variation-settings:"wdth" 75;color:var(--jaune)}
+.v-leg em{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;font-weight:700;font-size:24px;font-stretch:75%;color:var(--jaune)}
 .mq-vinyl[data-niv="1"] .v-scene{overflow:visible}
 .mq-vinyl[data-niv="1"] .v-page + .v-page{border-top:1px solid rgba(242,232,213,.1);padding-top:64px;padding-bottom:64px}
 .mq-vinyl[data-niv="1"] .v-page:first-of-type{overflow:hidden}
@@ -153,7 +146,6 @@ html.js .mq-vinyl.joue .v-bras{animation:v-bras 1.4s cubic-bezier(.5,0,.3,1) .5s
   .v-page{padding:22px 16px 40px}
   .v-hero{grid-template-columns:1fr;min-height:0;gap:18px}
   .v-platine{order:-1}
-  .v-socle{max-width:330px}
   .v-titre{font-size:56px}
   .v-intro{font-size:15px}
   .v-h2{font-size:46px}
@@ -165,7 +157,7 @@ html.js .mq-vinyl.joue .v-bras{animation:v-bras 1.4s cubic-bezier(.5,0,.3,1) .5s
   .v-affiches h3{font-size:44px}
   .v-atelier{grid-template-columns:1fr;gap:20px}
   .v-pied{flex-direction:column;padding:20px 16px}
-  .v-platine{min-height:360px;margin:-22px -16px -6px}
+  .v-platine{min-height:0;margin:0 0 6px;padding-bottom:34px}
   .v-onglets button{text-align:center}
   .v-panier,.v-diag{grid-template-columns:1fr;gap:20px;padding:22px 16px;margin-top:28px}
   .mq-vinyl .v-h3{font-size:30px}

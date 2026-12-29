@@ -44,5 +44,4 @@ SM.module('relief',function(){
       c.addEventListener('pointerleave',function(){c.style.setProperty('--ty','0deg');c.style.setProperty('--tx','0deg')});
     });
   }
-  $$('.rue-silhouette .fen').forEach(function(f){f.addEventListener('click',function(){f.classList.toggle('eteinte')})});
 });
