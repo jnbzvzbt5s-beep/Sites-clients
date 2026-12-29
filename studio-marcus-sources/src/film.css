@@ -1,0 +1,24 @@
+/* ========== LA VISITE EN UNE MINUTE ========== */
+.rue-film{margin:22px 0 0}
+.rue-film .btn{gap:.7em}
+.rue-film svg{width:12px;height:14px;fill:currentColor;flex:none}
+.film{position:absolute;left:50%;bottom:clamp(12px,2.4vh,26px);z-index:30;width:min(660px,calc(100% - 24px));transform:translateX(-50%);display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 18px 18px 24px;border-radius:14px;background:rgba(18,14,11,.95);color:var(--ivoire);box-shadow:0 0 0 1px rgba(243,236,225,.14),0 24px 60px rgba(0,0,0,.6);overflow:hidden;animation:film-vient .45s cubic-bezier(.2,.8,.2,1) both}
+.film::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#F0A344,#E8806A,#E69AC2);transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform .8s cubic-bezier(.3,.7,.2,1)}
+@keyframes film-vient{from{opacity:0;transform:translate(-50%,24px)}}
+.film-txt{margin:0;font-family:var(--serif);font-size:clamp(1.18rem,2vw,1.55rem);line-height:1.22;min-height:2.44em;display:flex;align-items:center}
+.film-txt.dit{animation:film-dit .35s ease-out}
+@keyframes film-dit{from{opacity:0;transform:translateY(8px)}}
+.film-stop{flex:none;min-height:44px;padding:0 1.1em;border:0;border-radius:99px;background:rgba(243,236,225,.12);color:inherit;font-size:.92rem;font-weight:600}
+.film--fin{flex-direction:column;align-items:flex-start;padding:22px 24px 24px;--p:1}
+.film--fin .film-txt{min-height:0;font-size:clamp(1.5rem,2.6vw,2rem)}
+.film-actions{display:flex;flex-wrap:wrap;gap:10px}
+.film-doigt{position:fixed;left:0;top:0;z-index:160;width:0;height:0;pointer-events:none;transform:translate(50vw,60vh);opacity:0;transition:transform .58s cubic-bezier(.45,.05,.2,1),opacity .3s}
+.film-doigt.la{opacity:1}
+.film-doigt::before,.film-doigt::after{content:"";position:absolute;left:-23px;top:-23px;width:46px;height:46px;border-radius:50%}
+.film-doigt::before{background:rgba(255,241,214,.34);box-shadow:0 0 0 2px rgba(255,241,214,.95),0 6px 20px rgba(0,0,0,.55)}
+.film-doigt::after{box-shadow:0 0 0 3px #F0A344;opacity:0}
+.film-doigt.appuie::before{animation:film-appui .34s ease-out}
+.film-doigt.appuie::after{animation:film-onde .6s ease-out}
+@keyframes film-appui{40%{transform:scale(.68);background:rgba(255,241,214,.75)}}
+@keyframes film-onde{0%{opacity:1;transform:scale(.7)}100%{opacity:0;transform:scale(2.1)}}
+@media (max-width:700px){.film{padding:12px 12px 14px 16px;gap:12px}.film--fin{padding:18px}}

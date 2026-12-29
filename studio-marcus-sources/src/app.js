@@ -26,6 +26,7 @@ SM.p={};
   var v=lire('ville');if(v)SM.p.ville=v;
   var vt=lire('vitrine');if(vt&&/^(lenz|becker|minett|vinyl|forno|thill)$/.test(vt))SM.p.vitrine=vt;
   var nv=lire('niveau');if(nv&&/^[123]$/.test(nv))SM.p.niveau=+nv;
+  if(lire('visite')==='oui')SM.p.film=true;
   if(lire('3d')==='non')SM.sansGl=true;
   try{var h=q.get('heure');var mm=h&&/^([01]?\d|2[0-3]):([0-5]\d)$/.exec(h);if(mm)SM.p.heure=[+mm[1],+mm[2]]}catch(e){}
 })();

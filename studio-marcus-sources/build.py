@@ -157,10 +157,10 @@ def build(out=OUT):
     for k, n in [('LOGO_COMPLET', 'complet.png'), ('LOGO_MONO', 'mono.png'), ('LOGO_MOT', 'mot.png')]:
         body = body.replace('{{%s}}' % k, uri(n))
     body = typo_html(body)
-    css = '\n'.join(lire(n) for n in ['ecrin.css', 'mq.css', 'niveaux.css', 'm1.css', 'm2.css', 'm3.css', 'm4.css', 'm5.css', 'm6.css', 'cameleon.css', 'vieux.css', 'print.css'])
+    css = '\n'.join(lire(n) for n in ['ecrin.css', 'mq.css', 'niveaux.css', 'film.css', 'm1.css', 'm2.css', 'm3.css', 'm4.css', 'm5.css', 'm6.css', 'cameleon.css', 'vieux.css', 'print.css'])
     css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
     css = re.sub(r'\n\s*', '\n', css)
-    js = '\n'.join(shaders() if n == 'SHADERS' else lire(n) for n in ['app.js', 'gl.js', 'SHADERS', 'tailles.js', 'outils.js', 'pages.js', 'niveaux.js', 'audio.js', 'm1.js', 'm2.js', 'm3.js', 'm4.js', 'm5.js', 'm6.js', 'hero.js', 'conf.js', 'devis.js', 'visite.js', 'fin.js'])
+    js = '\n'.join(shaders() if n == 'SHADERS' else lire(n) for n in ['app.js', 'gl.js', 'SHADERS', 'tailles.js', 'outils.js', 'pages.js', 'niveaux.js', 'audio.js', 'm1.js', 'm2.js', 'm3.js', 'm4.js', 'm5.js', 'm6.js', 'hero.js', 'conf.js', 'devis.js', 'visite.js', 'film.js', 'fin.js'])
     LOGO = 'data:image/png;base64,' + base64.b64encode(open(os.path.join(R, 'logo', 'complet.png'), 'rb').read()).decode()
     head = typo_html(lire('head.html')).replace('{{FAVICON}}', 'data:image/png;base64,' + base64.b64encode(open(os.path.join(R, 'logo', 'favicon.png'), 'rb').read()).decode())
     html = f'''<!doctype html>

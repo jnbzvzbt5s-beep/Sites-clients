@@ -56,7 +56,7 @@ SM.module('niveaux',function(){
   }
   function fermerPanneau(){if(panneau&&panneau.parentNode)panneau.parentNode.removeChild(panneau);panneau=null}
   function ouvrirPanneau(id,n){
-    fermerPanneau();var ch=SM.CHANGE[id][n];if(!ch||!ch.l.length)return;
+    fermerPanneau();var ch=SM.CHANGE[id][n];if(!ch||!ch.l.length||SM.enFilm)return;
     var p=panneau=D.createElement('section');p.className='change';p.setAttribute('aria-label','Ce qui change');
     var h=D.createElement('h3');h.className='change-t';h.textContent=SM.fr('Ce qui change en '+SM.FORMULES[n].nom);p.appendChild(h);
     var u=D.createElement('ul');ch.l.forEach(function(t){var l=D.createElement('li');l.textContent=SM.fr(t);u.appendChild(l)});p.appendChild(u);

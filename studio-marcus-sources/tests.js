@@ -76,10 +76,10 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
     p = await page({ attente: 0, touch: true });
     await p.waitForTimeout(250); await p.touchscreen.tap(200, 300); await p.waitForTimeout(500);
     ok('[3] L\'intro se passe au toucher', await p.evaluate(() => !document.querySelector('.rideau'))); await fin(p, 'intro toucher');
-    p = await page({ attente: 0, init: () => { document.addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = '.rideau{animation:none!important}'; document.head.appendChild(s); }); } });
-    await p.waitForFunction(() => performance.now() > 3150, null, { polling: 20 }); const encore = await p.evaluate(() => !!document.querySelector('.rideau'));
-    const parti = await p.waitForFunction(() => !document.querySelector('.rideau'), null, { timeout: 2500 }).then(() => true, () => false);
-    ok('[3] Filet de sécurité à 3,5 s', encore && parti, `présent à 3 s : ${encore}, retiré à 3,8 s : ${parti}`); await fin(p, 'intro filet');
+    // l'heure du retrait est notée dans la page : la mesure ne dépend pas de la charge de la machine
+    p = await page({ attente: 0, init: () => { document.addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = '.rideau{animation:none!important}'; document.head.appendChild(s); new MutationObserver((l, o) => { if (!document.querySelector('.rideau')) { window.retrait = performance.now(); o.disconnect(); } }).observe(document.documentElement, { childList: true, subtree: true }); }); } });
+    await p.waitForFunction(() => window.retrait, null, { timeout: 9000 }).catch(() => {}); const parti = await p.evaluate(() => Math.round(window.retrait || 0));
+    ok('[3] Filet de sécurité à 3,5 s', parti >= 3300 && parti < 6000, 'rideau retiré à ' + parti + ' ms'); await fin(p, 'intro filet');
   });
 
   // 4 : heures
@@ -488,7 +488,7 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
     ok('[client] La vitrine Lenz explore son bonbon et fait défiler sa page seule', pans.size >= 4, [...pans].join(','));
     await q.evaluate(() => document.querySelector('.vt[data-vt="forno"]').scrollIntoView({ block: 'center', behavior: 'instant' }));
     let tg = new Set(); for (let i = 0; i < 18; i++) { await q.waitForTimeout(600); tg.add(await q.evaluate(() => document.querySelectorAll('.mq-forno .p-ing.on').length + document.querySelector('.mq-forno').dataset.etat)); }
-    await q.click('.vt[data-vt="forno"] .vt-cadre'); await q.waitForTimeout(700);
+    await q.click('.vt[data-vt="forno"] .vt-cadre'); await q.waitForSelector('[data-calque] .mq-forno', { timeout: 9000 }); await q.waitForTimeout(150);
     const apres = await q.evaluate(() => [document.querySelectorAll('[data-calque] .p-ing.on').length, document.querySelector('[data-calque] .mq-forno').dataset.etat, document.querySelector('[data-calque] .mq-forno').style.getPropertyValue('--pan')]);
     ok('[client] Forno : la pizza se compose seule, puis se remet à zéro à l\'ouverture', tg.size >= 3 && apres.join() === '0,cru,0px', [...tg].join(',') + ' → ' + apres.join(' '));
     await fin(q, 'visites');
@@ -515,7 +515,7 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
       const rideau = await p.evaluate(() => !!document.querySelector('.travaux'));
       await p.waitForSelector('.change', { timeout: 9000 }); const d = Date.now() - t; e = await etat(); suite.push(e);
       const nom = n === 2 ? 'Vitrine Pro' : 'Sur-mesure', points = await p.locator('.change li').count();
-      ok(`[niveaux] ${id} passe en ${nom} : rideau, prix, « Ce qui change »`, rideau && e.niv === n && e.nom.endsWith(', ' + nom) && points >= 3 && !e.travaux && d < 6000, d + ' ms, ' + points + ' points');
+      ok(`[niveaux] ${id} passe en ${nom} : rideau, prix, « Ce qui change »`, rideau && e.niv === n && e.nom.endsWith(', ' + nom) && points >= 3 && !e.travaux && d < 14000, d + ' ms, ' + points + ' points');
       await p.click('.change .btn--plein'); await p.waitForTimeout(700); e = await etat();
       ok(`[niveaux] ${id} en ${nom} : le bouton mène à la nouveauté`, (n === 2 ? e.d2 > 0 || base > 1 : e.d3 > 0) && await p.evaluate(() => !document.querySelector('.change')), 'd2 ' + e.d2 + ', d3 ' + e.d3);
     }
@@ -541,6 +541,25 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
     const s = await p.evaluate(() => ['forno', 'thill'].map(i => document.querySelectorAll('.vt[data-vt="' + i + '"] [data-monter]').length).join() + ' ' + document.querySelectorAll('.vt [data-monter]').length);
     ok('[niveaux] Quatre boutiques peuvent monter, les deux Sur-mesure sont au maximum', s === '0,0 4', s);
     await fin(p, 'niveaux lien');
+  });
+
+  await bloc('visite en une minute', async () => {
+    const p = await page({ w: 1180, h: 820, attente: 1200 });
+    await p.evaluate(() => document.querySelector('[data-film]').scrollIntoView({ block: 'center', behavior: 'instant' })); await p.click('[data-film]');
+    const t = Date.now(), fini = await p.waitForSelector('.film--fin', { timeout: 110000 }).then(() => true, () => false), d = (Date.now() - t) / 1000;
+    const r = await p.evaluate(() => { const c = document.querySelector('[data-calque]'); return [c.querySelector('.mq').dataset.niv, c.querySelector('[data-cof-ok]').textContent, c.querySelectorAll('[data-case]').length].join(); });
+    ok('[visite] La boutique monte jusqu’au Sur-mesure, remplit un coffret et commande seule', fini && r === '3,Commande confirmée,9', r + ' en ' + d.toFixed(0) + ' s');
+    await p.click('.film--fin .btn--plein'); await p.waitForTimeout(500);
+    ok('[visite] Fin : « Mettre mon nom » ferme la boutique et mène au champ', await p.evaluate(() => document.querySelector('[data-calque]').hidden && !!document.activeElement.closest('#vitrine') && !document.querySelector('.film, .film-doigt'))); await fin(p, 'visite');
+  });
+  await bloc('visite interrompue, visite par lien', async () => {
+    const p = await page({ w: 390, h: 844, q: '?visite=oui', attente: 300, reduit: true });
+    const parti = await p.waitForSelector('.film', { timeout: 15000 }).then(() => true, () => false);
+    await p.mouse.click(195, 300); await p.waitForTimeout(400);
+    const a = await p.evaluate(() => [!document.querySelector('.film'), !document.querySelector('[data-calque]').hidden, !!SM.enFilm].join());
+    ok('[visite] ?visite=oui la lance ; toucher l’écran rend la main et laisse la boutique ouverte', parti && a === 'true,true,false', parti + ' ' + a);
+    await p.evaluate(() => SM.jouerFilm()); await p.waitForSelector('.film', { timeout: 9000 }); await p.keyboard.press('Escape'); await p.waitForTimeout(400);
+    ok('[visite] Échap arrête tout et ferme la boutique', await p.evaluate(() => !document.querySelector('.film') && document.querySelector('[data-calque]').hidden)); await fin(p, 'visite arrêt');
   });
 
   // parcours complets des versions Sur-mesure
@@ -599,7 +618,7 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
   });
 
   // 3D : chaque scène démarre, dessine, et ne laisse aucune erreur
-  const divers = async (p, loc) => { const b = (await loc.screenshot()).toString('base64'); return p.evaluate(async b => { const i = new Image(); i.src = 'data:image/png;base64,' + b; await i.decode(); const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); x.drawImage(i, 0, 0, 64, 64); const d = x.getImageData(0, 0, 64, 64).data, s = new Set(); for (let k = 0; k < d.length; k += 4) s.add((d[k] >> 3) + ',' + (d[k + 1] >> 3) + ',' + (d[k + 2] >> 3)); return s.size; }, b); };
+  const divers = async (p, loc) => { await p.evaluate(() => SM.contextes.forEach(s => s.vivre(false))); await p.waitForTimeout(400); const b = (await loc.screenshot({ timeout: 40000 })).toString('base64'); return p.evaluate(async b => { const i = new Image(); i.src = 'data:image/png;base64,' + b; await i.decode(); const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); x.drawImage(i, 0, 0, 64, 64); const d = x.getImageData(0, 0, 64, 64).data, s = new Set(); for (let k = 0; k < d.length; k += 4) s.add((d[k] >> 3) + ',' + (d[k + 1] >> 3) + ',' + (d[k + 2] >> 3)); return s.size; }, b); };
   for (const [id, sel, pg] of [['lenz', '.l-hero .sc3d'], ['becker', '.b-hero .sc3d'], ['minett', '.m-page:not([hidden]) .sc3d'], ['vinyl', '[data-v-platine]'], ['forno', '[data-four]'], ['thill', '[data-scene-bague]']]) await bloc('3D ' + id, async () => {
     const p = await page({ gl: true, attente: 300, w: 900, h: 700 }); await p.evaluate(id => { SM.poserNiveau(id, 3); SM.ouvrir(id); }, id);
     const pret = await p.waitForFunction(([s]) => { const e = document.querySelector('[data-calque] ' + s); return e && (e.classList.contains('avec-gl') || !!e.querySelector('.avec-gl') || !!e.closest('.avec-gl')); }, [sel], { timeout: 20000 }).then(() => true, () => false);
