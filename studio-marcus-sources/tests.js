@@ -350,7 +350,7 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
     const b = p.locator('.faq-b').first();
     await b.click(); await p.waitForTimeout(400);
     const o = await p.evaluate(() => [document.querySelector('.faq-b').getAttribute('aria-expanded'), document.querySelector('.faq-r').getBoundingClientRect().height]);
-    await b.click(); await p.waitForTimeout(400);
+    await b.click(); await p.waitForFunction(() => document.querySelector('.faq-r').getBoundingClientRect().height < 1, null, { timeout: 2000 }).catch(() => {});
     const f = await p.evaluate(() => [document.querySelector('.faq-b').getAttribute('aria-expanded'), document.querySelector('.faq-r').getBoundingClientRect().height]);
     ok('[14] Accordéon : ouverture, fermeture, aria-expanded', o[0] === 'true' && o[1] > 20 && f[0] === 'false' && f[1] < 1, JSON.stringify([o, f]));
     await fin(p, 'faq');
