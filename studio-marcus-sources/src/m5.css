@@ -118,6 +118,10 @@
 @media (hover:hover) and (pointer:fine){.p-chip:hover{background:rgba(255,247,234,.06)}.mq .p-prendre:hover{background:var(--braise);color:var(--charbon)}}
 .p-pied{display:flex;justify-content:space-between;gap:30px;padding:26px 48px;border-top:1px solid rgba(255,247,234,.08);color:#BFB1A0;font-size:14px}
 .p-pied b{display:block;font-size:22px;color:var(--mozza);font-family:var(--fraunces);font-variation-settings:"opsz" 72,"WONK" 1;font-weight:800}
+/* iPad vertical */
+@container (min-width:761px) and (max-width:960px){
+  .p-titre{font-size:84px}.p-intro{max-width:17em}
+}
 @container (max-width:760px){
   .p-nav{flex-wrap:wrap;padding:14px 16px;gap:10px}
   .p-liens{display:none}

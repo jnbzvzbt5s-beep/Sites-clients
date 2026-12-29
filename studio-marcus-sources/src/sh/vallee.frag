@@ -33,7 +33,7 @@ float maison(vec3 p,out float fen,out float toit){
   /* clocher */
   if(abs(bz-23.)<.5){vec3 k=q;float f=max(max(abs(k.x),abs(k.z))-.032,k.y-.36);float g=max(length(k.xz)*1.0-(.62-k.y)*.17,-(k.y-.35));if(min(f,g)<d){d=min(f,g);toit=g<f?1.:0.;fen=0.;}}
   return d;}
-float march(vec3 o,vec3 d,float tm,float tM,int n){float t=tm,pt=tm;for(int i=0;i<90;i++){if(i>=n)break;vec3 p=o+d*t;float h=p.y-hb(p.xz);if(h<.0014*t){float a=pt,b=t;for(int j=0;j<5;j++){float m=.5*(a+b);vec3 q=o+d*m;if(q.y-hb(q.xz)<0.)b=m;else a=m;}return b;}pt=t;t+=max(h*.62,.0055*t+.0011*t*max(t-9.,0.));if(t>tM)break;}return -1.;}
+float march(vec3 o,vec3 d,float tm,float tM,int n){float t=tm,pt=tm;for(int i=0;i<90;i++){if(i>=n)break;vec3 p=o+d*t;float h=p.y-hb(p.xz);if(h<.0014*t){float a=pt,b=t;for(int j=0;j<5;j++){float m=.5*(a+b);vec3 q=o+d*m;if(q.y-hb(q.xz)<0.)b=m;else a=m;}return b;}pt=t;t+=max(h*(t<3.?.40:.62),(t<3.?.0028:.0055)*t+.0011*t*max(t-9.,0.));if(t>tM)break;}return t>tM?-1.:t;}
 vec3 lumiere(vec3 p,vec3 n){return cS*max(0.,dot(n,S))*1.25+mix(cB,cH,.5)*(.42+.34*n.y)+vec3(.09,.07,.09)*nuit;}
 vec3 brume(vec3 c,vec3 d,float t,float y){
   float s=max(dot(d,S),0.);vec3 b=mix(cA,cB+cS*.30*pow(s,4.),.55);
@@ -89,7 +89,7 @@ vec4 image(vec2 f){
     c+=cS*pow(max(0.,dot(rf,S)),160.)*(1.-nuit)*1.1+vec3(1.,.93,.8)*nuit*pow(max(0.,dot(rf,M)),90.)*.9;c=mix(c,uSol*lumiere(p,vec3(0.,1.,0.))*.55,smoothstep(-.030,-.002,hb(p.xz)));c=brume(c,d,te,.08);
   }
   /* oiseaux */
-  if(nuit<.5){for(int i=0;i<5;i++){float k=float(i);vec2 b=vec2(mod(uT*.035+k*.13+.1,2.8*as)-1.4*as,.52+.05*sin(k*2.3)+.03*sin(uT*.6+k)+.1*k*.3);vec2 e=(u-b)*34.;float a=.9*abs(sin(uT*3.+k*1.7));float y=abs(e.y-abs(e.x)*(a-.35)+.2*e.x*e.x);c=mix(c,c*.28,smoothstep(.13,.04,y)*step(abs(e.x),.62)*(1.-nuit));}}
+  if(nuit<.5){for(int i=0;i<5;i++){float k=float(i);vec2 b=vec2(mod(uT*.035+k*.13+1.72*as,2.8*as)-1.4*as,.52+.05*sin(k*2.3)+.03*sin(uT*.6+k)+.1*k*.3);vec2 e=(u-b)*34.;float a=.9*abs(sin(uT*3.+k*1.7+.9));float y=abs(e.y-abs(e.x)*(a-.35)+.2*e.x*e.x);c=mix(c,c*.28,smoothstep(.13,.04,y)*step(abs(e.x),.62)*(1.-nuit));}}
   /* flocons */
   if(uNeige>.05){for(int i=0;i<3;i++){float k=float(i);vec2 g=u*(4.+k*3.)+vec2(sin(uT*.4+k*2.+u.y*2.)*.35,uT*(.55+.16*k));vec2 id=floor(g);float e=length(fract(g)-.5-(vec2(h2(id),h2(id+5.))-.5)*.7);c=mix(c,vec3(1.,.98,.95)*(1.-.6*nuit),smoothstep(.07,.02,e)*uNeige*.75*step(.45,h2(id+2.)));}}
   c=pow(max(c,0.),vec3(.92));c=mix(c,1.-exp(-(c-.75)*1.6)*.25,step(.75,c));

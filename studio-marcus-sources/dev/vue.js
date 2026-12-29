@@ -1,7 +1,7 @@
 /* node dev/vue.js <boutique> <niveau> <page|-> <ordi|tel|ipad> <sortie> [attente ms] [code JS exécuté dans la page] */
 const {chromium,webkit}=require('playwright');
 const [,,id,niv,page,app,out,att='2600',code='']=process.argv;
-const T={ordi:{width:1440,height:900},ipad:{width:1180,height:820},tel:{width:390,height:844}}[app];
+const T={ordi:{width:1440,height:900},ipad:{width:1180,height:820},portrait:{width:834,height:1194},couche:{width:844,height:390},tel:{width:390,height:844}}[app];
 (async()=>{
   const mot=process.env.MOTEUR==='webkit'?webkit:chromium;
   const b=await mot.launch(mot===chromium?{executablePath:'/opt/pw-browsers/chromium-1243/chrome-linux64/chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}:{});

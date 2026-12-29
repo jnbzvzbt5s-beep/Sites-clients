@@ -77,7 +77,7 @@ async function ouvrir(p, id) { await p.evaluate(id => { document.querySelector('
     await p.waitForTimeout(250); await p.touchscreen.tap(200, 300); await p.waitForTimeout(500);
     ok('[3] L\'intro se passe au toucher', await p.evaluate(() => !document.querySelector('.rideau'))); await fin(p, 'intro toucher');
     // l'heure du retrait est notée dans la page : la mesure ne dépend pas de la charge de la machine
-    p = await page({ attente: 0, init: () => { document.addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = '.rideau{animation:none!important}'; document.head.appendChild(s); new MutationObserver((l, o) => { if (!document.querySelector('.rideau')) { window.retrait = performance.now(); o.disconnect(); } }).observe(document.documentElement, { childList: true, subtree: true }); }); } });
+    p = await page({ attente: 0, init: () => { let pose = false, vu = false; new MutationObserver((l, o) => { if (!pose && document.head) { pose = true; const s = document.createElement('style'); s.textContent = '.rideau{animation:none!important}'; document.head.appendChild(s); } const r = document.querySelector('.rideau'); if (r) vu = true; else if (vu) { window.retrait = performance.now(); o.disconnect(); } }).observe(document, { childList: true, subtree: true }); } });
     await p.waitForFunction(() => window.retrait, null, { timeout: 9000 }).catch(() => {}); const parti = await p.evaluate(() => Math.round(window.retrait || 0));
     ok('[3] Filet de sécurité à 3,5 s', parti >= 3300 && parti < 6000, 'rideau retiré à ' + parti + ' ms'); await fin(p, 'intro filet');
   });

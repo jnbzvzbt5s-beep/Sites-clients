@@ -112,7 +112,7 @@ SM.module('niveaux',function(){
     enTravaux=true;travaux(z,id,de,n,apres);
   };
   SM.poserNiveau=poser;
-  SM.surBoutique=function(id){courant=id;fermerPanneau();if(id)calque()};
+  SM.surBoutique=function(id){courant=id;fermerPanneau();if(id)calque();else SM.contextes.forEach(function(s){s.demander()})};
   btn.addEventListener('click',function(){if(courant)SM.monterNiveau(courant,SM.niv(courant)+1,'calque')});
   barre.addEventListener('click',function(e){var b=e.target.closest('[data-niv-btn]');if(b&&courant)SM.monterNiveau(courant,+b.getAttribute('data-niv-btn'),'calque')});
   $('[data-calque-cadre]',c).addEventListener('pointerdown',function(){if(panneau)fermerPanneau()});

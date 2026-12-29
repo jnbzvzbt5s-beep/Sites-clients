@@ -120,6 +120,16 @@ html.js .mq-vinyl.joue .v-bras{animation:v-bras 1.4s cubic-bezier(.5,0,.3,1) .5s
 .v-msg{min-height:1.6em;margin-top:10px;font-size:15px;color:var(--jaune)}
 .v-diag .v-genres{margin:20px 0}
 .v-devis{font-family:var(--serif);font-size:28px;line-height:1.25;min-height:3.75em}
+/* tablette : le titre laisse voir la platine entière et le lecteur */
+@container (min-width:701px) and (max-width:1240px){
+  .v-hero{align-items:start}.v-titre{font-size:78px;margin:8px 0 14px}.v-page{padding-top:30px}
+  .v-platine{min-height:540px;margin-top:-10px}.v-lecture{margin-top:18px}
+}
+/* iPad vertical */
+@container (min-width:701px) and (max-width:960px){
+  .v-nav{padding:18px 36px}.v-page{padding-left:36px;padding-right:36px}.v-logo{white-space:nowrap}
+  .v-grille{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 @container (max-width:700px){
   .v-nav{flex-wrap:wrap;padding:14px 16px;gap:8px}
   .v-logo{font-size:22px}

@@ -413,7 +413,7 @@ html.js .faq-r.ouvert{grid-template-rows:1fr}
 .contact-pancarte{grid-column:9/span 4;display:flex;justify-content:center}
 @media (max-width:980px){.contact-texte,.contact-pancarte{grid-column:1/-1}.contact-pancarte{justify-content:flex-start;padding-left:10px}}
 .contact .texte{color:var(--ivoire);font-size:1.12rem}
-.contact-mail{display:inline-block;margin-top:18px;color:var(--cendre);font-size:1.02rem;text-decoration:underline;text-decoration-color:rgba(243,236,225,.3);text-underline-offset:4px;overflow-wrap:anywhere}
+.contact-mail{display:inline-block;margin-top:8px;padding:10px 0;color:var(--cendre);font-size:1.02rem;text-decoration:underline;text-decoration-color:rgba(243,236,225,.3);text-underline-offset:4px;overflow-wrap:anywhere}
 .pancarte{position:relative;width:250px;height:230px;perspective:900px}
 .pancarte-clou{position:absolute;left:50%;top:0;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#D9C9A8,#6F5E44);z-index:2}
 .pancarte-pend{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:50% 6px}

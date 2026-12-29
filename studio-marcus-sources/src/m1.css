@@ -182,6 +182,18 @@ html.js .mq-lenz.joue .l-bb{animation:mq-pose .6s cubic-bezier(.2,.7,.2,1) calc(
 .l-btn.ok{background:#3E6B4A;color:#F5E9DA;box-shadow:none}
 .l-cof-msg{min-height:1.6em;color:#F1D08A;font-size:15px}
 @media (hover:hover) and (pointer:fine){.mq .l-palette button:hover{background:rgba(212,163,90,.14)}.l-onglets button:hover{color:var(--creme)}}
+/* tablette : l'accueil tient dans l'écran, boutons compris */
+@container (min-width:701px) and (max-width:1240px){
+  .l-hero{min-height:600px;padding:20px 56px 36px}.l-hero-txt{padding-top:50px}.l-coupe{padding-top:24px}.l-titre{font-size:88px;margin:12px 0 18px}
+}
+/* iPad vertical : le menu passe sur sa ligne, le bonbon retrouve sa place */
+@container (min-width:701px) and (max-width:960px){
+  .l-nav{flex-wrap:wrap;gap:12px 20px;padding:16px 36px 10px}.l-logo{white-space:nowrap}
+  .mq-lenz .l-onglets{order:9;width:100%;justify-content:space-between}.mq .l-onglets button{white-space:nowrap}
+  .l-hero{grid-template-columns:1fr;padding:24px 36px 40px;gap:20px}.l-hero-txt{padding-top:30px}.l-coupe{padding-top:0}
+  .l-titre{font-size:84px}.l-intro{max-width:34em}
+  .l-coffret{grid-template-columns:1fr 1.05fr;gap:28px;padding:36px 36px 60px}.l-cof-d{padding:22px 18px}
+}
 @container (max-width:700px){
   .l-nav{padding:16px 18px;gap:10px}
   .l-liens{display:none}
@@ -223,7 +235,7 @@ html.js .mq-lenz.joue .l-bb{animation:mq-pose .6s cubic-bezier(.2,.7,.2,1) calc(
   .l-avis{padding:46px 18px 56px}.l-avis li p{font-size:23px}
   .l-boutique{grid-template-columns:1fr;padding:46px 18px 56px;gap:30px}.l-form{padding:22px 18px}
   .l-horaires > div{font-size:15px}
-  .l-coffret{grid-template-columns:1fr;padding:34px 18px 50px;gap:26px}
+  .l-coffret{grid-template-columns:minmax(0,1fr);padding:34px 18px 50px;gap:26px}
   .l-cof-tete .l-h2{font-size:38px}
   .l-cof-d{padding:20px 14px;border-radius:18px}
   .l-reglages{grid-template-columns:1fr}

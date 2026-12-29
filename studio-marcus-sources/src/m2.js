@@ -36,7 +36,7 @@ SM.mq.becker={
     var S=this.SAISON.ete;
     this.v={h:2,px:0,py:0,def:0,neige:0,feuil:1,a:S[0].slice(),b:S[1].slice(),s:S[2].slice()};
     this.c={h:2,px:0,py:0,def:0,s:S,auto:true,t:0};
-    this.ciel=SM.sceneMq(root,'[data-b-ciel]','vallee',{desNiv:2,pixels:4.2e5,pixelsPhoto:1.3e6,min:.4,uniformes:function(set,t,dt){
+    this.ciel=SM.sceneMq(root,'[data-b-ciel]','vallee',{desNiv:2,pixels:4.2e5,pixelsPhoto:2e6,min:.5,uniformes:function(set,t,dt){
       var v=self.v,c=self.c,V=SM.vers,i;
       if(c.auto&&SM.niv('becker')>1&&!SM.reduit()){c.t+=dt;c.h=1.95-.95*Math.sin(c.t*.21);self.curseur()}
       V(v,'h',c.h,dt,3);V(v,'px',c.px,dt,3);V(v,'py',c.py,dt,3);V(v,'def',c.def,dt,8);V(v,'neige',c.s[3],dt,1.6);V(v,'feuil',c.s[4],dt,1.6);

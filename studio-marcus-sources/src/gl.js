@@ -4,11 +4,12 @@ SM.glOk=(function(){var r=null;return function(){if(r!==null)return r;try{var c=
 /* o : {uniformes(set,t,dt), pixels (plafond), dprMax, min (échelle mini), textures:{nom:canvas}, vie:bool} */
 SM.scene=function(cv,nom,o){
   o=o||{};
-  var gl,lx=null,prog,loc={},s={vit:false,pret:false,mort:false,vis:!('IntersectionObserver' in window),libre:false,jusqua:0,ech:1,t:0},tx={},derniere=0,ema=16,compte=0,plafond=1,rAF=0,demande=true,saut=0,bouge=false;
+  var gl,lx=null,prog,loc={},s={vit:false,pret:false,mort:false,vis:!('IntersectionObserver' in window),libre:false,jusqua:0,ech:1,t:0},tx={},derniere=0,ema=16,compte=0,plafond=o.max||1.3,rAF=0,demande=true,saut=0,bouge=false;
   var boite=cv.parentNode;s.boite=boite;
   function rate(){s.mort=true;boite&&boite.classList.add('sans-gl');boite&&boite.classList.remove('avec-gl')}
   s.sain=function(){return s.pret&&!s.mort};
-  function vif(){return s.vis&&!D.hidden&&(s.vit||performance.now()<s.jusqua)}
+  // rien ne tourne derrière une boutique ouverte en plein écran
+  function vif(){return s.vis&&!D.hidden&&(!SM.calqueMq||SM.calqueMq.contains(cv))&&(s.vit||performance.now()<s.jusqua)}
   if(!SM.glOk()||SM.sansGl){rate();s.demander=s.vivre=s.texture=s.demarrer=s.animer=s.liberer=s.photo=function(){};return s}
   function shader(type,src){var h=gl.createShader(type);gl.shaderSource(h,src);gl.compileShader(h);return h}
   var ext=null,vs,fs;
@@ -57,8 +58,9 @@ SM.scene=function(cv,nom,o){
   };
   function taille(){
     var r=cv.getBoundingClientRect(),w=r.width,h=r.height;if(w<2||h<2)return false;
-    var v=s.vit||performance.now()<s.jusqua,d=Math.min(window.devicePixelRatio||1,o.dprMax||1.75)*(v?s.ech:Math.sqrt(s.ech)),max=v?(o.pixels||6e5):(o.pixelsPhoto||1.4e6);
-    var W=w*d,H=h*d,k=Math.sqrt(Math.min(1,max/(W*H)));W=Math.max(8,Math.round(W*k));H=Math.max(8,Math.round(H*k));
+    // l'échelle s'applique après le plafond : c'est elle qui allège les grandes scènes sur un appareil lent
+    var v=s.vit||performance.now()<s.jusqua,dr=window.devicePixelRatio||1,d=Math.min(dr,o.dprMax||1.75),max=v?(o.pixels||6e5):(o.pixelsPhoto||1.4e6);
+    var k=Math.min(d,Math.sqrt(max/(w*h)))*(v?s.ech:Math.sqrt(s.ech));k=Math.min(k,dr);var W=Math.max(8,Math.round(w*k)),H=Math.max(8,Math.round(h*k));
     if(Math.abs(cv.width-W)>1||Math.abs(cv.height-H)>1){cv.width=W;cv.height=H}
     return true;
   }
@@ -67,8 +69,8 @@ SM.scene=function(cv,nom,o){
     var dt=derniere?Math.min(100,t-derniere):16;derniere=t;
     if(vif()){
       // définition adaptative : on vise 40 images par seconde au moins
-      if(dt<90){ema+=(dt-ema)*.08;compte++}
-      if(compte>24&&ema>26&&s.ech>(o.min||.34)){plafond=s.ech*.86;s.ech=Math.max(o.min||.34,s.ech*.78);compte=0;ema=20}
+      ema+=(dt-ema)*(dt>60?.16:.08);compte++;
+      if((compte>24&&ema>26||compte>4&&ema>52)&&s.ech>(o.min||.34)){plafond=s.ech*.86;s.ech=Math.max(o.min||.34,s.ech*(ema>52?.58:.78));compte=0;ema=20}
       else if(compte>160&&ema<17.6&&s.ech<plafond){s.ech=Math.min(plafond,s.ech*1.12);compte=0}
       // appareil très lent : une image sur deux ou trois, la page garde la priorité
       if(s.ech<=(o.min||.34)&&ema>44){saut=(saut+1)%3;if(saut){lancer();return}}
