@@ -3,6 +3,8 @@
 var $=function(s,r){return (r||document).querySelector(s)},L=[],t0=0,id=new URLSearchParams(location.search).get('m');
 var ease=function(u){return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2},sort=function(u){return 1-Math.pow(1-u,3)},rebond=function(u){var c=1.2;return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2)};
 var R=window.R={journal:[],fini:false,pret:false,id:id};
+/* ?ecran=1 : l'écran du téléphone seul, plein cadre, pour le glisser dans un autre film */
+var ECRAN=/ecran=1/.test(location.search);if(ECRAN){var st=document.createElement('style');st.textContent='html,body{height:1080px!important}.plateau>:not(.tel),.coque,.eclat{display:none!important}.ecran{border-radius:0!important}';document.head.appendChild(st)}
 function maint(){return performance.now()-t0}
 R.maint=maint;
 R.son=function(n,p){R.journal.push(Object.assign({t:Math.round(maint()*10)/10,n:n},p||{}))};
@@ -18,6 +20,7 @@ R.mesure=function(n,mini){return attends(R.cale((n||1)*R.parMesure,mini)-maint()
 var tel=$('.tel'),cam={z:1,but:1,x:195,y:390,d:0,b:0},HAUT=148,G=90.5;
 function poseCam(){
   var z=cam.z*(1+cam.b),w=359*z,mx=Math.max(0,(w-505)/2),dx=270-w/2+Math.max(-mx,Math.min(mx,(195-cam.x)*.920513*z));
+  if(ECRAN){tel.style.transform='scale('+540/359+')';return}
   tel.style.transform='translate('+dx.toFixed(2)+'px,'+(HAUT+cam.d-(z-cam.z)*300).toFixed(2)+'px) scale('+z.toFixed(4)+')';
   $('.voile-b').style.opacity=Math.max(0,Math.min(1,(cam.z-1)/.08));
 }

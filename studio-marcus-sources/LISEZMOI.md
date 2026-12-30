@@ -86,3 +86,19 @@ bash video/film.sh lenz                                # tournage, son, montage 
 ```
 
 Le tournage prend trois à quatre minutes par film. Les fichiers MP4 ne sont pas dans le dépôt, ils sont lourds et se refont.
+
+## Le film « Ouvert jour et nuit » (dossier `film/`)
+
+Un dessin animé vertical de 42 secondes qui donne envie d'avoir un site : le soir, le rideau tombe, un client cherche la boutique et ne trouve rien ; puis la vitrine passe dans le téléphone et travaille pendant que le commerçant dort. Tout est dessiné par le code, sans modèle 3D ni image achetée. Les écrans des six boutiques sont filmés dans la vraie page.
+
+- `film.js` : les scènes et leur minutage. L'image ne dépend que du temps, on peut donc rendre n'importe quel instant, dans n'importe quel ordre.
+- `boutique.js`, `gens.js`, `objets.js` : la rue et sa lumière, les personnages et le chat, les petits objets. `outils.js` : le dessin et les titres.
+- `son.py` : la musique (120 à la noire, une mesure toutes les deux secondes) et les bruitages, posés aux mêmes instants que l'image.
+- `regarde.py` : le contrôle du MP4 fini (teintes bleues, images noires ou figées, son calé sur l'image).
+
+```
+bash film/clips.sh                                     # les écrans des six boutiques (après une modification du site)
+node film/rend.js vue 3.2 16 38                        # regarder quelques instants en grand
+for k in 1 2 3 4; do node film/rend.js images 0 42 $k/4 & done; wait
+python3 film/son.py && bash film/monte.sh && python3 film/regarde.py
+```
