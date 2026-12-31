@@ -102,3 +102,19 @@ node film/rend.js vue 3.2 16 38                        # regarder quelques insta
 for k in 1 2 3 4; do node film/rend.js images 0 42 $k/4 & done; wait
 python3 film/son.py && bash film/monte.sh && python3 film/regarde.py
 ```
+
+### Le film « Vos excuses ? » (même dossier)
+
+25,6 secondes à 150 à la noire, un temps toutes les 24 images. Le ton est frontal : le concurrent encaisse, puis trois excuses sont brisées par trois faits de l'offre. Les prix et les délais affichés sont ceux du site ; s'ils changent, il faut les changer dans `poing.js`.
+
+- `poing.js` : les scènes, l'écran qui se casse (`eclats`), le flou de mouvement (dix instants par image pendant les coups).
+- `poing-son.py` : guitares saturées, percussions et bruitages ; `sons.py` : les bruits communs aux deux films.
+- `anton.woff2` : la police Anton, licence SIL OFL (`anton-licence.txt`). Ses accents touchent les capitales : `ligne()` les redessine plus haut.
+
+```
+FILM=poing node film/rend.js vue 0 10.5 19             # regarder quelques instants
+for k in 1 2 3 4; do FILM=poing node film/rend.js images 0 25.6 $k/4 & done; wait
+python3 film/poing-son.py && FILM=poing bash film/monte.sh && FILM=poing python3 film/regarde.py
+```
+
+`python3 film/eclairs.py` (ou `FILM=poing`) compte les éclairs : au-delà de trois par seconde, une vidéo peut déclencher une crise d'épilepsie. La mesure est approchée ; la relancer après tout changement de rythme, de tremblement ou de couleur de fond.

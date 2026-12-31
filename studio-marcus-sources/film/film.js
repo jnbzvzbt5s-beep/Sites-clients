@@ -3,7 +3,10 @@ const DUREE=42;
 window.FILM={async prepare(e){this.e=e;const c=document.getElementById('c');c.width=W*e;c.height=H*e;this.c=c;g=c.getContext('2d',{willReadFrequently:true});
   await Promise.all(["400 80px 'Instrument Serif'","500 40px 'Instrument Sans'","600 40px 'Instrument Sans'","700 40px 'Instrument Sans'"].map(f=>document.fonts.load(f,'Éà€')));
   const im=new Image();im.src='/logo/complet-q.png';await im.decode();this.logo=im},
- async image(t,q){g=this.c.getContext('2d');g.setTransform(this.e,0,0,this.e,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.filter='none';await dessine(t);return this.c.toDataURL('image/jpeg',q||.9)}};
+ /* la foule de téléphones va si vite qu'elle clignoterait : douze instants fondus par image */
+ async image(t,q){const n=t>=17&&t<18&&this.e>=.5?12:1,x=this.c.getContext('2d');let A;if(n>1){A=this.acc||(this.acc=document.createElement('canvas'));A.width=this.c.width;A.height=this.c.height}
+  for(let i=0;i<n;i++){g=x;g.setTransform(this.e,0,0,this.e,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.filter='none';await dessine(t+i/n*.98/60);if(A){const a=A.getContext('2d');a.globalAlpha=1/(i+1);a.drawImage(this.c,0,0)}}
+  return (A||this.c).toDataURL('image/jpeg',q||.9)}};
 const _im=new Map();async function vue(id,n){const k=id+n;if(_im.has(k))return _im.get(k);const r=await fetch('/clips/'+id+'/'+String(n).padStart(4,'0')+'.jpg');if(!r.ok)throw new Error('image absente '+k);const b=await createImageBitmap(await r.blob());_im.set(k,b);if(_im.size>14){const p=_im.keys().next().value;_im.get(p).close();_im.delete(p)}return b}
 const secousse=(t,t0,a,d=.45)=>{if(t<t0||t>t0+d)return [0,0];const u=1-(t-t0)/d;return [Math.sin(t*92)*a*u*u,Math.cos(t*77)*a*u*u]};
 const ombre='rgba(30,8,14,.55)';
@@ -89,11 +92,11 @@ function eveil(t){
     if(t<16.4)for(let i=0;i<64;i++){const q=t-14-ha(i)*.12;if(q<0)continue;const a=-PI/2+(ha(i*3)-.5)*2.5,v=900+ha(i*7)*1300,x=540+Math.cos(a)*v*(1-Math.exp(-q*1.9))/1.9*1.5,y=1250+Math.sin(a)*v*(1-Math.exp(-q*1.9))/1.9*1.6+q*q*190;en(x+Math.sin(q*4+i)*22,y,.55+ha(i*5)*.9,q*(2+ha(i)*4)+i,()=>{g.globalAlpha=(1-seg(t,15.9,16.4))*lin(1,1-seg(y,60,120)*(1-seg(y,500,600)),seg(t,14.35,14.6));if(i%4)feuille(-20,0,44,0,['#FF8FA3','#FFD27A','#FFF1D8','#F2647A'][i%4]);else fleur(0,0,20,['#FF8FA3','#FFC23F'][i%8?1:0])})}
   }else{
     /* la foule de téléphones */
-    decorCorail(1);const a=io(seg(t,17,17.55)),b=inn(seg(t,17.6,18)),z=lin(lin(1,.31,a),1.12,b),cx=lin(0,0,b),cy=0;rayons(540,1170,20,'#FFE2A0',.13,t*.16);
-    g.save();g.translate(540,lin(1170,1120,a));g.scale(z,z);g.rotate(-.05*a*(1-b));for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++){const n=i===0&&j===0?0:Math.floor(ha(i*7+j*31+3)*6.99),X=i*640+(j%2?320:0),Y2=j*1190,dd=Math.hypot(i,j),k=dd?back(seg(t,17.02+dd*.05,17.4+dd*.05),1.4):1;if(k<=0)continue;en(X-(j%2?320:0)*(i===0&&j===0?1:0),Y2+Math.sin(t*5+dd*1.2)*14*a,k,0,()=>g.drawImage(telTheme(n),-320,-590))}g.restore();
-    const vo=g.createLinearGradient(0,0,0,640);vo.addColorStop(0,al('#7A1E3C',.985));vo.addColorStop(.76,al('#8E2A42',.97));vo.addColorStop(1,al('#8E2A42',0));g.save();g.globalAlpha=seg(t,17.0,17.1)*(1-seg(t,17.72,17.95));g.fillStyle=vo;g.fillRect(0,0,W,640);g.restore();
+    decorCorail(1);const a=io2(seg(t,16.96,18.04)),b=0,z=lin(1,.66,a),cx=lin(0,0,b),cy=0;rayons(540,1170,20,'#FFE2A0',.13,t*.16);
+    g.save();g.translate(540,lin(1170,1120,a));g.scale(z,z);g.rotate(-.05*a*(1-b));for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++){const n=i===0&&j===0?0:Math.floor(ha(i*7+j*31+3)*6.99),X=i*640+(j%2?320:0),Y2=j*1190,dd=Math.hypot(i,j),k=dd?lin(.7,1,out(seg(t,17.02,17.34))):1,op=dd?.8*io2(seg(t,17.16,17.66)):1;if(op<=0)continue;g.globalAlpha=op;en(X-(j%2?320:0)*(i===0&&j===0?1:0),Y2+Math.sin(t*5+dd*1.2)*14*a,k,0,()=>g.drawImage(telTheme(n),-320,-590))}g.restore();
+    const vo=g.createLinearGradient(0,0,0,640);vo.addColorStop(0,al('#7A1E3C',.985));vo.addColorStop(.76,al('#8E2A42',.97));vo.addColorStop(1,al('#8E2A42',0));g.save();g.globalAlpha=seg(t,17.0,17.28);g.fillStyle=vo;g.fillRect(0,0,W,640);g.restore();
   }
-  mots('Votre vitrine,',540,300,t,14.55,17.46,{s:150,om:ombre});mots('dans toutes les poches.',540,430,t,16.02,17.46,{s:118,om:ombre});
+  mots('Votre vitrine,',540,300,t,14.55,17.9,{s:150,om:ombre});mots('dans toutes les poches.',540,430,t,16.02,17.9,{s:118,om:ombre});
 }
 function doigt(x,y,s,o,onde=0){if(o<=0)return;g.save();g.globalAlpha=o;if(onde>0&&onde<1){rond(x,y,40+onde*90);trait(al('#FFFFFF',(1-onde)*.9),9*(1-onde)+1)}g.shadowColor='rgba(40,10,8,.5)';g.shadowBlur=26;g.shadowOffsetY=10;rond(x,y,42*s,'#FFF7EA');g.restore();g.save();g.globalAlpha=o;rond(x,y,42*s);trait('rgba(60,24,14,.35)',3);g.restore()}
 /* ---- 5. Six boutiques, six verbes ---- */
