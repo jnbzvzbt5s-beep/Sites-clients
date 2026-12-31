@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Al Taglio, trois sites par Studio Marcus</title>
+<meta name="claude:search" content="Démonstration de trois sites web pour Al Taglio, une pizzeria à la part, rue des Bains à Luxembourg. On choisit Vitrine, Vitrine Pro ou Sur-mesure, puis on visite le site : carte de 25 pizzas, photos, horaires, pizza à couper, commande à emporter et réservation. Aux couleurs du drapeau italien, vert, blanc et rouge.">
 <meta name="robots" content="noindex">
 {{icone}}
 <style>
@@ -43,11 +44,11 @@ h1,h2,p{margin:0}h1,h2{font-family:Abril,Didot,Georgia,serif;font-weight:400;lin
 <script>
 const F = JSON.parse(document.getElementById('fichiers').textContent), site = document.querySelector('.site'), cadre = document.querySelector('.cadre'), page = [document.querySelector('.tete'), document.querySelector('.choix')];
 const NOMS = { vitrine: 'Vitrine', 'vitrine-pro': 'Vitrine Pro', 'sur-mesure': 'Sur-mesure' }; let depuis = null;
-for (const [n, p] of [['Abril', 'abril-fatface-latin-400-normal'], ['Figtree', 'figtree-latin-wght-normal']]) try { new FontFace(n, `url(${F.medias['polices/' + p + '.woff2']})`, { weight: n === 'Figtree' ? '300 900' : '400' }).load().then(f => document.fonts.add(f), () => { }); } catch { }
+for (const [n, p] of [['Abril', 'abril-fatface-latin-400-normal'], ['Figtree', 'figtree-latin-wght-normal']]) try { new FontFace(n, `url(${F.dossiers ? 'polices/' + p + '.woff2' : F.medias['polices/' + p + '.woff2']})`, { weight: n === 'Figtree' ? '300 900' : '400' }).load().then(f => document.fonts.add(f), () => { }); } catch { }
 /* chaque site est rangé une fois, ses images aussi ; on les assemble au moment de l'ouvrir */
 function ouvrir(s) {
   const f = document.createElement('iframe'); f.title = 'Site ' + NOMS[s]; f.allow = 'clipboard-write';
-  f.srcdoc = F.sites[s].replace(/@@([\w/.-]+)@@/g, (_, k) => F.medias[k]).replace('@@RECHERCHE', () => encodeURI(location.search));
+  if (F.dossiers) f.src = s + '/index.html' + location.search; else f.srcdoc = F.sites[s].replace(/@@([\w/.-]+)@@/g, (_, k) => F.medias[k]).replace('@@RECHERCHE', () => encodeURI(location.search));
   cadre.replaceChildren(f); site.hidden = false; page.forEach(e => e.inert = true); site.querySelectorAll('[data-ouvrir]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ouvrir === s)); document.title = 'Al Taglio, ' + NOMS[s];
 }
 function fermer() { site.hidden = true; cadre.replaceChildren(); page.forEach(e => e.inert = false); document.title = 'Al Taglio, trois sites par Studio Marcus'; depuis?.focus({ preventScroll: true }); }

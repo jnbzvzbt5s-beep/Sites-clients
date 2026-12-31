@@ -2655,6 +2655,15 @@ async function copier(texte) {
 }
 const memoire = { lire(k) { try { return JSON.parse(localStorage.getItem('altaglio.' + k)); } catch { return null; } }, ecrire(k, v) { try { localStorage.setItem('altaglio.' + k, JSON.stringify(v)); } catch { } } };
 const calme = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* en démonstration, on montre le SMS au lieu d'écrire au vrai restaurant */
+function envoyerSms(txt) {
+  if (!APERCU) { location.href = sms(txt); return; }
+  const d = document.createElement('dialog'); d.setAttribute('aria-label', 'SMS de démonstration');
+  d.style.cssText = 'border:0;border-radius:16px;padding:24px;width:min(440px,92vw);max-height:88dvh;overflow:auto;background:#fff;color:#17191A;font:400 17px/1.45 inherit';
+  d.innerHTML = `<p style="font-weight:700;font-size:20px;line-height:1.25">Voici le SMS que le restaurant recevra</p><pre style="font:500 16px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;margin:16px 0;padding:16px;border-radius:14px;background:#EEF1F1;color:#17191A">${esc(txt)}</pre><p>Démonstration : rien n’est envoyé. Une fois le site en ligne, ce texte s’ouvre dans Messages, prêt à partir.</p><button style="margin-top:18px;min-height:50px;width:100%;border-radius:10px;background:#17191A;color:#fff;font-weight:700">Compris</button>`;
+  document.body.append(d); d.addEventListener('close', () => d.remove()); d.querySelector('button').onclick = () => d.close(); d.showModal();
+}
+if (typeof APERCU !== 'undefined' && APERCU) document.addEventListener('click', e => { const a = e.target.closest?.('a[href^="sms:"]'); if (a) { e.preventDefault(); envoyerSms(decodeURIComponent(a.getAttribute('href').split('body=')[1] || '')); } });
 /* PIZZAS_RENDUES : les 25 illustrations sont utilisées */
 /* ---------- réglages à valider avec le restaurant ---------- */
 const REGLAGES = {
@@ -2830,7 +2839,7 @@ cmd.addEventListener('input', e => { if (e.target.name === 'service') { S.servic
 const tactile = () => matchMedia('(pointer:coarse)').matches || /iPhone|iPad|Android/i.test(navigator.userAgent);
 cmd.onsubmit = e => {
   e.preventDefault(); peindreQuand(); const f = cmd.elements, al = $('[data-alerte]'), m = !f.nom.value.trim() ? ['nom', 'manque_nom'] : S.service === 'livraison' && !f.adresse.value.trim() ? ['adresse', 'manque_adr'] : null; al.hidden = !m; if (m) { al.textContent = T(m[1]); f[m[0]].focus(); return; }
-  const txt = message(); memoire.ecrire('derniere', boite); if (tactile()) { envoye = true; peindreEnvoye(txt); peindreBoite(); location.href = sms(txt); } else qr(txt, () => { envoye = true; peindreEnvoye(txt); peindreBoite(); });
+  const txt = message(); memoire.ecrire('derniere', boite); if (tactile()) { envoye = true; peindreEnvoye(txt); peindreBoite(); envoyerSms(txt); } else qr(txt, () => { envoye = true; peindreEnvoye(txt); peindreBoite(); });
 };
 function peindreEnvoye(txt) { const z = $('[data-envoye]'); z.innerHTML = `<h3>${T('env_t')}</h3><p>${T('env_p')}</p><p class="deux"><a class="btn plein" href="${esc(sms(txt))}">${T('env_re')}</a>${REGLAGES.whatsapp ? `<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${LIEU.tel.slice(1)}?text=${encodeURIComponent(txt)}">WhatsApp</a>` : ''}<a class="btn" href="${LIENS.tel}">${$S('tel')}${LIEU.telAffiche}</a></p><p class="deux"><button class="lien" data-modifier>${T('env_mod')}</button><button class="lien" data-vider>${T('env_vider')}</button></p>`; }
 $('[data-envoye]').onclick = e => { if (e.target.closest('[data-modifier]')) { envoye = false; peindreBoite(); } if (e.target.closest('[data-vider]')) { boite = []; envoye = false; memoire.ecrire('boite', boite); peindreBoite(); peindrePlanches(); if (!large.matches) panier.close(); } };
@@ -2864,7 +2873,7 @@ function peindreResa() {
 resa.addEventListener('input', e => { const { name, value } = e.target; if (name === 'nom') { $('[data-alerte-resa]').hidden = true; return; } R[name] = +value; if (name === 'j') { peindreResa(); $('[name=j]', resa).focus(); } });
 resa.onsubmit = e => {
   e.preventDefault(); const n = resa.elements.nom.value.trim(), al = $('[data-alerte-resa]'); al.hidden = !!n; if (!n) { al.textContent = T('manque_nom_r'); resa.elements.nom.focus(); return; }
-  const txt = `Bonjour Al Taglio, je voudrais réserver une table pour ${POLI.fr(R.p)}, ${quandFr(R.j, R.h)}, au nom de ${n}. Merci de me confirmer.${LANGUE !== 'fr' ? '\nLangue du client : ' + { en: 'anglais', de: 'allemand', pt: 'portugais' }[LANGUE] : ''}`.replaceAll(NB, ' '); tactile() ? location.href = sms(txt) : qr(txt);
+  const txt = `Bonjour Al Taglio, je voudrais réserver une table pour ${POLI.fr(R.p)}, ${quandFr(R.j, R.h)}, au nom de ${n}. Merci de me confirmer.${LANGUE !== 'fr' ? '\nLangue du client : ' + { en: 'anglais', de: 'allemand', pt: 'portugais' }[LANGUE] : ''}`.replaceAll(NB, ' '); tactile() ? envoyerSms(txt) : qr(txt);
 };
 
 /* ---------- état, langue, démarrage ---------- */

@@ -169,6 +169,15 @@ async function copier(texte) {
 }
 const memoire = { lire(k) { try { return JSON.parse(localStorage.getItem('altaglio.' + k)); } catch { return null; } }, ecrire(k, v) { try { localStorage.setItem('altaglio.' + k, JSON.stringify(v)); } catch { } } };
 const calme = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* en démonstration, on montre le SMS au lieu d'écrire au vrai restaurant */
+function envoyerSms(txt) {
+  if (!APERCU) { location.href = sms(txt); return; }
+  const d = document.createElement('dialog'); d.setAttribute('aria-label', 'SMS de démonstration');
+  d.style.cssText = 'border:0;border-radius:16px;padding:24px;width:min(440px,92vw);max-height:88dvh;overflow:auto;background:#fff;color:#17191A;font:400 17px/1.45 inherit';
+  d.innerHTML = `<p style="font-weight:700;font-size:20px;line-height:1.25">Voici le SMS que le restaurant recevra</p><pre style="font:500 16px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;margin:16px 0;padding:16px;border-radius:14px;background:#EEF1F1;color:#17191A">${esc(txt)}</pre><p>Démonstration : rien n’est envoyé. Une fois le site en ligne, ce texte s’ouvre dans Messages, prêt à partir.</p><button style="margin-top:18px;min-height:50px;width:100%;border-radius:10px;background:#17191A;color:#fff;font-weight:700">Compris</button>`;
+  document.body.append(d); d.addEventListener('close', () => d.remove()); d.querySelector('button').onclick = () => d.close(); d.showModal();
+}
+if (typeof APERCU !== 'undefined' && APERCU) document.addEventListener('click', e => { const a = e.target.closest?.('a[href^="sms:"]'); if (a) { e.preventDefault(); envoyerSms(decodeURIComponent(a.getAttribute('href').split('body=')[1] || '')); } });
 /* Collez ici de vrais avis Google (avec l'accord de leurs auteurs) : { nom: 'Prénom N.', note: 5, texte: '…' }. Tant que la liste est vide, le bloc invite à en laisser un. */
 const AVIS = [];
 /* PIZZAS_RENDUES : les 25 illustrations sont utilisées */
@@ -318,7 +327,7 @@ form.onsubmit = async e => {
   if (!enLigne) { retour.textContent = L('Ceci est un aperçu : le message n’est pas parti. Une fois le site en ligne, il arrivera par e-mail.', 'This is a preview: nothing was sent. Once the site is live, messages arrive by email.'); return; }
   retour.textContent = L('Envoi…', 'Sending…'); try { const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() }); if (!r.ok) throw 0; form.reset(); retour.textContent = L('Message envoyé. Nous vous répondons dès que possible.', 'Message sent. We will reply as soon as we can.'); } catch { retour.innerHTML = L(`Le message n’est pas parti. Envoyez-le par SMS ou appelez le <a href="${LIENS.tel}">${LIEU.telAffiche}</a>.`, `Your message was not sent. Text us or call <a href="${LIENS.tel}">${LIEU.telAffiche}</a>.`); }
 };
-$('[data-sms]').onclick = () => { if (verifier(['message'])) location.href = sms(form.elements.message.value.trim() + (form.elements.nom.value.trim() ? '\n' + form.elements.nom.value.trim() : '')); };
+$('[data-sms]').onclick = () => { if (verifier(['message'])) envoyerSms(form.elements.message.value.trim() + (form.elements.nom.value.trim() ? '\n' + form.elements.nom.value.trim() : '')); };
 
 /* ---------- langue et démarrage ---------- */
 function langue(l) {

@@ -147,7 +147,7 @@ form.onsubmit = async e => {
   if (!enLigne) { retour.textContent = L('Ceci est un aperçu : le message n’est pas parti. Une fois le site en ligne, il arrivera par e-mail.', 'This is a preview: nothing was sent. Once the site is live, messages arrive by email.'); return; }
   retour.textContent = L('Envoi…', 'Sending…'); try { const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() }); if (!r.ok) throw 0; form.reset(); retour.textContent = L('Message envoyé. Nous vous répondons dès que possible.', 'Message sent. We will reply as soon as we can.'); } catch { retour.innerHTML = L(`Le message n’est pas parti. Envoyez-le par SMS ou appelez le <a href="${LIENS.tel}">${LIEU.telAffiche}</a>.`, `Your message was not sent. Text us or call <a href="${LIENS.tel}">${LIEU.telAffiche}</a>.`); }
 };
-$('[data-sms]').onclick = () => { if (verifier(['message'])) location.href = sms(form.elements.message.value.trim() + (form.elements.nom.value.trim() ? '\n' + form.elements.nom.value.trim() : '')); };
+$('[data-sms]').onclick = () => { if (verifier(['message'])) envoyerSms(form.elements.message.value.trim() + (form.elements.nom.value.trim() ? '\n' + form.elements.nom.value.trim() : '')); };
 
 /* ---------- langue et démarrage ---------- */
 function langue(l) {

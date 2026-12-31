@@ -22,6 +22,10 @@ Puis reconstruire : `node outils/construire.mjs`. Si une image change, lancer d'
 
 Déposer le contenu du dossier choisi sur l'hébergement. Sur Netlify, le formulaire de la Vitrine Pro est reconnu tout seul ; l'adresse qui reçoit les messages se règle dans Forms, puis Notifications.
 
+## Montrer les sites par un lien
+
+`LIEN=/chemin/du/dossier node outils/construire.mjs` prépare la démonstration : un accueil et les trois sites en pleine qualité. Les SMS s'y affichent à l'écran, rien ne part au restaurant.
+
 ## Voir le site à une autre heure
 
 Ajouter `?maintenant=2027-01-02T01:30` à l'adresse (heure de Luxembourg).

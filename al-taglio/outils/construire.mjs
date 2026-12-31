@@ -30,6 +30,8 @@ for (const s of sites) {
     let h = fini; if (g.titre) h = h.replace(/<title>[^<]*/, '<title>' + g.titre).replace(/(<meta name="description" content=")[^"]*/, '$1' + g.desc).replace('class="active"', '').replace(`data-page="${k}"`, `data-page="${k}" class="active"`);
     fs.writeFileSync(path.join(D, g.fichier), h);
   }
+  // 1 bis. LIEN=<dossier> : la démonstration à ouvrir par un lien, images en pleine qualité (rien n'est envoyé au restaurant)
+  if (process.env.LIEN) { const L = path.join(process.env.LIEN, s); fs.cpSync(D, L, { recursive: true }); for (const f of fs.readdirSync(L)) if (f.endsWith('.html') && f !== 'index.html') fs.rmSync(path.join(L, f)); fs.writeFileSync(path.join(L, 'script.js'), "const APERCU = true, IMG = p => 'img/' + p + '.webp';\n" + js); }
   // 2. aperçu en un fichier : chaque image n'est encodée qu'une fois
   const table = {}; for (const i of imgs) if (!css.includes('img/' + i) || html.includes('img/' + i) || js.includes(i.replace('.webp', ''))) table[i.replace('.webp', '')] = uri('img/' + i);
   const css1 = css.replace(/url\(["']?(img\/[\w/-]+\.webp|polices\/[\w-]+\.woff2)["']?\)/g, (_, f) => `url(${uri(f)})`);
@@ -51,4 +53,8 @@ if (Object.keys(D3.sites).length === 3) {
   for (const p of ['abril-fatface-latin-400-normal', 'figtree-latin-wght-normal']) D3.medias[`polices/${p}.woff2`] ??= uri(`polices/${p}.woff2`);
   const v = { icone: `<link rel="icon" href="${icone}">`, logo: `<symbol id="logo" viewBox="10 10 970 630">${logo.replace(/^<svg[^>]*>|<\/svg>$/g, '')}</symbol>`, fichiers: JSON.stringify(D3).replace(/</g, '\\u003c') };
   const un = lire('accueil/index.html').replace(/\{\{([\w-]+)\}\}/g, (m, k) => k.startsWith('cap_') ? uri(`accueil/${k.slice(4)}.webp`) : v[k] ?? m); fs.writeFileSync(path.join(R, 'index.html'), un); console.log('index.html, trois sites,', Math.round(un.length / 1024), 'Ko');
+  if (process.env.LIEN) {
+    const L = process.env.LIEN; fs.cpSync(path.join(S, 'accueil'), path.join(L, 'accueil'), { recursive: true, filter: f => !f.endsWith('.html') }); fs.mkdirSync(path.join(L, 'polices'), { recursive: true }); for (const p of ['abril-fatface-latin-400-normal', 'figtree-latin-wght-normal']) fs.copyFileSync(path.join(S, 'polices', p + '.woff2'), path.join(L, 'polices', p + '.woff2'));
+    fs.writeFileSync(path.join(L, 'index.html'), lire('accueil/index.html').replace(/\{\{([\w-]+)\}\}/g, (m, k) => k.startsWith('cap_') ? `accueil/${k.slice(4)}.webp` : k === 'fichiers' ? '{"dossiers":true}' : v[k] ?? m));
+  }
 }
