@@ -117,4 +117,20 @@ for k in 1 2 3 4; do FILM=poing node film/rend.js images 0 25.6 $k/4 & done; wai
 python3 film/poing-son.py && FILM=poing bash film/monte.sh && FILM=poing python3 film/regarde.py
 ```
 
-`python3 film/eclairs.py` (ou `FILM=poing`) compte les éclairs : au-delà de trois par seconde, une vidéo peut déclencher une crise d'épilepsie. La mesure est approchée ; la relancer après tout changement de rythme, de tremblement ou de couleur de fond.
+### Le film « Le phare » (même dossier)
+
+43,2 secondes à 75 à la noire, une mesure toutes les 3,2 secondes ; chaque scène commence sur une mesure et le phare balaie la caméra au même moment. Le bleu domine dans ce film seulement : la page, elle, n'en contient pas. Le film explique d'abord pourquoi il faut un site ; Studio Marcus n'apparaît qu'à 38,4 secondes.
+
+- `mer.js` : le décor (mer, ciel, phare, barques, faisceaux, vagues qui recouvrent l'écran).
+- `phare.js` : les onze scènes et leur minutage.
+- `phare-son.py` : le thème en ré mineur dans le noir, en ré majeur quand la lampe s'allume (14,4 s), et les bruits de la mer.
+
+```
+FILM=phare node film/rend.js vue 1.5 14.9 21.4 42      # regarder quelques instants
+for k in 1 2 3 4; do FILM=phare node film/rend.js images 0 43.2 $k/4 & done; wait
+python3 film/phare-son.py && FILM=phare bash film/monte.sh && FILM=phare python3 film/regarde.py
+```
+
+### Les éclairs
+
+`python3 film/eclairs.py` (ou `python3 film/eclairs.py film/phare.mp4`) compte les éclairs : au-delà de trois par seconde, une vidéo peut déclencher une crise d'épilepsie. La mesure est approchée ; la relancer après tout changement de rythme, de tremblement ou de couleur de fond.
