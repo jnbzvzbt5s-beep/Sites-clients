@@ -3,42 +3,107 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Al Taglio, commander une pizza à la part à Luxembourg</title>
-<meta name="description" content="Choisissez vos parts, composez votre maxi trois goûts et envoyez la commande au comptoir d’Al Taglio, 28 rue des Bains à Luxembourg. Réservation de table, retrait à l’heure choisie.">
-<meta name="theme-color" content="#23282B">
-<meta property="og:title" content="Al Taglio, le comptoir en ligne"><meta property="og:type" content="website">
+<title>Al Taglio, pizza à la part à Luxembourg : commander et réserver</title>
+<meta name="description" content="Faites tourner les 25 pizzas d’Al Taglio, voyez chaque ingrédient, composez votre boîte à la part et commandez. Réservation de table, 28 rue des Bains à Luxembourg.">
+<meta name="theme-color" content="#12813F">
+<meta property="og:title" content="Al Taglio, pizza à la part à Luxembourg"><meta property="og:type" content="website">
 {{ld}}
 <!--STYLE-->
 </head>
 <body>
 {{symboles}}
-<noscript><p style="padding:24px;font-size:18px">Al Taglio, 28 rue des Bains, L-1212 Luxembourg. Ouvert tous les jours. Pour commander : <a href="tel:+352621155810">+352 621 155 810</a>.</p></noscript>
-<a class="saut" href="#comptoir" data-t="saut"></a>
+<noscript><p style="padding:120px 24px 24px;font-size:18px">Al Taglio, 28 rue des Bains, L-1212 Luxembourg. Ouvert tous les jours. Pour commander : <a href="tel:+352621155810">+352 621 155 810</a>.</p></noscript>
+<a class="saut" href="#carte" data-t="saut"></a>
 <header class="haut">
   <a class="marque" href="#haut" aria-label="Al Taglio"><svg class="logo"><use href="#logo"/></svg></a>
-  <nav aria-label="Sections"><a href="#comptoir" data-t="n1"></a><a href="#table" data-t="n2"></a><a href="#venir" data-t="n3"></a></nav>
-  <a class="statut" href="#venir"><i></i><span data-statut></span></a>
-  <label class="langue"><span class="sr">Langue, language, Sprache, língua</span><select data-langue><option value="fr">FR</option><option value="de">DE</option><option value="en">EN</option><option value="pt">PT</option></select></label>
+  <div class="onglet">
+    <nav aria-label="Sections"><a href="#carte" data-t="n_carte"></a><a href="#combien" data-t="c_t"></a><a href="#table" data-t="n2"></a><a href="#venir" data-t="n3"></a></nav>
+    <a class="statut" href="#venir"><i></i><span data-statut></span></a>
+    <label class="langue"><span class="sr">Langue, language, Sprache, língua</span><select data-langue><option value="fr">FR</option><option value="de">DE</option><option value="en">EN</option><option value="pt">PT</option></select></label>
+    <button class="burger" data-ouvrir-menu aria-haspopup="dialog"><span class="sr" data-t="menu"></span><i></i><i></i></button>
+  </div>
 </header>
 
 <main id="haut">
-<div class="salle">
-<section class="comptoir" id="comptoir" aria-labelledby="h1">
-  <div class="accroche"><h1 id="h1" data-t="h1"></h1><p data-accueil></p></div>
-  <button class="refaire" data-refaire hidden></button>
+<section class="tournee" data-tournee aria-labelledby="h1">
+  <div class="ecran" data-ecran>
+    <p class="geant" data-geant aria-hidden="true"></p>
+    <img class="repli" data-repli src="img/pizzas/margherita.webp" alt="" width="520" height="520">
+    <canvas data-cv aria-hidden="true"></canvas>
+    <div class="couches" data-couches aria-hidden="true"></div>
+    <div class="chap" data-chap="0"><h2 data-ch0></h2><p data-ch0p></p></div>
+    <div class="chap" data-chap="1"><h2 data-t="f_four"></h2><p data-t="f_four_p"></p></div>
+    <div class="chap" data-chap="2"><h2 data-t="f_coupe"></h2><p data-ch2p></p></div>
+    <div class="chap" data-chap="3"><h2 data-t="f_boite"></h2><p data-ch3p></p><div class="prendre" data-prendre></div></div>
+    <a class="passer" href="#carte" data-passer><span data-t="n_carte"></span><svg class="i"><use href="#i-fleche"/></svg></a>
+  </div>
+  <div class="scene-une" data-une>
+    <h1 id="h1" data-t="h1"></h1>
+    <div class="place" data-place></div>
+    <div class="infos" data-infos>
+      <p class="sr" aria-live="polite" data-annonce></p>
+      <p class="ing" data-u-ing></p>
+      <p class="note" data-u-note hidden></p>
+      <div class="formats3" role="group" data-formats></div>
+      <div class="gestes"><button class="rond" data-tour="-1"><span class="sr" data-t="preced"></span><svg class="i"><use href="#i-gauche"/></svg></button><button class="prend" data-une-plus></button><button class="rond" data-tour="1"><span class="sr" data-t="suiv"></span><svg class="i"><use href="#i-fleche"/></svg></button></div>
+    </div>
+    <a class="aide-geste" href="#carte" data-aide tabindex="-1" aria-hidden="true"></a>
+  </div>
+</section>
+
+<section class="carte" id="carte" aria-labelledby="h-carte">
+  <div class="c-tete"><div><h2 id="h-carte" data-t="h_carte"></h2><p data-accueil></p></div><button class="refaire" data-refaire hidden></button></div>
+  <div class="envie"><p><b data-t="e_t"></b> <span data-t="e_p"></span></p><div class="bandeau" data-bandeau role="group"></div></div>
   <div class="outils">
     <div class="modes" role="group" data-modes></div>
-    <div class="aides"><button class="aide" data-combien><svg class="i"><use href="#i-gens"/></svg><span data-t="b_combien"></span></button><button class="aide" data-filtrer aria-expanded="false" aria-controls="filtres"><svg class="i"><use href="#i-filtre"/></svg><span data-t="b_filtrer"></span><b data-nf hidden></b></button></div>
+    <button class="aide" data-filtrer aria-expanded="false" aria-controls="filtres"><svg class="i"><use href="#i-filtre"/></svg><span data-t="b_filtrer"></span><b data-nf hidden></b></button>
   </div>
   <div class="filtres" id="filtres" hidden>
     <label class="cherche"><svg class="i"><use href="#i-loupe"/></svg><span class="sr" data-t="f_cherche"></span><input type="search" data-cherche autocomplete="off" enterkeyhint="search"></label>
     <div class="puces" role="group" data-envies></div>
-    <p class="mini" data-t="f_evite"></p><div class="puces non" role="group" data-evite></div><p class="mini doux" data-t="f_gluten"></p>
+    <p class="mini" data-t="f_evite"></p><div class="puces non" role="group" data-evite></div><p class="mini" data-t="f_gluten"></p>
   </div>
   <div class="trio" data-trio hidden></div>
   <p class="indice" data-indice aria-live="polite"></p>
   <ul class="planches" data-planches></ul>
 </section>
+
+<section class="tablee" id="combien" aria-labelledby="h-combien">
+  <div class="ta-q"><h2 id="h-combien" data-t="c_t"></h2><div data-ta-form></div></div>
+  <div class="ta-r" data-ta-res aria-live="polite"></div>
+</section>
+
+<section class="table" id="table" aria-labelledby="h-table" data-table>
+  <div class="plan" data-plan aria-hidden="true"></div>
+  <div class="t-tx"><h2 id="h-table" data-t="h_table"></h2>
+  <form data-resa novalidate><p class="phrase" data-phrase></p><p class="alerte" role="alert" data-alerte-resa hidden></p><p class="deux"><button class="btn plein" type="submit" data-t="b_resa"></button><a class="lien" href="tel:+352621155810"><svg class="i"><use href="#i-tel"/></svg>+352 621 155 810</a></p><p class="mini" data-t="p_resa"></p></form></div>
+</section>
+
+<section class="heures" id="heures" aria-labelledby="h-heures" data-sec-heures>
+  <div class="facade"><img src="img/photos/facade-jour.webp" width="1400" height="1050" alt="La façade d’Al Taglio, rue des Bains" loading="lazy"><img src="img/photos/facade-nuit-face.webp" width="1400" height="1050" alt="" loading="lazy" data-nuit><i data-ambre></i></div>
+  <div class="h-tx"><h2 class="sr" id="h-heures" data-t="h_heures"></h2>
+    <p class="h-gros"><span data-h-jour></span> <b data-h-heure></b></p><p class="h-etat" data-h-etat aria-live="polite"></p>
+    <div class="h-jours" role="group" data-h-jours></div>
+    <div class="reglette"><div class="plages" data-plages aria-hidden="true"></div><input type="range" min="0" max="1425" step="15" data-h-curseur></div>
+    <div class="graduation" data-graduation aria-hidden="true"></div>
+    <button class="lien" data-h-maintenant data-t="h_maint"></button></div>
+</section>
+
+<section class="venir" id="venir" aria-labelledby="h-venir">
+  <div class="v-lieu"><h2 id="h-venir">28, rue des Bains</h2><p data-t="ville"></p><p class="ferie" data-ferie hidden></p>
+    <p class="deux"><a class="btn" href="{{google}}" target="_blank" rel="noopener"><svg class="i"><use href="#i-lieu"/></svg>Google Maps</a><a class="btn" href="{{apple}}" target="_blank" rel="noopener">Plans</a><a class="btn" href="{{waze}}" target="_blank" rel="noopener">Waze</a></p>
+    <ul class="contacts"><li><a href="tel:+352621155810"><svg class="i"><use href="#i-tel"/></svg>+352 621 155 810</a></li><li><a href="{{insta}}" target="_blank" rel="noopener"><svg class="i"><use href="#i-insta"/></svg>@al_taglio.lux</a></li><li><button data-copier><svg class="i"><use href="#i-copie"/></svg><span data-t="b_copier"></span></button></li></ul></div>
+  <table><caption class="sr" data-t="h_heures"></caption><tbody data-heures></tbody></table>
+</section>
+
+<section class="vrai" aria-labelledby="h-vrai">
+  <div class="vr-tete"><h2 id="h-vrai" data-t="h_vrai"></h2><p><span data-t="avis_p"></span> <br><a class="btn" href="{{fiche}}" target="_blank" rel="noopener" data-t="avis_b"></a></p></div>
+  <ul tabindex="0" aria-labelledby="h-vrai"><li><img src="img/photos/comptoir.webp" width="1200" height="1483" alt="Le comptoir en ardoise et ses pizzas" loading="lazy"></li><li><img src="img/photos/numana.webp" width="1400" height="1331" alt="Moitié Numana, moitié Evandro" loading="lazy"></li><li><img src="img/photos/salle.webp" width="1300" height="1010" alt="La salle d’Al Taglio" loading="lazy"></li><li><img src="img/photos/soleil.webp" width="1200" height="1587" alt="Tonno et légumes au soleil" loading="lazy"></li><li><img src="img/photos/dessus.webp" width="1400" height="1171" alt="Moitié Mortadella, moitié Parma, vue du dessus" loading="lazy"></li><li><img src="img/photos/tonno.webp" width="1400" height="1177" alt="Tonno, oignon rouge et artichauts" loading="lazy"></li></ul>
+</section>
+</main>
+<footer><svg class="logo" role="img" aria-label="Al Taglio"><use href="#logo"/></svg><p><span data-t="credit"></span> <a href="https://studio-marcus.netlify.app" target="_blank" rel="noopener">Studio Marcus</a></p></footer>
+
+<button class="barre" data-ouvrir-panier hidden><span class="b-disque" data-mini></span><span class="b-txt"><b data-compte></b><span data-b-voir></span></span><strong data-total3></strong></button>
 
 <dialog class="panier" aria-labelledby="h-boite" data-panier>
   <div class="p-tete"><h2 id="h-boite" data-t="h_boite"></h2><button class="x" data-fermer-panier><span class="sr" data-t="fermer"></span><svg class="i"><use href="#i-croix"/></svg></button></div>
@@ -60,31 +125,9 @@
   </form>
   <div class="envoye" data-envoye hidden></div>
 </dialog>
-</div>
-
-<section class="table" id="table" aria-labelledby="h-table">
-  <img src="img/photos/salle.webp" width="1300" height="1010" alt="" loading="lazy">
-  <div><h2 id="h-table" data-t="h_table"></h2>
-  <form data-resa novalidate><p class="phrase" data-phrase></p><p class="alerte" role="alert" data-alerte-resa hidden></p><p class="deux"><button class="btn plein" type="submit" data-t="b_resa"></button><a class="lien" href="tel:+352621155810"><svg class="i"><use href="#i-tel"/></svg>+352 621 155 810</a></p><p class="mini" data-t="p_resa" data-info-resa></p></form></div>
-</section>
-
-<section class="vrai" aria-labelledby="h-vrai"><h2 id="h-vrai" data-t="h_vrai"></h2>
-  <ul tabindex="0"><li><img src="img/photos/comptoir.webp" width="1200" height="1483" alt="Le comptoir en ardoise et ses pizzas" loading="lazy"></li><li><img src="img/photos/numana.webp" width="1400" height="1331" alt="Moitié Numana, moitié Evandro" loading="lazy"></li><li><img src="img/photos/soleil.webp" width="1200" height="1587" alt="Tonno et légumes au soleil" loading="lazy"></li><li><img src="img/photos/dessus.webp" width="1400" height="1171" alt="Moitié Mortadella, moitié Parma, vue du dessus" loading="lazy"></li><li><img src="img/photos/tonno.webp" width="1400" height="1177" alt="Tonno, oignon rouge" loading="lazy"></li><li><img src="img/photos/vitrine.webp" width="1200" height="1593" alt="Huit pizzas sous la vitre" loading="lazy"></li></ul>
-</section>
-
-<section class="venir" id="venir" aria-labelledby="h-venir">
-  <div class="v-lieu"><h2 id="h-venir">28, rue des Bains</h2><p data-t="ville"></p><p class="ferie" data-ferie hidden></p>
-    <p class="deux"><a class="btn" href="{{google}}" target="_blank" rel="noopener"><svg class="i"><use href="#i-lieu"/></svg>Google Maps</a><a class="btn" href="{{apple}}" target="_blank" rel="noopener">Plans</a><a class="btn" href="{{waze}}" target="_blank" rel="noopener">Waze</a></p>
-    <ul class="contacts"><li><a href="tel:+352621155810"><svg class="i"><use href="#i-tel"/></svg>+352 621 155 810</a></li><li><a href="{{insta}}" target="_blank" rel="noopener"><svg class="i"><use href="#i-insta"/></svg>@al_taglio.lux</a></li><li><button data-copier><svg class="i"><use href="#i-copie"/></svg><span data-t="b_copier"></span></button></li></ul></div>
-  <table><caption class="sr" data-t="h_heures"></caption><tbody data-heures></tbody></table>
-</section>
-</main>
-<footer><svg class="logo" role="img" aria-label="Al Taglio"><use href="#logo"/></svg><p><span data-t="credit"></span> <a href="https://studio-marcus.netlify.app" target="_blank" rel="noopener">Studio Marcus</a></p></footer>
-
-<button class="barre" data-ouvrir-panier hidden><span class="b-disque" data-mini></span><span class="b-txt"><b data-compte></b><span data-t="b_voir"></span></span><strong data-total3></strong></button>
 <dialog class="fiche" aria-labelledby="fi-nom" data-fiche></dialog>
-<dialog class="fiche combien" aria-labelledby="co-t" data-dcombien></dialog>
 <dialog class="fiche qr" aria-labelledby="qr-t" data-dqr></dialog>
+<dialog class="menu" data-menu><button class="x" data-x><span class="sr" data-t="fermer"></span><svg class="i"><use href="#i-croix"/></svg></button><nav><a href="#carte" data-t="n_carte"></a><a href="#combien" data-t="c_t"></a><a href="#table" data-t="n2"></a><a href="#heures" data-t="h_heures"></a><a href="#venir" data-t="n3"></a></nav><p data-m-etat></p><p class="deux"><a class="btn" href="tel:+352621155810"><svg class="i"><use href="#i-tel"/></svg>+352 621 155 810</a><a class="btn" href="{{google}}" target="_blank" rel="noopener"><svg class="i"><use href="#i-lieu"/></svg>Google Maps</a></p></dialog>
 <!--SCRIPT-->
 </body>
 </html>
