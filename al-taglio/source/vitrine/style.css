@@ -67,3 +67,14 @@ footer{display:flex;flex-wrap:wrap;gap:12px 36px;align-items:center;justify-cont
 }
 @media (max-width:760px) and (max-height:640px){.planche{width:min(100vw,58svh)}.tuiles a{min-height:96px}}
 @media (min-width:761px) and (orientation:portrait){.planche{width:min(98vw,64vh);top:34vh}.enseigne .logo{width:min(94%,28vh)}}
+/* téléphone : tout un cran plus petit, on respire */
+@media (max-width:760px){:root{--m:18px}body{font-size:15px;line-height:1.45}h2{font-size:27px}.btn{min-height:46px;padding:0 16px}
+  .enseigne{min-height:500px;max-height:760px}.enseigne .logo{width:min(88%,28svh)}.devise{font-size:15.500px}.planche{width:min(104vw,56svh);bottom:52px}.tuiles a{padding:12px 14px 13px;min-height:86px}.tuiles strong{font-size:21px}.tuiles span{font-size:14px}
+  .formats{padding-block:32px;gap:14px}.coupe{width:78%;margin:0 auto}dl{margin-top:14px}dl div{padding:11px 0;border-top-width:1.500px}dl div:last-child{border-bottom-width:1.500px}dt{font-size:18px}dt small,dd small{font-size:14px}dt small{margin-top:3px}dd{font-size:21px}
+  .rail{padding-block:30px 18px}.sauts{margin:14px 0 10px}.sauts a{font-size:16px;padding:9px 0;border-top-width:1.500px}.sauts small{font-size:14px}.pan{padding-bottom:26px}.tete{padding:14px 0 8px;border-bottom-width:2px}.tete h3{font-size:25px}.pan li{padding:10px 0}.pan h4{font-size:18px}.pan li p{font-size:14px;margin-top:2px}.px{font-size:14.500px}.tete span{font-size:13px}
+  .photos{padding-top:32px}.photos>p{font-size:15px;margin:8px 0 18px}.mur{gap:4px;padding:0 18px 26px;grid-auto-rows:15vw}
+  .venir{padding-top:32px;gap:18px}.ville{font-size:17px;margin-top:8px}.trajets{margin:16px 0 8px}.v-heures{padding:18px;margin-inline:0}.v-heures h3{font-size:23px}.v-heures>p{font-size:15px;margin:4px 0 8px}th,td{padding:8px 0}.v-photo button{min-height:46px}.v-photo{min-height:200px}.v-photo img,.v-photo iframe{aspect-ratio:16/10}
+  footer{padding:20px 18px 84px}footer .logo{width:92px}.barre a{min-height:54px;font-size:15px}.loupe>button{width:46px;height:46px}.film figcaption{font-size:15px}
+}
+@media (max-width:760px) and (max-height:640px){.planche{width:min(92vw,52svh)}.tuiles a{min-height:80px}}
+footer p a{display:inline-flex;align-items:center;min-height:44px}

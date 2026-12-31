@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Al Taglio, trois sites par Studio Marcus</title>
-<meta name="claude:search" content="Démonstration de trois sites web pour Al Taglio, une pizzeria à la part, rue des Bains à Luxembourg. On choisit Vitrine, Vitrine Pro ou Sur-mesure, puis on visite le site : carte de 25 pizzas, photos, horaires, vraies photos du restaurant, commande à emporter et réservation de table, en quatre langues. Aux couleurs du drapeau italien, vert, blanc et rouge.">
+<meta name="claude:search" content="Démonstration de trois sites web pour Al Taglio, une pizzeria à la part, rue des Bains à Luxembourg. On choisit Vitrine, Vitrine Pro ou Sur-mesure, puis on visite le site : carte de 25 pizzas, photos, horaires, vraies photos du restaurant, pizza à découper et carte illustrée de la côte du Conero, commande à emporter et réservation de table en quatre langues.">
 <meta name="robots" content="noindex">
 {{icone}}
 <style>
@@ -12,11 +12,11 @@
 body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:#fff;color:#17191A;font:400 17px/1.4 Figtree,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 h1,h2,p{margin:0}h1,h2{font-family:Abril,Didot,Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance}
 :focus-visible{outline:3px solid #17191A;outline-offset:-5px}.choix :focus-visible{outline-color:#fff}
-.tete{display:flex;align-items:center;gap:16px;padding:11px 20px}.tete svg{width:92px;height:60px;flex:none}.tete h1{font-size:clamp(25px,3.4vw,44px)}
+.tete{display:flex;align-items:center;gap:16px;padding:11px 20px}.tete svg{width:76px;height:50px;flex:none}.tete h1{font-size:clamp(21px,3.4vw,44px)}
 .choix{flex:1;display:grid;grid-auto-rows:minmax(178px,1fr)}
-.choix a{position:relative;display:grid;grid-template-columns:1fr 128px;gap:16px;padding:15px 20px 0;color:#fff;text-decoration:none;overflow:hidden}
-.v{background:#17793A}.p{background:#0F4C5F}.s{background:#23282B}
-.choix h2{font-size:31px}.choix p{margin-top:5px;max-width:25em;font-size:16px;line-height:1.35}.choix .prix{margin:0 0 3px;font-weight:700}
+.choix a{position:relative;display:grid;grid-template-columns:1fr 112px;gap:16px;padding:14px 18px 0;color:#fff;text-decoration:none;overflow:hidden}
+.v{background:#17793A}.p{background:#23282B}.s{background:#0F4C5F}
+.choix h2{font-size:27px}.choix p{margin-top:4px;max-width:25em;font-size:15px;line-height:1.35}.choix .prix{margin:0 0 3px;font-weight:700}
 .ouvrir{display:inline-flex;align-items:center;min-height:44px;margin:9px 0 14px;padding:0 20px;border-radius:99px;background:#fff;color:#17191A;font-weight:700}
 .choix img{display:block;width:100%;height:auto;align-self:start;border-radius:14px 14px 0 0;box-shadow:0 0 0 4px rgba(255,255,255,.92);margin-bottom:-400px}
 .note{padding:16px 20px;background:#FFE9A8;font-weight:600}
@@ -36,8 +36,8 @@ h1,h2,p{margin:0}h1,h2{font-family:Abril,Didot,Georgia,serif;font-weight:400;lin
 <noscript><p class="note">Cette visionneuse bloque JavaScript : les captures s’affichent, les sites ne peuvent pas s’ouvrir. Il faut passer par un lien, dans Safari.</p></noscript>
 <main class="choix">
 <a class="v" href="vitrine/index.html" data-ouvrir="vitrine"><div><p class="prix">299 €</p><h2>Vitrine</h2><p>La carte, les photos, les horaires, le chemin.</p><span class="ouvrir">Ouvrir</span></div><img src="{{cap_vitrine}}" width="520" height="933" alt=""></a>
-<a class="p" href="vitrine-pro/index.html" data-ouvrir="vitrine-pro"><div><p class="prix">499 €</p><h2>Vitrine Pro</h2><p>Cinq pages animées et une pizza à couper.</p><span class="ouvrir">Ouvrir</span></div><img src="{{cap_vitrine-pro}}" width="520" height="933" alt=""></a>
-<a class="s" href="sur-mesure/index.html" data-ouvrir="sur-mesure"><div><p class="prix">649 €</p><h2>Sur-mesure</h2><p>Commander et réserver en quelques touches, en quatre langues.</p><span class="ouvrir">Ouvrir</span></div><img src="{{cap_sur-mesure}}" width="520" height="933" alt=""></a>
+<a class="p" href="vitrine-pro/index.html" data-ouvrir="vitrine-pro"><div><p class="prix">499 €</p><h2>Vitrine Pro</h2><p>Cinq pages, le lieu en photos, un formulaire pour écrire.</p><span class="ouvrir">Ouvrir</span></div><img src="{{cap_vitrine-pro}}" width="520" height="933" alt=""></a>
+<a class="s" href="sur-mesure/index.html" data-ouvrir="sur-mesure"><div><p class="prix">649 €</p><h2>Sur-mesure</h2><p>La côte du Conero, la commande et la réservation, en quatre langues.</p><span class="ouvrir">Ouvrir</span></div><img src="{{cap_sur-mesure}}" width="520" height="933" alt=""></a>
 </main>
 <div class="site" hidden><div class="onglets" role="group" aria-label="Choisir un site"><button class="retour" aria-label="Revenir aux trois sites"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button data-ouvrir="vitrine">Vitrine</button><button data-ouvrir="vitrine-pro">Pro</button><button data-ouvrir="sur-mesure">Sur-mesure</button></div><div class="cadre"></div></div>
 <script type="application/json" id="fichiers">{{fichiers}}</script>

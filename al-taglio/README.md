@@ -8,20 +8,23 @@ Trois sites pour le même restaurant, un par formule de Studio Marcus.
 | Vitrine Pro | `vitrine-pro/` | `apercu/al-taglio-vitrine-pro.html` |
 | Sur-mesure | `sur-mesure/` | `apercu/al-taglio-sur-mesure.html` |
 
+- **Vitrine Pro** : les couleurs de l'enseigne, cinq pages (accueil, carte, photos, infos, formulaire), français et anglais.
+- **Sur-mesure** : le décor de la côte du Conero, tout ce que contient la Pro, plus la commande à emporter, la réservation, le paiement par lien et quatre langues.
+
 `index.html` réunit les trois sites dans un seul fichier, pour les montrer. Ses images sont allégées ; pour publier, prendre le dossier de la formule choisie, qui a son propre `index.html` et les images en pleine qualité.
 
 ## Modifier
 
 - Prix, recettes, allergènes, horaires, téléphone : `source/commun/donnees.js`. Les trois sites lisent ce fichier.
-- Avis Google (Vitrine Pro) : liste `AVIS`, en haut de `source/vitrine-pro/script.js`.
-- Vraies photos associées aux pizzas, notes sur la côte : `VRAI` et `COTE`, dans `source/sur-mesure/script.js`.
-- Délai de préparation, livraison, paiement par lien, WhatsApp (Sur-mesure) : `REGLAGES`, en haut de `source/sur-mesure/script.js`.
+- Avis Google (Vitrine Pro et Sur-mesure) : liste `AVIS`, en haut du `script.js` de chaque site.
+- Vraies photos associées aux pizzas, notes sur la côte : `VRAI` et `COTE`, dans le `script.js` de la Vitrine Pro et du Sur-mesure.
+- Délai de préparation, livraison, paiement par lien, WhatsApp (Sur-mesure) : `REGLAGES`, dans `source/sur-mesure/script.js`.
 
 Puis reconstruire : `node outils/construire.mjs`. Si une image change, lancer d'abord `python3 outils/alleger.py`. Les dossiers de sortie sont effacés et refaits à chaque fois : ne rien y modifier à la main.
 
 ## Mettre en ligne
 
-Déposer le contenu du dossier choisi sur l'hébergement. Sur Netlify, le formulaire de la Vitrine Pro est reconnu tout seul ; l'adresse qui reçoit les messages se règle dans Forms, puis Notifications.
+Déposer le contenu du dossier choisi sur l'hébergement. Sur Netlify, le formulaire de contact de la Vitrine Pro et du Sur-mesure est reconnu tout seul ; l'adresse qui reçoit les messages se règle dans Forms, puis Notifications.
 
 ## Montrer les sites par un lien
 
