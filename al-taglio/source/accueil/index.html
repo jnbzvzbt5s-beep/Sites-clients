@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Al Taglio, trois sites par Studio Marcus</title>
+<meta name="robots" content="noindex">
+{{icone}}
+<style>
+*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:#fff;color:#17191A;font:400 17px/1.4 Figtree,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+h1,h2,p{margin:0}h1,h2{font-family:Abril,Didot,Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance}
+:focus-visible{outline:3px solid #17191A;outline-offset:-5px}.choix :focus-visible{outline-color:#fff}
+.tete{display:flex;align-items:center;gap:16px;padding:11px 20px}.tete svg{width:92px;height:60px;flex:none}.tete h1{font-size:clamp(25px,3.4vw,44px)}
+.choix{flex:1;display:grid;grid-auto-rows:minmax(178px,1fr)}
+.choix a{position:relative;display:grid;grid-template-columns:1fr 128px;gap:16px;padding:15px 20px 0;color:#fff;text-decoration:none;overflow:hidden}
+.v{background:#17793A}.p{background:#0F4C5F}.s{background:#23282B}
+.choix h2{font-size:31px}.choix p{margin-top:5px;max-width:25em;font-size:16px;line-height:1.35}.choix .prix{margin:0 0 3px;font-weight:700}
+.ouvrir{display:inline-flex;align-items:center;min-height:44px;margin:9px 0 14px;padding:0 20px;border-radius:99px;background:#fff;color:#17191A;font-weight:700}
+.choix img{display:block;width:100%;height:auto;align-self:start;border-radius:14px 14px 0 0;box-shadow:0 0 0 4px rgba(255,255,255,.92);margin-bottom:-400px}
+.note{padding:16px 20px;background:#FFE9A8;font-weight:600}
+.note a{color:inherit}
+@media (min-width:700px){.tete{padding:26px 40px}.tete svg{width:150px;height:98px}.choix{grid-template-columns:repeat(3,1fr)}.choix a{display:flex;flex-direction:column;gap:0;padding:44px clamp(24px,3vw,48px) 0}.choix h2{font-size:clamp(36px,3.8vw,58px)}.choix p{font-size:18px;min-height:2.7em}.choix .prix{min-height:0}.choix img{width:min(100%,330px);margin:18px auto -500px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}.ouvrir{align-self:flex-start}}
+@media (min-width:700px) and (hover:hover){.choix a:hover img{transform:translateY(-14px)}}
+.site{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;background:#fff}.site[hidden]{display:none}
+.onglets{flex:none;display:flex;gap:2px;padding:4px 6px;border-bottom:1px solid #D9DEDF}.onglets button{flex:1;min-height:44px;border:0;border-radius:8px;background:none;color:#17191A;font:600 16px/1 Figtree,-apple-system,system-ui,sans-serif;white-space:nowrap;padding:0 6px;cursor:pointer}.onglets [aria-pressed=true]{background:#17191A;color:#fff}.onglets .retour{flex:0 0 48px}.retour svg{display:block;margin:auto}
+.cadre{flex:1;min-height:0;position:relative}.cadre iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media (min-width:700px){.onglets button:not(.retour){flex:0 0 150px}}
+@media (prefers-reduced-motion:reduce){.choix img{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">{{logo}}</svg>
+<header class="tete"><svg role="img" aria-label="Al Taglio"><use href="#logo"/></svg><h1>Trois sites pour la rue des Bains</h1></header>
+<noscript><p class="note">Cette visionneuse bloque JavaScript : les captures s’affichent, les sites ne peuvent pas s’ouvrir. Il faut passer par un lien, dans Safari.</p></noscript>
+<main class="choix">
+<a class="v" href="vitrine/index.html" data-ouvrir="vitrine"><div><p class="prix">299 €</p><h2>Vitrine</h2><p>La carte, les photos, les horaires, le chemin.</p><span class="ouvrir">Ouvrir</span></div><img src="{{cap_vitrine}}" width="520" height="933" alt=""></a>
+<a class="p" href="vitrine-pro/index.html" data-ouvrir="vitrine-pro"><div><p class="prix">499 €</p><h2>Vitrine Pro</h2><p>Cinq pages animées et une pizza à couper.</p><span class="ouvrir">Ouvrir</span></div><img src="{{cap_vitrine-pro}}" width="520" height="933" alt=""></a>
+<a class="s" href="sur-mesure/index.html" data-ouvrir="sur-mesure"><div><p class="prix">649 €</p><h2>Sur-mesure</h2><p>Commander et réserver, en quatre langues.</p><span class="ouvrir">Ouvrir</span></div><img src="{{cap_sur-mesure}}" width="520" height="933" alt=""></a>
+</main>
+<div class="site" hidden><div class="onglets" role="group" aria-label="Choisir un site"><button class="retour" aria-label="Revenir aux trois sites"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button data-ouvrir="vitrine">Vitrine</button><button data-ouvrir="vitrine-pro">Pro</button><button data-ouvrir="sur-mesure">Sur-mesure</button></div><div class="cadre"></div></div>
+<script type="application/json" id="fichiers">{{fichiers}}</script>
+<script>
+const F = JSON.parse(document.getElementById('fichiers').textContent), site = document.querySelector('.site'), cadre = document.querySelector('.cadre'), page = [document.querySelector('.tete'), document.querySelector('.choix')];
+const NOMS = { vitrine: 'Vitrine', 'vitrine-pro': 'Vitrine Pro', 'sur-mesure': 'Sur-mesure' }; let depuis = null;
+for (const [n, p] of [['Abril', 'abril-fatface-latin-400-normal'], ['Figtree', 'figtree-latin-wght-normal']]) try { new FontFace(n, `url(${F.medias['polices/' + p + '.woff2']})`, { weight: n === 'Figtree' ? '300 900' : '400' }).load().then(f => document.fonts.add(f), () => { }); } catch { }
+/* chaque site est rangé une fois, ses images aussi ; on les assemble au moment de l'ouvrir */
+function ouvrir(s) {
+  const f = document.createElement('iframe'); f.title = 'Site ' + NOMS[s]; f.allow = 'clipboard-write';
+  f.srcdoc = F.sites[s].replace(/@@([\w/.-]+)@@/g, (_, k) => F.medias[k]).replace('@@RECHERCHE', () => encodeURI(location.search));
+  cadre.replaceChildren(f); site.hidden = false; page.forEach(e => e.inert = true); site.querySelectorAll('[data-ouvrir]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ouvrir === s)); document.title = 'Al Taglio, ' + NOMS[s];
+}
+function fermer() { site.hidden = true; cadre.replaceChildren(); page.forEach(e => e.inert = false); document.title = 'Al Taglio, trois sites par Studio Marcus'; depuis?.focus({ preventScroll: true }); }
+const noter = (s, neuf) => { try { history[neuf ? 'pushState' : 'replaceState'](s, '', s ? '#' + s : location.pathname + location.search); } catch { } };
+document.addEventListener('click', e => { const b = e.target.closest('[data-ouvrir]'); if (b) { e.preventDefault(); const neuf = site.hidden; if (neuf) depuis = b; ouvrir(b.dataset.ouvrir); noter(b.dataset.ouvrir, neuf); } else if (e.target.closest('.retour')) { fermer(); noter(null); } });
+addEventListener('popstate', () => { const s = location.hash.slice(1); NOMS[s] ? ouvrir(s) : fermer(); });
+if (NOMS[location.hash.slice(1)]) ouvrir(location.hash.slice(1));
+</script>
+</body>
+</html>

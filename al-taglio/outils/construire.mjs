@@ -1,5 +1,5 @@
 // Assemble les trois sites. usage : node outils/construire.mjs [vitrine vitrine-pro sur-mesure]
-// Sortie : <site>/ (à déposer tel quel sur un hébergement) et apercu/<site>.html (un seul fichier, pour montrer au client)
+// Sortie : <site>/ (à déposer tel quel sur un hébergement), apercu/<site>.html (un site par fichier) et index.html (les trois sites dans un seul fichier léger)
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const R = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), S = path.join(R, 'source'), lire = f => fs.readFileSync(path.join(S, f), 'utf8');
 const donnees = lire('commun/donnees.js'), moteur = lire('commun/moteur.js');
@@ -11,6 +11,7 @@ const mime = { webp: 'image/webp', woff2: 'font/woff2', svg: 'image/svg+xml' }, 
 const icone = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#17793A" d="M0 0h11v32H0z"/><path fill="#fff" d="M11 0h10v32H11z"/><path fill="#D3202F" d="M21 0h11v32H21z"/></svg>');
 const insec = '\u00a0', guillemets = t => t.replace(/« /g, '«' + insec).replace(/ »/g, insec + '»'), typo = h => h.replace(/>([^<]+)</g, (_, t) => '>' + guillemets(t).replace(/([\p{L}\d%€]) ([!?:;])/gu, '$1' + insec + '$2') + '<');   // espaces insécables à la française
 const sites = process.argv.slice(2).length ? process.argv.slice(2) : ['vitrine', 'vitrine-pro', 'sur-mesure'];
+const D3 = { sites: {}, medias: {} };
 for (const s of sites) {
   const mod = fs.existsSync(path.join(S, s, 'gabarit.mjs')) ? await import(path.join(S, s, 'gabarit.mjs')) : {}, gab = mod.default?.(M) ?? {};
   let html = lire(s + '/index.html').replace(/\{\{(\w+)\}\}/g, (m, k) => k === 'symboles' ? symbole : k === 'ld' ? `<script type="application/ld+json">${ld}</script><link rel="icon" href="${icone}">` : gab[k] ?? m);
@@ -36,5 +37,18 @@ for (const s of sites) {
   const js1 = `const APERCU=true,__I=${JSON.stringify(table)};const IMG=p=>__I[p];document.querySelectorAll('[data-i]').forEach(e=>{e.src=IMG(e.dataset.i)});\n` + js;
   fs.mkdirSync(path.join(R, 'apercu'), { recursive: true }); const out = path.join(R, 'apercu', `al-taglio-${s}.html`);
   fs.writeFileSync(out, html1.replace('<!--STYLE-->', () => `<style>${css1}</style>`).replace('<!--SCRIPT-->', () => `<script>${js1}</script>`));
+  // 3. le même site, avec des repères @@fichier@@ à la place des médias, pour index.html
+  const med = f => { const l = path.join(S, 'leger', f.replace(/^img\//, '')); D3.medias[f] ??= f.startsWith('img/') && fs.existsSync(l) ? `data:image/webp;base64,${fs.readFileSync(l).toString('base64')}` : uri(f); return `@@${f}@@`; };
+  const css3 = css.replace(/url\(["']?(img\/[\w/-]+\.webp|polices\/[\w-]+\.woff2)["']?\)/g, (_, f) => `url(${med(f)})`);
+  const html3 = html.replace(/(<img\b[^>]*?\bsrc=")(img\/[\w/-]+\.webp)"/g, (_, a, f) => a + med(f) + '"').replace(/href="img\/([\w/-]+)\.webp"/g, 'href="#"');
+  const js3 = `const APERCU=true,__I={${Object.keys(table).map(k => `"${k}":"${med('img/' + k + '.webp')}"`).join(',')}};const IMG=p=>__I[p];\n` + js;
+  // dans un cadre, « #venir » viserait la page parente : on fait défiler soi-même
+  const cale = `<script>window.RECHERCHE="@@RECHERCHE";addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');if(h[0]==='#'&&!e.defaultPrevented){e.preventDefault();const c=document.getElementById(h.slice(1));if(c)c.scrollIntoView()}});</script>`;
+  D3.sites[s] = html3.replace(/<head>/i, m => m + cale).replace('<!--STYLE-->', () => `<style>${css3}</style>`).replace('<!--SCRIPT-->', () => `<script>${js3}</script>`);
   const reste = html1.match(/\{\{\w+\}\}/g); console.log(s, imgs.size, 'images,', Math.round(fs.statSync(out).size / 1024), 'Ko en un fichier', reste ? 'TROUS ' + reste : '');
+}
+if (Object.keys(D3.sites).length === 3) {
+  for (const p of ['abril-fatface-latin-400-normal', 'figtree-latin-wght-normal']) D3.medias[`polices/${p}.woff2`] ??= uri(`polices/${p}.woff2`);
+  const v = { icone: `<link rel="icon" href="${icone}">`, logo: `<symbol id="logo" viewBox="10 10 970 630">${logo.replace(/^<svg[^>]*>|<\/svg>$/g, '')}</symbol>`, fichiers: JSON.stringify(D3).replace(/</g, '\\u003c') };
+  const un = lire('accueil/index.html').replace(/\{\{([\w-]+)\}\}/g, (m, k) => k.startsWith('cap_') ? uri(`accueil/${k.slice(4)}.webp`) : v[k] ?? m); fs.writeFileSync(path.join(R, 'index.html'), un); console.log('index.html, trois sites,', Math.round(un.length / 1024), 'Ko');
 }

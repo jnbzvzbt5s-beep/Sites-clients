@@ -8,13 +8,15 @@ Trois sites pour le même restaurant, un par formule de Studio Marcus.
 | Vitrine Pro | `vitrine-pro/` | `apercu/al-taglio-vitrine-pro.html` |
 | Sur-mesure | `sur-mesure/` | `apercu/al-taglio-sur-mesure.html` |
 
+`index.html` réunit les trois sites dans un seul fichier, pour les montrer. Ses images sont allégées ; pour publier, prendre le dossier de la formule choisie, qui a son propre `index.html` et les images en pleine qualité.
+
 ## Modifier
 
 - Prix, recettes, allergènes, horaires, téléphone : `source/commun/donnees.js`. Les trois sites lisent ce fichier.
 - Avis Google (Vitrine Pro) : liste `AVIS`, en haut de `source/vitrine-pro/script.js`.
 - Délai de préparation, livraison, paiement par lien, WhatsApp (Sur-mesure) : `REGLAGES`, en haut de `source/sur-mesure/script.js`.
 
-Puis reconstruire : `node outils/construire.mjs`. Les dossiers de sortie sont effacés et refaits à chaque fois : ne rien y modifier à la main.
+Puis reconstruire : `node outils/construire.mjs`. Si une image change, lancer d'abord `python3 outils/alleger.py`. Les dossiers de sortie sont effacés et refaits à chaque fois : ne rien y modifier à la main.
 
 ## Mettre en ligne
 
