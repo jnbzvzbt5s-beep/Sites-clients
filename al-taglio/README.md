@@ -14,7 +14,7 @@ Trois sites pour le même restaurant, un par formule de Studio Marcus.
 
 - Prix, recettes, allergènes, horaires, téléphone : `source/commun/donnees.js`. Les trois sites lisent ce fichier.
 - Avis Google (Vitrine Pro) : liste `AVIS`, en haut de `source/vitrine-pro/script.js`.
-- Couleur de chaque pizza, notes sur la côte : `TEINTES` et `COTE`, dans `source/sur-mesure/script.js`.
+- Vraies photos associées aux pizzas, notes sur la côte : `VRAI` et `COTE`, dans `source/sur-mesure/script.js`.
 - Délai de préparation, livraison, paiement par lien, WhatsApp (Sur-mesure) : `REGLAGES`, en haut de `source/sur-mesure/script.js`.
 
 Puis reconstruire : `node outils/construire.mjs`. Si une image change, lancer d'abord `python3 outils/alleger.py`. Les dossiers de sortie sont effacés et refaits à chaque fois : ne rien y modifier à la main.
@@ -33,4 +33,4 @@ Ajouter `?maintenant=2027-01-02T01:30` à l'adresse (heure de Luxembourg).
 
 ## Images
 
-Les 25 pizzas sont des illustrations calculées à partir des ingrédients de la carte (`outils/pizzas.py`), pas des photos. `outils/matieres.py` produit la planche et l'ardoise. Pour la 3D du Sur-mesure, `outils/relief.py` sort les ingrédients découpés, les couches et le relief de chaque pizza (`source/img/relief/`, `source/sur-mesure/poses.json`), et `source/sur-mesure/scene.js` les affiche en WebGL 2, sans bibliothèque. Un téléphone sans WebGL 2 voit les images fixes et garde toute la commande. QR code : qrcode-generator, licence MIT. Polices : licence OFL.
+Les 25 pizzas sont des illustrations calculées à partir des ingrédients de la carte (`outils/pizzas.py`), pas des photos. `outils/matieres.py` produit la planche et l'ardoise. Le bandeau du mont Conero (`source/img/photos/conero.webp`) vient de la carte papier du restaurant. QR code : qrcode-generator, licence MIT. Polices : licence OFL.

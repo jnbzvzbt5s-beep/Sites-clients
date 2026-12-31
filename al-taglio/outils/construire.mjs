@@ -16,8 +16,8 @@ for (const s of sites) {
   const mod = fs.existsSync(path.join(S, s, 'gabarit.mjs')) ? await import(path.join(S, s, 'gabarit.mjs')) : {}, gab = mod.default?.(M) ?? {};
   let html = lire(s + '/index.html').replace(/\{\{(\w+)\}\}/g, (m, k) => k === 'symboles' ? symbole : k === 'ld' ? `<script type="application/ld+json">${ld}</script><link rel="icon" href="${icone}">` : gab[k] ?? m);
   html = html.slice(0, html.indexOf('<body')) + typo(html.slice(html.indexOf('<body')));
-  let css = (lire('commun/base.css') + lire(s + '/style.css')).replace(/\{\{(\w+)\}\}/g, (m, k) => gab[k] ?? m); const trois = fs.existsSync(path.join(S, s, 'scene.js')) ? 'const POSES = ' + lire(s + '/poses.json') + ';\n' + lire(s + '/scene.js') : '', js = (s === 'sur-mesure' ? lire('commun/qrcode.js') + ';\n' : '') + trois + guillemets(donnees + moteur + lire(s + '/script.js'));
-  const imgs = new Set([...html.matchAll(/img\/([\w/-]+\.webp)/g), ...css.matchAll(/img\/([\w/-]+\.webp)/g)].map(m => m[1])); if (/PIZZAS_RENDUES/.test(js)) M.CARTE.forEach(p => imgs.add(`pizzas/${p.id}.webp`)); for (const m of js.matchAll(/IMG\('([\w/-]+)'\)/g)) imgs.add(m[1] + '.webp'); if (trois) fs.readdirSync(path.join(S, 'img/relief')).forEach(f => imgs.add('relief/' + f));   // matières de la scène 3D
+  let css = (lire('commun/base.css') + lire(s + '/style.css')).replace(/\{\{(\w+)\}\}/g, (m, k) => gab[k] ?? m); const js = (s === 'sur-mesure' ? lire('commun/qrcode.js') + ';\n' : '') + guillemets(donnees + moteur + lire(s + '/script.js'));
+  const imgs = new Set([...html.matchAll(/img\/([\w/-]+\.webp)/g), ...css.matchAll(/img\/([\w/-]+\.webp)/g)].map(m => m[1])); if (/PIZZAS_RENDUES/.test(js)) M.CARTE.forEach(p => imgs.add(`pizzas/${p.id}.webp`)); for (const m of js.matchAll(/IMG\('([\w/-]+)'\)/g)) imgs.add(m[1] + '.webp');
   const pol = new Set([...css.matchAll(/polices\/([\w-]+\.woff2)/g)].map(m => m[1]));
   // 1. dossier à héberger
   const D = path.join(R, s); fs.rmSync(D, { recursive: true, force: true });
@@ -33,7 +33,7 @@ for (const s of sites) {
   // 1 bis. LIEN=<dossier> : la démonstration à ouvrir par un lien, images en pleine qualité (rien n'est envoyé au restaurant)
   if (process.env.LIEN) { const L = path.join(process.env.LIEN, s); fs.cpSync(D, L, { recursive: true }); for (const f of fs.readdirSync(L)) if (f.endsWith('.html') && f !== 'index.html') fs.rmSync(path.join(L, f)); fs.writeFileSync(path.join(L, 'script.js'), "const APERCU = true, IMG = p => 'img/' + p + '.webp';\n" + js); }
   // 2. aperçu en un fichier : chaque image n'est encodée qu'une fois
-  const table = {}; for (const i of imgs) if (!css.includes('img/' + i) || html.includes('img/' + i) || js.includes(i.replace('.webp', ''))) table[i.replace('.webp', '')] = uri(i.startsWith('relief/') && fs.existsSync(path.join(S, 'leger', i)) ? 'leger/' + i : 'img/' + i);
+  const table = {}; for (const i of imgs) if (!css.includes('img/' + i) || html.includes('img/' + i) || js.includes(i.replace('.webp', ''))) table[i.replace('.webp', '')] = uri('img/' + i);
   const css1 = css.replace(/url\(["']?(img\/[\w/-]+\.webp|polices\/[\w-]+\.woff2)["']?\)/g, (_, f) => `url(${uri(f)})`);
   const html1 = html.replace(/(<img\b[^>]*?)\bsrc="img\/([\w/-]+)\.webp"/g, '$1data-i="$2"').replace(/href="img\/([\w/-]+)\.webp"/g, 'href="#"');
   const js1 = `const APERCU=true,__I=${JSON.stringify(table)};const IMG=p=>__I[p];document.querySelectorAll('[data-i]').forEach(e=>{e.src=IMG(e.dataset.i)});\n` + js;
