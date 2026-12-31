@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Al Taglio, pizza italienne à la part, rue des Bains à Luxembourg</title>
+<meta name="description" content="Pizzeria italienne au 28, rue des Bains, Luxembourg Ville-Haute. 25 pizzas, à la part dès 2,50 €, entières ou en maxi. Ouvert tous les jours, jusqu’à 3 h du matin le vendredi et le samedi.">
+<meta name="theme-color" content="#17793A">
+<meta property="og:title" content="Al Taglio, la vera pizza italiana"><meta property="og:type" content="website"><meta property="og:locale" content="fr_LU">
+{{ld}}
+<!--STYLE-->
+</head>
+<body>
+{{symboles}}
+<a class="saut" href="#carte">Aller à la carte</a>
+
+<header class="enseigne">
+  <div class="champ vert">
+    <p class="etat" data-etat><strong>Ouvert tous les jours</strong> <span>dès 12 h</span></p>
+    <div class="jour"><p data-jour-nom>Aujourd’hui</p><p data-jour-heures></p></div>
+  </div>
+  <div class="champ blanc">
+    <h1><svg class="logo" role="img" aria-label="Al Taglio"><use href="#logo"/></svg></h1>
+    <p class="devise" lang="it">La vera pizza italiana</p>
+  </div>
+  <div class="champ rouge">
+    <p class="adresse"><strong>28,&nbsp;rue des&nbsp;Bains</strong> <span>Luxembourg, Ville-Haute</span></p>
+    <p class="actions"><a class="btn" href="{{google}}" target="_blank" rel="noopener"><svg class="i"><use href="#i-lieu"/></svg>Itinéraire</a><a class="lien" href="tel:+352621155810"><svg class="i"><use href="#i-tel"/></svg>+352 621 155 810</a></p>
+  </div>
+  <img class="planche" src="img/planche.webp" width="1300" height="1300" alt="Pizza coupée en huit parts sur sa planche en bois : une moitié mortadelle et burrata, une moitié jambon de Parme, roquette et grana" fetchpriority="high">
+  <nav class="tuiles" aria-label="Accès rapides">
+    <a class="t-vert" href="#venir"><strong data-tuile-titre>Ouvert</strong><span data-tuile-suite>tous les jours</span></a>
+    <a class="t-rouge" href="{{google}}" target="_blank" rel="noopener"><strong>28,&nbsp;rue des&nbsp;Bains</strong><span>Voir l’itinéraire</span></a>
+  </nav>
+</header>
+
+<main>
+<p class="avis" data-ferie hidden></p>
+
+<section class="formats" aria-labelledby="t-formats">
+  <div class="coupe" aria-hidden="true"><img class="c-reste" src="img/pizza.webp" alt="" width="1100" height="1100" loading="lazy"><img class="c-part" src="img/pizza.webp" alt="" width="1100" height="1100" loading="lazy"></div>
+  <div class="tarifs">
+    <h2 id="t-formats">Une part, une pizza, une maxi.</h2>
+    <dl>
+      <div><dt>La part<small>«&nbsp;Al taglio&nbsp;», à la coupe</small></dt><dd><small>dès</small> 2,50 €</dd></div>
+      <div><dt>La pizza entière<small>25 recettes</small></dt><dd><small>dès</small> 10 €</dd></div>
+      <div><dt>La maxi<small>Huit belles parts</small></dt><dd><small>dès</small> 20 €</dd></div>
+      <div><dt>La maxi trois goûts<small>Vous choisissez les trois</small></dt><dd>40 €</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="carte" id="carte" aria-labelledby="t-carte">
+  <div class="rail">
+    <div class="colle">
+      <h2 id="t-carte">La carte</h2>
+      <p class="sauts"><a href="#bianche">{{nb}} bianche<small>sans sauce tomate</small></a><a href="#rosse">{{nr}} rosse<small>à la sauce tomate</small></a></p>
+      <details class="allergenes"><summary>Allergènes</summary><p>Les petits chiffres après chaque recette :</p><ul>{{allergenes}}</ul></details>
+    </div>
+  </div>
+  <div class="pan bianche" id="bianche"><div class="tete"><h3 lang="it">Bianche</h3><span>part</span><span>entière</span><span>maxi</span></div><ul>{{bianche}}</ul></div>
+  <div class="pan rosse" id="rosse"><div class="tete"><h3 lang="it">Rosse</h3><span>part</span><span>entière</span><span>maxi</span></div><ul>{{rosse}}</ul></div>
+</section>
+
+<section class="photos" aria-labelledby="t-photos">
+  <h2 id="t-photos">Sur l’ardoise, tout de suite.</h2>
+  <p>Les pizzas attendent sur leurs planches, derrière la vitre. Vous choisissez, on coupe.</p>
+  <div class="mur">
+    <button class="g-soleil"><img src="img/photos/soleil.webp" loading="lazy" width="1200" height="1587" alt="Deux pizzas au soleil sur le comptoir, thon et oignon rouge au premier plan, légumes derrière"></button>
+    <button class="g-dessus"><img src="img/photos/dessus.webp" loading="lazy" width="1400" height="1171" alt="Vue du dessus d’une pizza moitié mortadelle, moitié jambon de Parme"></button>
+    <button class="g-numana"><img src="img/photos/numana.webp" loading="lazy" width="1400" height="1331" alt="Pizza au safran, moitié saumon fumé et pistache, moitié champignons et saucisse"></button>
+    <button class="g-ardoise"><img src="img/photos/ardoise.webp" loading="lazy" width="1500" height="738" alt="Pizzas entamées sur leurs planches en bois, posées sur le comptoir en ardoise"></button>
+    <button class="g-nuit"><img src="img/photos/facade-nuit.webp" loading="lazy" width="1200" height="1398" alt="La devanture d’Al Taglio la nuit, enseigne vert, blanc, rouge allumée"></button>
+    <button class="g-tonno"><img src="img/photos/tonno.webp" loading="lazy" width="1400" height="1177" alt="Pizza Tonno au thon et à l’oignon rouge, coupée en parts"></button>
+    <button class="g-vitrine"><img src="img/photos/vitrine.webp" loading="lazy" width="1200" height="1455" alt="Huit pizzas alignées sous la vitre du comptoir"></button>
+    <button class="g-detail"><img src="img/photos/comptoir-detail.webp" loading="lazy" width="1400" height="1091" alt="Pizza mortadelle et jambon de Parme sur le comptoir, avec roquette et copeaux de grana"></button>
+  </div>
+</section>
+
+<section class="venir" id="venir" aria-labelledby="t-venir">
+  <div class="v-texte">
+    <h2 id="t-venir">28, rue des Bains</h2>
+    <p class="ville">L-1212 Luxembourg, Ville-Haute</p>
+    <p class="trajets"><a class="btn" href="{{google}}" target="_blank" rel="noopener"><svg class="i"><use href="#i-lieu"/></svg>Google Maps</a><a class="btn" href="{{apple}}" target="_blank" rel="noopener">Plans</a><a class="btn" href="{{waze}}" target="_blank" rel="noopener">Waze</a></p>
+    <ul class="contacts">
+      <li><a href="tel:+352621155810"><svg class="i"><use href="#i-tel"/></svg>+352 621 155 810</a></li>
+      <li><a href="{{insta}}" target="_blank" rel="noopener"><svg class="i"><use href="#i-insta"/></svg>@al_taglio.lux</a></li>
+      <li><button data-copier><svg class="i"><use href="#i-copie"/></svg><span>Copier l’adresse</span></button></li>
+    </ul>
+  </div>
+  <figure class="v-photo"><img src="img/photos/facade-jour.webp" loading="lazy" width="1400" height="1150" alt="L’enseigne vert, blanc, rouge d’Al Taglio vue de la rue"><button data-plan><svg class="i"><use href="#i-lieu"/></svg>Afficher le plan</button></figure>
+  <div class="v-heures"><h3>Horaires</h3><p data-etat-long></p><table><caption class="sr">Horaires d’ouverture par jour</caption><tbody>{{horaires}}</tbody></table></div>
+</section>
+</main>
+
+<footer><svg class="logo" role="img" aria-label="Al Taglio"><use href="#logo"/></svg><p>Comptez 10 à 20 € par personne.</p><p>Site réalisé par <a href="https://studio-marcus.netlify.app" target="_blank" rel="noopener">Studio Marcus</a></p></footer>
+
+<nav class="barre" aria-label="Actions" data-barre>
+  <a href="tel:+352621155810"><svg class="i"><use href="#i-tel"/></svg>Appeler</a><a href="#carte"><svg class="i"><use href="#i-carte"/></svg>La carte</a><a href="{{google}}" target="_blank" rel="noopener"><svg class="i"><use href="#i-lieu"/></svg>Y aller</a>
+</nav>
+
+<dialog class="loupe" aria-label="Photos en grand"><div class="film"></div><button class="fermer" aria-label="Fermer"><svg class="i"><use href="#i-croix"/></svg></button><button class="prec" aria-label="Photo précédente"><svg class="i"><use href="#i-gauche"/></svg></button><button class="suiv" aria-label="Photo suivante"><svg class="i"><use href="#i-fleche"/></svg></button></dialog>
+<!--SCRIPT-->
+</body>
+</html>
